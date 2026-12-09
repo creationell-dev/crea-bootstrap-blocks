@@ -3,16 +3,16 @@
 **Plugin Name:** CreaBootstrapBlocks  
 **Plugin URI:** https://github.com/creationell-dev/crea-bootstrap-blocks  
 **Description:** Rückwärtskompatibler Ersatz für das stillgelegte Plugin All Bootstrap Blocks — dieselben Blöcke, dieselben Attribute, dasselbe Markup, gebaut auf Blockstudio.  
-**Version:** 1.1.0  
+**Version:** 1.1.1  
 **Author:** creationell® – die Werbeagentur <marketing@creationell.de>  
 **Author URI:** https://www.creationell.de/  
-**Contributors:** creationell-dev, JPKCom  
+**Contributors:** JPKCom  
 **Tags:** bootstrap, blocks, gutenberg, layout, grid  
 **Requires at least:** 6.9  
 **Tested up to:** 7.2  
 **Requires PHP:** 8.3  
 **Requires Plugins:** blockstudio  
-**Stable tag:** 1.1.0  
+**Stable tag:** 1.1.1  
 **License:** GPL-2.0-or-later  
 **License URI:** https://www.gnu.org/licenses/gpl-2.0.html  
 **Text Domain:** crea-bootstrap-blocks  
@@ -248,7 +248,7 @@ Alle Konstanten lassen sich in der `wp-config.php` vorbelegen und haben dann Vor
 
 | Konstante | Standardwert | Zweck |
 |---|---|---|
-| `CREA_BOOTSTRAP_BLOCKS_VERSION` | `1.1.0` | Aktuelle Plugin-Version |
+| `CREA_BOOTSTRAP_BLOCKS_VERSION` | `1.1.1` | Aktuelle Plugin-Version |
 | `CREA_BOOTSTRAP_BLOCKS_LEGACY_CLASSES` | `true` | Gibt zusätzlich zu `creabb-*` auch die alten `areoi-*`-Klassen aus. Darf dauerhaft `true` bleiben |
 | `CREA_BOOTSTRAP_BLOCKS_LEGACY_BLOCKS` | `true` | Registriert zu jedem Block ein ausgeblendetes `areoi/*`-Gegenstück |
 | `CREA_BOOTSTRAP_BLOCKS_DEBUG` | `false` | Schaltet die Protokollierung des Plugins frei |
@@ -294,6 +294,10 @@ Unter `assets/vendor/bootstrap/` liegen Bootstrap 5.3.8 und Bootstrap Icons 1.13
 ---
 
 ## Changelog
+
+### 1.1.1
+
+- Removed a dead link from the update manifest: the WordPress.org contributor profile `creationell-dev` does not exist and returned 404.
 
 ### 1.1.0
 
