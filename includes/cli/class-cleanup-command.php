@@ -8,7 +8,7 @@
  * nicht Kosmetik — eine zu weit gefasste Namenspruefung („enthaelt areoi")
  * loeschte fremde Optionen mit.
  *
- * Die Alt-Optionen sind nach der Migration Datenmuell (05-migration.md). Sie
+ * Die Alt-Optionen sind nach der Migration Datenmuell (README, Teil B, B9). Sie
  * vorher zu loeschen naehme dem Alt-Plugin die Grundlage fuer einen Rollback
  * auf Anwendungsebene; deshalb der Riegel.
  *
@@ -149,7 +149,7 @@ class Cleanup_Command {
             'delete'  => $delete,
             'message' => sprintf(
                 /* translators: %d: number of options. */
-                __( '%d legacy options can be removed.', 'crea-bootstrap-blocks' ),
+                _n( '%d legacy option can be removed.', '%d legacy options can be removed.', count( $delete ), 'crea-bootstrap-blocks' ),
                 count( $delete )
             ),
         ];
@@ -237,7 +237,7 @@ class Cleanup_Command {
         WP_CLI::success(
             sprintf(
                 /* translators: %d: number of removed options. */
-                __( '%d legacy options removed.', 'crea-bootstrap-blocks' ),
+                _n( '%d legacy option removed.', '%d legacy options removed.', $removed, 'crea-bootstrap-blocks' ),
                 $removed
             )
         );

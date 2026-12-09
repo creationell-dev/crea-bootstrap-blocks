@@ -193,7 +193,7 @@ final class Contract {
      * NUR `default`. `type` ist hier der Blockstudio-FELDTYP (`text`, `toggle`,
      * `creabb/select`) und nicht der Attributtyp — ein Ueberschreiben zerstoert
      * das Feld: Es verschwindet aus der Editor-Oberflaeche und bleibt als
-     * attributloses Fragment zurueck (S-3, im Spike reproduziert). Den
+     * attributloses Fragment zurueck (in einem echten Editor reproduziert). Den
      * Attributtyp setzt `filter_block_meta()`.
      *
      * @param array<string, mixed> $attribute One field definition.

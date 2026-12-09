@@ -16,7 +16,7 @@
  * gemessen. Was eine Datenbank braucht, liegt hier ebenfalls, wird aber gegen
  * eine laufende Instanz gemessen (`tests/eval/migrate-sources.php`).
  *
- * FUNDSTELLEN (05-migration.md): `wp_posts.post_content` fuer jeden Post-Type
+ * FUNDSTELLEN DER MIGRATION: `wp_posts.post_content` fuer jeden Post-Type
  * einschliesslich `wp_block`, `wp_template`, `wp_template_part`,
  * `wp_navigation` und `revision`; `wp_postmeta.meta_value`; die serialisierte
  * Option `widget_block`.
@@ -134,7 +134,7 @@ class Migration_Support {
                     'changed' => 0,
                     'errors'  => [
                         sprintf(
-                            'Objekt vom Typ %s nicht anfassbar, Wert unveraendert gelassen',
+                            'Objekt vom Typ %s nicht anfassbar, Wert unverändert gelassen',
                             get_debug_type( $value )
                         ),
                     ],
@@ -181,7 +181,7 @@ class Migration_Support {
                 }
             } catch ( \Throwable $error ) {
                 $errors[] = sprintf(
-                    'Objekt vom Typ %s nicht umschreibbar, Wert unveraendert gelassen: %s',
+                    'Objekt vom Typ %s nicht umschreibbar, Wert unverändert gelassen: %s',
                     get_debug_type( $value ),
                     $error->getMessage()
                 );
@@ -919,7 +919,7 @@ class Migration_Support {
     /**
      * Rewrites one `wp_postmeta.meta_value`, serialization included.
      *
-     * REGEL M4 GILT AUCH FUER wp_postmeta. `05-migration.md` fuehrt diese
+     * REGEL M4 GILT AUCH FUER wp_postmeta. Die Migration fuehrt diese
      * Fundstelle als die der „Drittplugins, die Blockmarkup in Meta ablegen" —
      * und ein Drittplugin, das ein Array ablegt, legt einen SERIALISIERTEN Wert
      * ab. Der Blockkommentar steht dann als Zeichenkette INNERHALB der
@@ -1083,8 +1083,8 @@ class Migration_Support {
      *
      * DREI PRUEFUNGEN, und jede faengt einen anderen Fehler:
      *
-     *   1. JE FUNDSTELLE, nicht in Summe. `05-migration.md`, Schritt 6, und
-     *      `06-verifikation.md`, Bein 1, verlangen woertlich „pro Typ und pro
+     *   1. JE FUNDSTELLE, nicht in Summe. Der Zaehlabgleich nach der Migration
+     *      und Bein 1 der Abnahme verlangen woertlich „pro Typ und pro
      *      Fundstelle". Ein Block, der aus `posts:page` verschwindet und in
      *      `posts:wp_block` auftaucht, hebt sich in der Gesamtsumme auf.
      *   2. GETRENNTE ZWEIGE. Verglichen wird der areoi-Zweig VORHER gegen den
@@ -1100,7 +1100,7 @@ class Migration_Support {
      * Attributkarte, nicht je `block_id`. Der Schluessel lautet
      * `<Fundstelle> #<Traeger> @<Nummer>:<block_id>`, weil `block_id` nicht
      * eindeutig ist (Herleitung in Aufgabe 9). Damit deckt der Vergleich ab,
-     * was `05-migration.md`, Schritt 6, „je `block_id`" nennt, und zusaetzlich
+     * was der Zaehlabgleich „je `block_id`" verlangt, und zusaetzlich
      * die Faelle, in denen dieselbe ID mehrfach vorkommt.
      *
      * @param array{counts?: array<string, array{areoi: array<string, int>, creabb: array<string, int>}>, attributes?: array<string, array<string, mixed>>} $before Inventory before the run.
@@ -1216,7 +1216,7 @@ class Migration_Support {
      * NULL TREFFER IST DER EINZIGE GRUENE ZUSTAND. Erst wenn dieser Befehl
      * sauber ist, duerfen auf der betreffenden Seite
      * CREA_BOOTSTRAP_BLOCKS_LEGACY_BLOCKS und spaeter …_LEGACY_CLASSES fallen
-     * (05-migration.md).
+     * (README, Teil B, B6 und B8).
      *
      * @param array<string, int> $hits              Remaining `areoi/*` occurrences, by source.
      * @param bool               $include_revisions Whether revisions were examined.
@@ -1237,7 +1237,7 @@ class Migration_Support {
              * hat `verify` die Revisionen gar nicht angesehen; „in keiner
              * Fundstelle" waere dann eine Falschaussage — und auf genau diese
              * Meldung hin wird der Legacy-Alias abgeschaltet. Revisionen
-             * tragen nach `05-migration.md` denselben Blockinhalt wie ihr
+             * tragen denselben Blockinhalt wie ihr
              * Elternbeitrag; ein `areoi/*`-Kommentar bleibt dort stehen und
              * kommt beim naechsten Zurueckrollen einer Revision zurueck.
              */
@@ -1264,6 +1264,39 @@ class Migration_Support {
                 implode( ' | ', $left )
             ),
         ];
+    }
+
+    /**
+     * The columns of the per-source table of `migrate verify --format=<format>`.
+     *
+     * @var array<int, string>
+     */
+    public const VERIFY_FIELDS = [ 'source', 'areoi_left' ];
+
+    /**
+     * The per-source table of `migrate verify --format=<format>`.
+     *
+     * EINE ZEILE JE FUNDSTELLE, AUCH MIT NULL. Die Tabelle zeigt, was `verify`
+     * angesehen hat, nicht nur, wo etwas uebrig ist — eine Fundstelle, die
+     * fehlt, waere von einer sauberen nicht zu unterscheiden. Sortiert nach
+     * der Beschriftung, damit zwei Laeufe zeilenweise vergleichbar sind.
+     *
+     * @param array<string, int> $hits Remaining `areoi/*` occurrences, by source.
+     * @return array<int, array{source: string, areoi_left: int}>
+     */
+    public static function verify_rows( array $hits ): array {
+        ksort( $hits, SORT_STRING );
+
+        $rows = [];
+
+        foreach ( $hits as $source => $count ) {
+            $rows[] = [
+                'source'     => (string) $source,
+                'areoi_left' => (int) $count,
+            ];
+        }
+
+        return $rows;
     }
 
     /**

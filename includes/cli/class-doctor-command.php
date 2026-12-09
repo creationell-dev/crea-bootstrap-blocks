@@ -43,10 +43,9 @@ class Doctor_Command {
      * Exit code 1 as soon as one row carries `error`, 0 otherwise. Rows with
      * `warn` are information: they change nothing about the exit code.
      *
-     * DIESES KOMMANDO SCHREIBT NICHTS. Es liest Optionen, Postinhalte,
-     * Themedateien und die eigenen `block.json` — mehr nicht. Wer hier einen
-     * Schreibaufruf ergaenzt, bricht die Zusage, mit der `doctor` VOR jedem
-     * Backup laufen darf; `tests/test-cli-doctor-invoke.php` haelt das fest.
+     * The command writes nothing. It reads options, post content, theme
+     * files and the plugin's own block definitions, so it is safe to run
+     * before any backup.
      *
      * ## OPTIONS
      *
@@ -54,7 +53,10 @@ class Doctor_Command {
      * : Backup target the migration would write to. Defaults to the uploads directory.
      *
      * [--format=<format>]
-     * : Output format (table, json, yaml, csv).
+     * : Output format (table, json, yaml, csv). WP-CLI 3 cuts every value
+     * longer than 2,048 bytes in `table` and `csv` and appends `...`; `json`
+     * and `yaml` print it complete. A message that lists every affected block
+     * or file can grow that long — read it with `--format=json`.
      *
      * ## EXAMPLES
      *
@@ -67,6 +69,12 @@ class Doctor_Command {
      * @param array<string, string> $assoc_args Associative arguments.
      */
     public function __invoke( array $args, array $assoc_args ): void {
+        /*
+         * DIESES KOMMANDO SCHREIBT NICHTS. Es liest Optionen, Postinhalte,
+         * Themedateien und die eigenen `block.json` — mehr nicht. Wer hier einen
+         * Schreibaufruf ergaenzt, bricht die Zusage, mit der `doctor` VOR jedem
+         * Backup laufen darf; `tests/test-cli-doctor-invoke.php` haelt das fest.
+         */
         $format = isset( $assoc_args['format'] ) ? (string) $assoc_args['format'] : 'table';
 
         $contents  = self::block_content_haystack();
@@ -252,10 +260,9 @@ class Doctor_Command {
     /**
      * Check 1b — is the old plugin still active?
      *
-     * WARUM DAS GEFRAGT GEHOERT. `05-migration.md` schreibt die Reihenfolge je
-     * Seite vor: Referenzaufnahme (Schritt 2) und Vergleichsaufnahme
-     * (Schritt 6) entstehen BEIDE, waehrend das Alt-Plugin noch aktiv ist;
-     * erst Schritt 7 schaltet es ab. Keine der uebrigen Zeilen fragt danach,
+     * WARUM DAS GEFRAGT GEHOERT. Die Reihenfolge je Seite (README, Teil B):
+     * Referenzaufnahme (B3) und Vergleichsaufnahme (B7) entstehen BEIDE,
+     * waehrend das Alt-Plugin noch aktiv ist; erst B8 schaltet es ab. Keine der uebrigen Zeilen fragt danach,
      * und im ganzen Produktivcode kommt weder `is_plugin_active()` noch
      * `active_plugins` vor.
      *
@@ -356,7 +363,12 @@ class Doctor_Command {
                 'status'  => 'ok',
                 'message' => sprintf(
                     /* translators: %d: number of distinct areoi/* block types found. */
-                    __( 'all %d areoi/* block types found in the content have a registered creabb/* counterpart', 'crea-bootstrap-blocks' ),
+                    _n(
+                        '%d areoi/* block type found in the content has a registered creabb/* counterpart',
+                        'all %d areoi/* block types found in the content have a registered creabb/* counterpart',
+                        count( $found ),
+                        'crea-bootstrap-blocks'
+                    ),
                     count( $found )
                 ),
             ];
@@ -432,8 +444,13 @@ class Doctor_Command {
                 'check'   => $label,
                 'status'  => 'error',
                 'message' => sprintf(
-                    /* translators: 1: number of block.json files read, 2: number of contract files found. */
-                    __( 'Only %1$d of %2$d block.json could be read — the rest was skipped silently and is unchecked.', 'crea-bootstrap-blocks' ),
+                    /* translators: 1: number of block.json files read, 2: number of contract files found; the plural follows the files read */
+                    _n(
+                        'Only %1$d of %2$d block.json could be read — the rest was skipped silently and is unchecked.',
+                        'Only %1$d of %2$d block.json could be read — the rest was skipped silently and is unchecked.',
+                        $inspected,
+                        'crea-bootstrap-blocks'
+                    ),
                     $inspected,
                     $expected
                 ),
@@ -459,10 +476,19 @@ class Doctor_Command {
                 'check'   => $label,
                 'status'  => 'error',
                 'message' => sprintf(
-                    /* translators: 1: number of blocks read, 2: number of attributes found. */
-                    __( '%1$d blocks were inspected but only %2$d attributes were resolved. A field resolver is losing fields.', 'crea-bootstrap-blocks' ),
+                    /* translators: 1: number of blocks read, 2: number of attributes found, e.g. "12 attributes" */
+                    _n(
+                        '%1$d block was inspected, but it resolved to only %2$s. A field resolver is losing fields.',
+                        '%1$d blocks were inspected, but they resolved to only %2$s. A field resolver is losing fields.',
+                        $inspected,
+                        'crea-bootstrap-blocks'
+                    ),
                     $inspected,
-                    $attributes
+                    sprintf(
+                        /* translators: %d: number of attributes. */
+                        _n( '%d attribute', '%d attributes', $attributes, 'crea-bootstrap-blocks' ),
+                        $attributes
+                    )
                 ),
             ];
         }
@@ -497,7 +523,12 @@ class Doctor_Command {
                 'status'  => 'error',
                 'message' => sprintf(
                     /* translators: 1: block name, 2: number of missing attributes for that block alone. */
-                    __( '%1$s alone is missing %2$d attributes compared to its own contract. A field resolver may have collapsed for this one block.', 'crea-bootstrap-blocks' ),
+                    _n(
+                        '%1$s alone is missing %2$d attribute compared to its own contract. A field resolver may have collapsed for this one block.',
+                        '%1$s alone is missing %2$d attributes compared to its own contract. A field resolver may have collapsed for this one block.',
+                        $worst_block_deficit,
+                        'crea-bootstrap-blocks'
+                    ),
                     $worst_block,
                     $worst_block_deficit
                 ),
@@ -509,8 +540,13 @@ class Doctor_Command {
                 'check'   => $label,
                 'status'  => 'ok',
                 'message' => sprintf(
-                    /* translators: 1: number of block.json files read, 2: number of contract attributes compared. */
-                    __( 'no locked field type points at a contract attribute — %1$d block.json, %2$d attributes compared', 'crea-bootstrap-blocks' ),
+                    /* translators: 1: number of block.json files read, 2: number of contract attributes compared; the plural follows the attributes */
+                    _n(
+                        'no locked field type points at a contract attribute — %1$d block.json, %2$d attribute compared',
+                        'no locked field type points at a contract attribute — %1$d block.json, %2$d attributes compared',
+                        $attributes,
+                        'crea-bootstrap-blocks'
+                    ),
                     $inspected,
                     $attributes
                 ),
@@ -598,7 +634,7 @@ class Doctor_Command {
      * The four render-relevant legacy options with their defaults.
      *
      * Von den Optionen des achtteiligen Alt-Backends beeinflussen genau vier
-     * Familien die Ausgabe (`04-kompatibilitaets-vertrag.md`). Weil sie in allen
+     * Familien die Ausgabe; alle anderen wirken nur im Alt-Backend. Weil sie in allen
      * drei geprueften Projekten auf Default stehen, werden ihre Werte im Nachbau
      * HARTKODIERT — je mit einem `crea_bootstrap_blocks_*`-Filter als Ausweg.
      * Diese Pruefung ist die Absicherung dieser Entscheidung: Weicht eine
@@ -773,10 +809,18 @@ class Doctor_Command {
         }
 
         $summary = sprintf(
-            /* translators: 1: number of bi- class occurrences, 2: number of button blocks with an icon attribute. */
-            __( '%1$d bi- class occurrence(s), %2$d button block(s) with an icon attribute', 'crea-bootstrap-blocks' ),
-            $bi_hits,
-            $icon_attribute_hits
+            /* translators: 1: e.g. "3 bi- class occurrences", 2: e.g. "1 button block with an icon attribute" */
+            __( '%1$s, %2$s', 'crea-bootstrap-blocks' ),
+            sprintf(
+                /* translators: %d: number of bi- class occurrences. */
+                _n( '%d bi- class occurrence', '%d bi- class occurrences', $bi_hits, 'crea-bootstrap-blocks' ),
+                $bi_hits
+            ),
+            sprintf(
+                /* translators: %d: number of button blocks with an icon attribute. */
+                _n( '%d button block with an icon attribute', '%d button blocks with an icon attribute', $icon_attribute_hits, 'crea-bootstrap-blocks' ),
+                $icon_attribute_hits
+            )
         );
 
         if ( $icons_switch_on || $theme_provides_icons ) {
@@ -1324,7 +1368,7 @@ class Doctor_Command {
     /**
      * Check 4b — theme block templates that still carry `areoi/*`.
      *
-     * `05-migration.md` fuehrt `templates/*.html` und `parts/*.html` des Themes
+     * Die Migration fuehrt `templates/*.html` und `parts/*.html` des Themes
      * als eigene Fundstelle mit der Behandlung „manuell im Theme-Repo aendern".
      * Diese Dateien liegen im Dateisystem, nicht in der Datenbank: `migrate
      * run` erreicht sie nicht, `migrate verify` sieht sie nicht, und der
@@ -1376,11 +1420,11 @@ class Doctor_Command {
      * Die Abfrage grenzt ueber ein LIKE auf den Blockbegrenzer ein, damit nicht
      * die gesamte `wp_posts` durch den Speicher wandert. Revisionen sind
      * bewusst eingeschlossen — sie sind eine Fundstelle wie jede andere
-     * (`05-migration.md`).
+     * (siehe `wp creabb migrate`, `--skip-revisions`).
      *
      * DIE MENGE MUSS DIE DER MIGRATION SEIN. `migrate run` migriert neben
      * `wp_posts` und `widget_block` auch `wp_postmeta`
-     * (`05-migration.md`, Fundstellentabelle). Fehlte Postmeta hier, koennte
+     * (dieselben Fundstellen wie `migrate scan`). Fehlte Postmeta hier, koennte
      * ein Blocktyp, der ausschliesslich in einer Meta-Zeile liegt, durch
      * Pruefung 2 rutschen — doctor waere gruen, und die Migration braeche an
      * genau diesem Blocktyp ab.
@@ -1837,8 +1881,8 @@ class Doctor_Command {
     /**
      * Theme block template files that still carry an `areoi/` block.
      *
-     * Genau die zwei Verzeichnisse aus der Fundstellentabelle in
-     * `05-migration.md` — `templates/` und `parts/` —, je Theme und
+     * Genau die zwei Verzeichnisse, die die Migration als Theme-Fundstelle
+     * fuehrt — `templates/` und `parts/` —, je Theme und
      * Elterntheme, per `glob()` und nicht rekursiv: FSE legt seine Templates
      * flach in diesen beiden Ordnern ab.
      *

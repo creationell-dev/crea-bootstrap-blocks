@@ -13,8 +13,8 @@
  *
  * Sie parst den Content NICHT. Kein `parse_blocks()`, kein
  * `serialize_blocks()` — eine vollstaendige Reserialisierung veraenderte
- * Leerraum und Formatierung im gesamten Dokument und machte den DOM-Diff aus
- * `06-verifikation.md` wertlos. Ein Regex trifft nur die Begrenzer; alles
+ * Leerraum und Formatierung im gesamten Dokument und machte den DOM-Diff der
+ * Abnahme (`wp creabb snapshot diff`) wertlos. Ein Regex trifft nur die Begrenzer; alles
  * dazwischen bleibt Byte fuer Byte stehen.
  *
  * Sie ist ohne WordPress benutzbar. Das ist die Voraussetzung dafuer, dass
@@ -128,8 +128,8 @@ class Migrator {
      * `serialize_precision` ist eine gewoehnliche ini-Einstellung, und `17` ist
      * ein legaler Wert. Unter `17` schreibt `json_encode()` aus `0.15` die Zahl
      * `0.14999999999999999`. Das traefe diesen Umschreiber doppelt: Der
-     * Rundlauftest beanstandete jeden Block mit Hintergrundfarbe (Regel 1.6 des
-     * Kompatibilitaetsvertrags legt dort `"a": 0.15` ab), und das
+     * Rundlauftest beanstandete jeden Block mit Hintergrundfarbe (das
+     * gespeicherte Farbobjekt traegt dort `"a": 0.15`), und das
      * Zurueckschreiben veraenderte den gespeicherten Wert.
      *
      * Beides waere ein Schaden, den die Zielinstanz bestimmt und nicht der
@@ -172,7 +172,7 @@ class Migrator {
         }
 
         self::$pcre_findings[] = sprintf(
-            'Regex-Fehler in %s: %s. Der Inhalt wurde NICHT vollstaendig geprueft.',
+            'Regex-Fehler in %s: %s. Der Inhalt wurde NICHT vollständig geprüft.',
             $where,
             preg_last_error_msg()
         );
@@ -417,7 +417,7 @@ class Migrator {
      */
     private static function closing_json_message( string $name, string $json ): string {
         return sprintf(
-            'Schliessender Begrenzer mit Attribut-JSON an wp:%s%s — nicht umgeschrieben, damit nichts verlorengeht: %s',
+            'Schließender Begrenzer mit Attribut-JSON an wp:%s%s — nicht umgeschrieben, damit nichts verlorengeht: %s',
             self::OLD_NAMESPACE,
             $name,
             $json
@@ -449,7 +449,7 @@ class Migrator {
      */
     private static function duplicate_key_message( string $name, int $raw, int $decoded, string $json ): string {
         return sprintf(
-            'Doppelter Attributschluessel an wp:%s%s: %d Schluessel in der JSON, %d nach dem Lesen: %s',
+            'Doppelter Attributschlüssel an wp:%s%s: %d Schlüssel in der JSON, %d nach dem Lesen: %s',
             self::OLD_NAMESPACE,
             $name,
             $raw,
@@ -521,7 +521,7 @@ class Migrator {
      */
     private static function unreadable_container_message( string $name, string $json ): string {
         return sprintf(
-            'Attribut-Container zu tief fuer den Blockparser an wp:%s%s: geschrieben, aber mit der Standardtiefe %d nicht mehr lesbar: %s',
+            'Attribut-Container zu tief für den Blockparser an wp:%s%s: geschrieben, aber mit der Standardtiefe %d nicht mehr lesbar: %s',
             self::OLD_NAMESPACE,
             $name,
             self::PARSER_DEPTH,
@@ -831,8 +831,8 @@ class Migrator {
      * drei Faellen — `significant_digits()` sieht keinen Unterschied —, aber aus
      * einer JSON-Gleitkommazahl ist eine JSON-Ganzzahl geworden.
      *
-     * WARUM DAS EINE BEANSTANDUNG IST. Regel 1.5 des Kompatibilitaetsvertrags
-     * haelt Wert UND Typ fest, und `reconcile_attributes()` (Aufgabe 10)
+     * WARUM DAS EINE BEANSTANDUNG IST. Ein Attributwert muss die Migration mit
+     * Wert UND Typ ueberstehen, und `reconcile_attributes()` (Aufgabe 10)
      * vergleicht typgleich. Bliebe der Fall hier unbeanstandet, schriebe der
      * Lauf den Begrenzer um, Bein 1 meldete danach eine Abweichung, und der
      * Befehl endete mit dem Hinweis auf das Backup — NACH dem Schreiben, auf
@@ -842,7 +842,7 @@ class Migrator {
      * ERKANNT WIRD ER AN DER SCHREIBWEISE, nicht am PHP-Typ: Das Literal der
      * Eingabe traegt einen Dezimalpunkt oder ein Exponentzeichen, die
      * zurueckgeschriebene Form keines von beidem. `0.15` aus dem Farbobjekt
-     * (Regel 1.6) kommt als `0.15` zurueck und faellt nicht darunter; `1.50`
+     * kommt als `0.15` zurueck und faellt nicht darunter; `1.50`
      * kommt als `1.5` zurueck und ebenfalls nicht. Eine Ganzzahl wie `0` oder
      * `42` traegt schon in der Eingabe keinen Punkt und wird gar nicht erst
      * geprueft.
@@ -864,8 +864,8 @@ class Migrator {
      * Lists every number literal that does not survive being read.
      *
      * DIE PRUEFUNG GILT DEM RUNDLAUF, NICHT DEM TYP. Gleitkommazahlen sind im
-     * Bestand legitim: Das Farbobjekt aus Regel 1.6 des
-     * Kompatibilitaetsvertrags traegt "a": 0.15 im rgb-Schluessel und dieselben
+     * Bestand legitim: Das gespeicherte Farbobjekt eines Farbfelds
+     * traegt "a": 0.15 im rgb-Schluessel und dieselben
      * Werte in hsv und hsl. Eine pauschale Beanstandung jedes Floats traefe
      * JEDEN Block mit Hintergrundfarbe — auf einer Bestandsinstallation ueber tausend.
      *
@@ -1325,7 +1325,9 @@ class Migrator {
 
         if ( null !== $expected && $openers !== $expected && [] === $unmatched ) {
             $errors[] = sprintf(
-                'Zaehlabgleich im Umschreiber: %d oeffnende areoi-Begrenzer gefunden, %d bearbeitet.',
+                1 === $expected
+                    ? 'Zählabgleich im Umschreiber: %d öffnender areoi-Begrenzer gefunden, %d bearbeitet.'
+                    : 'Zählabgleich im Umschreiber: %d öffnende areoi-Begrenzer gefunden, %d bearbeitet.',
                 $expected,
                 $openers
             );
@@ -1404,7 +1406,7 @@ class Migrator {
      * Counts the CLOSING delimiters of one namespace, by bare block name.
      *
      * DER GEGENZWEIG ZU `count_blocks()`, und er existiert fuer die Abnahme:
-     * `05-migration.md` verlangt von `verify`, dass oeffnende UND schliessende
+     * Die Abnahmeregel verlangt von `verify`, dass oeffnende UND schliessende
      * Begrenzer gezaehlt werden — „ein verwaister `<!-- /wp:areoi/… -->` ist
      * ein Treffer". `count_blocks()` ueberspringt jeden Schliesser, und das
      * bleibt so: Der Zaehlabgleich von Bein 1 zaehlt Bloecke, nicht Kommentare.
@@ -1611,10 +1613,10 @@ class Migrator {
     /**
      * Compares two attribute maps, block by block.
      *
-     * DREIFACH STRIKT, weil jede der drei Eigenschaften Teil des
-     * Kompatibilitaetsvertrags ist: die Schluesselmenge (Regel 1.1), die
-     * Schluesselreihenfolge (Regel 1.2, sie steht so im Blockkommentar) und die
-     * Werte samt Typ (Regel 1.5 — aus dem String "64" darf nie die Zahl 64
+     * DREIFACH STRIKT, weil die Migration keine der drei Eigenschaften
+     * veraendern darf: die Schluesselmenge (kein Attribut kommt hinzu oder
+     * faellt weg), die Schluesselreihenfolge (sie steht so im Blockkommentar)
+     * und die Werte samt Typ (aus dem String "64" darf nie die Zahl 64
      * werden).
      *
      * VERGLICHEN WIRD JE EINTRAG, NICHT JE `block_id`. Der Schluessel der Karte
@@ -1643,7 +1645,7 @@ class Migrator {
 
             if ( array_keys( $left ) !== array_keys( $right ) ) {
                 $findings[] = sprintf(
-                    'Eintrag %s: Schluesselmenge oder Reihenfolge weicht ab (vorher: %s, nachher: %s)',
+                    'Eintrag %s: Schlüsselmenge oder Reihenfolge weicht ab (vorher: %s, nachher: %s)',
                     (string) $entry,
                     implode( ', ', array_map( 'strval', array_keys( $left ) ) ),
                     implode( ', ', array_map( 'strval', array_keys( $right ) ) )

@@ -10,8 +10,8 @@
  * `rollback`. Jeder reine Helfer steht in `Migration_Support`, jede interne
  * Schreibmethode ist `private`.
  *
- * REVISIONEN GEHOEREN ZUM STANDARDUMFANG. `05-migration.md` fuehrt sie in der
- * Fundstellentabelle als „ersetzen"; abgeschaltet werden sie ausschliesslich
+ * REVISIONEN GEHOEREN ZUM STANDARDUMFANG. Die Migration fuehrt sie als
+ * Fundstelle mit der Behandlung „ersetzen"; abgeschaltet werden sie ausschliesslich
  * ueber `--skip-revisions`, und dieser Schalter gilt fuer `scan`, `run` und
  * `verify` gleichermassen. Ein `run` ohne Revisionen und ein `verify` mit
  * ihnen wuerden verschiedene Mengen betrachten — `verify` waere nach einem
@@ -34,7 +34,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WP_CLI;
 
 /**
- * `wp creabb migrate`
+ * Migrates `areoi/*` blocks of the old plugin to `creabb/*` and checks the result.
  */
 class Migrate_Command {
 
@@ -47,7 +47,9 @@ class Migrate_Command {
      * : Leave `post_type = revision` out. Revisions are scanned by default.
      *
      * [--format=<format>]
-     * : Output format (table, json, yaml, csv). Default: table.
+     * : Output format (table, json, yaml, csv). Default: table. `json`,
+     * `yaml` and `csv` print nothing but the data on stdout, an empty list
+     * included when no block is found.
      *
      * [--by=<grouping>]
      * : `source` (default) prints one row per source, namespace and block type,
@@ -56,7 +58,7 @@ class Migrate_Command {
      * ## EXAMPLES
      *
      *     wp creabb migrate scan
-     *     wp creabb migrate scan --format=json > vor-migration.json
+     *     wp creabb migrate scan --format=json > before-migration.json
      *
      * @when after_wp_load
      *
@@ -67,7 +69,7 @@ class Migrate_Command {
         $format   = (string) ( $assoc_args['format'] ?? 'table' );
         $grouping = (string) ( $assoc_args['by'] ?? 'source' );
 
-        // Revisionen sind Standardumfang (05-migration.md, Fundstellentabelle).
+        // Revisionen sind Standardumfang (siehe Klassen-Docblock).
         // Derselbe Schalter wie bei `run` und `verify`, damit alle drei
         // Unterbefehle dieselbe Traegermenge sehen.
         $snapshot = Migration_Support::snapshot( ! isset( $assoc_args['skip-revisions'] ) );
@@ -107,7 +109,10 @@ class Migrate_Command {
             }
         }
 
-        if ( [] === $items ) {
+        // Die Erfolgszeile ist fuer Menschen. Fuer json, csv und yaml traegt
+        // stdout nur die Daten — auch die leere Liste, wie bei `verify`; sonst
+        // stuende in `--format=json > datei.json` ein Satz statt `[]`.
+        if ( [] === $items && 'table' === $format ) {
             WP_CLI::success( __( 'No areoi/* and no creabb/* block found.', 'crea-bootstrap-blocks' ) );
 
             return;
@@ -119,10 +124,18 @@ class Migrate_Command {
             WP_CLI::log( '' );
             WP_CLI::log(
                 sprintf(
-                    /* translators: 1: number of carriers, 2: number of block entries. */
-                    __( '%1$d carriers, %2$d block entries.', 'crea-bootstrap-blocks' ),
-                    count( $snapshot['rows'] ),
-                    count( $snapshot['attributes'] )
+                    /* translators: 1: e.g. "12 carriers", 2: e.g. "1 block entry" */
+                    __( '%1$s, %2$s.', 'crea-bootstrap-blocks' ),
+                    sprintf(
+                        /* translators: %d: number of carriers. */
+                        _n( '%d carrier', '%d carriers', count( $snapshot['rows'] ), 'crea-bootstrap-blocks' ),
+                        count( $snapshot['rows'] )
+                    ),
+                    sprintf(
+                        /* translators: %d: number of block entries. */
+                        _n( '%d block entry', '%d block entries', count( $snapshot['attributes'] ), 'crea-bootstrap-blocks' ),
+                        count( $snapshot['attributes'] )
+                    )
                 )
             );
         }
@@ -166,7 +179,7 @@ class Migrate_Command {
         // Revisionen sind Standardumfang. `verify` prueft sie ebenfalls
         // standardmaessig; waeren sie hier opt-in, meldete `verify` nach jedem
         // planmaessigen Lauf die unmigrierten Revisionen und sperrte die
-        // Abnahme (05-migration.md, „Fundstellen" und `migrate verify`).
+        // Abnahme (siehe Klassen-Docblock und `migrate verify`).
         $revisions = ! isset( $assoc_args['skip-revisions'] );
 
         // 1 — doctor erneut ausfuehren. Der Zustand kann sich seit dem letzten
@@ -221,10 +234,18 @@ class Migrate_Command {
 
         WP_CLI::log(
             sprintf(
-                /* translators: 1: number of carriers, 2: number of blocks. */
-                __( '    %1$d carriers, %2$d blocks', 'crea-bootstrap-blocks' ),
-                count( $before['rows'] ),
-                array_sum( $before_counts )
+                /* translators: 1: e.g. "12 carriers", 2: e.g. "1 block"; the leading spaces indent the line */
+                __( '    %1$s, %2$s', 'crea-bootstrap-blocks' ),
+                sprintf(
+                    /* translators: %d: number of carriers. */
+                    _n( '%d carrier', '%d carriers', count( $before['rows'] ), 'crea-bootstrap-blocks' ),
+                    count( $before['rows'] )
+                ),
+                sprintf(
+                    /* translators: %d: number of blocks. */
+                    _n( '%d block', '%d blocks', array_sum( $before_counts ), 'crea-bootstrap-blocks' ),
+                    array_sum( $before_counts )
+                )
             )
         );
 
@@ -248,8 +269,8 @@ class Migrate_Command {
         if ( [] !== $before['errors'] && ! $dry_run ) {
             WP_CLI::error(
                 sprintf(
-                    /* translators: %d: number of findings. */
-                    __( '%d carriers cannot be read. Nothing has been written.', 'crea-bootstrap-blocks' ),
+                    /* translators: %d: number of carriers. */
+                    _n( '%d carrier cannot be read. Nothing has been written.', '%d carriers cannot be read. Nothing has been written.', count( $before['errors'] ), 'crea-bootstrap-blocks' ),
                     count( $before['errors'] )
                 )
             );
@@ -268,7 +289,7 @@ class Migrate_Command {
             WP_CLI::log(
                 sprintf(
                     /* translators: %d: number of block delimiters that would change. */
-                    __( '    %d block delimiters would be rewritten', 'crea-bootstrap-blocks' ),
+                    _n( '    %d block delimiter would be rewritten', '    %d block delimiters would be rewritten', $would, 'crea-bootstrap-blocks' ),
                     $would
                 )
             );
@@ -319,7 +340,12 @@ class Migrate_Command {
                 WP_CLI::error(
                     sprintf(
                         /* translators: %d: number of findings. */
-                        __( 'Dry run: %d findings — see the warnings above. Nothing was written, and a real run would not pass.', 'crea-bootstrap-blocks' ),
+                        _n(
+                            'Dry run: %d finding — see the warning above. Nothing was written, and a real run would not pass.',
+                            'Dry run: %d findings — see the warnings above. Nothing was written, and a real run would not pass.',
+                            count( $dry_findings ),
+                            'crea-bootstrap-blocks'
+                        ),
                         count( $dry_findings )
                     )
                 );
@@ -383,8 +409,8 @@ class Migrate_Command {
 
             WP_CLI::error(
                 sprintf(
-                    /* translators: %d: number of findings. */
-                    __( '%d carriers cannot be rewritten. Nothing has been written.', 'crea-bootstrap-blocks' ),
+                    /* translators: %d: number of carriers. */
+                    _n( '%d carrier cannot be rewritten. Nothing has been written.', '%d carriers cannot be rewritten. Nothing has been written.', count( $probe['errors'] ), 'crea-bootstrap-blocks' ),
                     count( $probe['errors'] )
                 )
             );
@@ -412,7 +438,7 @@ class Migrate_Command {
         WP_CLI::log(
             sprintf(
                 /* translators: %d: number of rewritten carriers. */
-                __( '    %d carriers rewritten', 'crea-bootstrap-blocks' ),
+                _n( '    %d carrier rewritten', '    %d carriers rewritten', $written, 'crea-bootstrap-blocks' ),
                 $written
             )
         );
@@ -425,10 +451,18 @@ class Migrate_Command {
 
         WP_CLI::log(
             sprintf(
-                /* translators: 1: number of carriers, 2: number of blocks. */
-                __( '    %1$d carriers, %2$d blocks', 'crea-bootstrap-blocks' ),
-                count( $after['rows'] ),
-                array_sum( $after_counts )
+                /* translators: 1: e.g. "12 carriers", 2: e.g. "1 block"; the leading spaces indent the line */
+                __( '    %1$s, %2$s', 'crea-bootstrap-blocks' ),
+                sprintf(
+                    /* translators: %d: number of carriers. */
+                    _n( '%d carrier', '%d carriers', count( $after['rows'] ), 'crea-bootstrap-blocks' ),
+                    count( $after['rows'] )
+                ),
+                sprintf(
+                    /* translators: %d: number of blocks. */
+                    _n( '%d block', '%d blocks', array_sum( $after_counts ), 'crea-bootstrap-blocks' ),
+                    array_sum( $after_counts )
+                )
             )
         );
 
@@ -450,7 +484,7 @@ class Migrate_Command {
             WP_CLI::error(
                 sprintf(
                     /* translators: 1: number of findings, 2: backup path. */
-                    __( 'Reconciliation failed with %1$d findings. Restore the backup: %2$s', 'crea-bootstrap-blocks' ),
+                    _n( 'Reconciliation failed with %1$d finding. Restore the backup: %2$s', 'Reconciliation failed with %1$d findings. Restore the backup: %2$s', count( $findings ), 'crea-bootstrap-blocks' ),
                     count( $findings ),
                     '' !== $backup['path'] ? $backup['path'] : __( '(none taken)', 'crea-bootstrap-blocks' )
                 )
@@ -459,10 +493,18 @@ class Migrate_Command {
 
         WP_CLI::log(
             sprintf(
-                /* translators: 1: number of block types, 2: number of block entries. */
-                __( '    %1$d block types and %2$d block entries match exactly', 'crea-bootstrap-blocks' ),
-                count( $before_counts ),
-                count( $before['attributes'] )
+                /* translators: 1: e.g. "5 block types", 2: e.g. "1 block entry"; the leading spaces indent the line */
+                __( '    %1$s and %2$s match exactly', 'crea-bootstrap-blocks' ),
+                sprintf(
+                    /* translators: %d: number of block types. */
+                    _n( '%d block type', '%d block types', count( $before_counts ), 'crea-bootstrap-blocks' ),
+                    count( $before_counts )
+                ),
+                sprintf(
+                    /* translators: %d: number of block entries. */
+                    _n( '%d block entry', '%d block entries', count( $before['attributes'] ), 'crea-bootstrap-blocks' ),
+                    count( $before['attributes'] )
+                )
             )
         );
 
@@ -534,6 +576,10 @@ class Migrate_Command {
     /**
      * Reports every `areoi/*` block that is left.
      *
+     * Opening and closing block delimiters both count: a stray
+     * `<!-- /wp:areoi/… -->` is a leftover and fails the check, even when no
+     * opening delimiter is left.
+     *
      * ## OPTIONS
      *
      * [--skip-revisions]
@@ -542,15 +588,24 @@ class Migrate_Command {
      * run was started with `--skip-revisions` as well.
      *
      * [--format=<format>]
-     * : Output format for the per-source table.
+     * : Format of the per-source table: table, csv, json or yaml.
+     * Without it, only the summary line is printed. The table has
+     * the columns `source` and `areoi_left`. `table` adds it to the usual
+     * lines; `csv`, `json` and `yaml` print nothing but the data on stdout,
+     * and the summary of a leftover goes to stderr as a warning. The exit
+     * code is the verdict in every format: 0 clean, 1 leftover.
+     * ---
+     * options:
+     *   - table
+     *   - csv
+     *   - json
+     *   - yaml
+     * ---
      *
      * ## EXAMPLES
      *
      *     wp creabb migrate verify
-     *
-     * Gezaehlt werden OEFFNENDE UND SCHLIESSENDE Begrenzer (05-migration.md):
-     * Ein verwaister `<!-- /wp:areoi/… -->` ist ein Treffer und sperrt die
-     * Abnahme, auch wenn kein einziger oeffnender Begrenzer mehr dasteht.
+     *     wp creabb migrate verify --format=json > after-migration.json
      *
      * @when after_wp_load
      *
@@ -571,8 +626,8 @@ class Migrate_Command {
             $hits[ $source ] = 0;
         }
 
-        // OEFFNENDE UND SCHLIESSENDE BEGRENZER. `05-migration.md` sagt es
-        // woertlich: „Gezaehlt werden oeffnende UND schliessende Begrenzer —
+        // OEFFNENDE UND SCHLIESSENDE BEGRENZER. Die Abnahmeregel der Migration
+        // lautet woertlich: „Gezaehlt werden oeffnende UND schliessende Begrenzer —
         // ein verwaister `<!-- /wp:areoi/… -->` ist ein Treffer." Ein Traeger,
         // in dem nur noch ein Schliesser steht, ist ein areoi-Rest in der
         // Datenbank; im Editor erscheint der zugehoerige Block als „unerwarteter
@@ -594,7 +649,27 @@ class Migrate_Command {
 
         $summary = Migration_Support::verify_summary( $hits, $revisions );
 
-        WP_CLI::log( $summary['message'] );
+        /*
+         * `--format` GIBT DIE TABELLE JE FUNDSTELLE AUS (seit 1.1.0; vorher
+         * stand die Option im Docblock und wurde nie gelesen). Ohne die Option
+         * bleibt die Ausgabe, wie sie war. `table` ist fuer Menschen und
+         * behaelt die bisherigen Zeilen; `csv`, `json` und `yaml` sind fuer
+         * Skripte — auf stdout steht dann NUR die Tabelle, sonst liesse sich
+         * die Ausgabe nicht weiterreichen. Die Abnahme bleibt in jedem Format
+         * der Exit-Code.
+         */
+        $format = isset( $assoc_args['format'] ) ? (string) $assoc_args['format'] : '';
+        $human  = '' === $format || 'table' === $format;
+
+        if ( '' !== $format ) {
+            \WP_CLI\Utils\format_items( $format, Migration_Support::verify_rows( $hits ), Migration_Support::VERIFY_FIELDS );
+        }
+
+        if ( $human ) {
+            WP_CLI::log( $summary['message'] );
+        } elseif ( 'ok' !== $summary['status'] ) {
+            WP_CLI::warning( $summary['message'] );
+        }
 
         /*
          * UND DIE BEANSTANDUNGEN DES INVENTARS. `snapshot()` sammelt jeden
@@ -613,15 +688,16 @@ class Migrate_Command {
             WP_CLI::halt( 1 );
         }
 
-        WP_CLI::success( __( 'verify passed.', 'crea-bootstrap-blocks' ) );
+        if ( $human ) {
+            WP_CLI::success( __( 'verify passed.', 'crea-bootstrap-blocks' ) );
+        }
     }
 
     /**
      * Restores a dump written by `migrate run`.
      *
-     * DER NOTAUSGANG. Er spielt eine ganze Datenbank ein und wird deshalb
-     * ausdruecklich bestaetigt; `--yes` ueberspringt die Rueckfrage nur, wenn
-     * jemand das ausdruecklich will.
+     * This imports a whole database and overwrites the current one, so it
+     * asks for confirmation first. `--yes` skips the question.
      *
      * ## OPTIONS
      *
@@ -641,6 +717,9 @@ class Migrate_Command {
      * @param array<string, string> $assoc_args Associative arguments.
      */
     public function rollback( array $args, array $assoc_args ): void {
+        // DER NOTAUSGANG. Er spielt eine ganze Datenbank ein und wird deshalb
+        // ausdruecklich bestaetigt; `--yes` ueberspringt die Rueckfrage nur,
+        // wenn jemand das ausdruecklich will.
         $path = isset( $assoc_args['from'] ) ? (string) $assoc_args['from'] : '';
 
         $decision = Migration_Support::rollback_decision( $path, is_file( $path ), is_readable( $path ) );
@@ -681,8 +760,6 @@ class Migrate_Command {
                 }
 
                 WP_CLI::error( __( 'The dump could not be unpacked.', 'crea-bootstrap-blocks' ) );
-
-                return;
             }
 
             while ( ! gzeof( $in ) ) {
@@ -704,8 +781,6 @@ class Migrate_Command {
                             $path
                         )
                     );
-
-                    return;
                 }
 
                 if ( false === fwrite( $out, $chunk ) ) {
@@ -714,8 +789,6 @@ class Migrate_Command {
                     wp_delete_file( $plain );
 
                     WP_CLI::error( __( 'The dump could not be unpacked — nothing was imported.', 'crea-bootstrap-blocks' ) );
-
-                    return;
                 }
             }
 
@@ -744,8 +817,6 @@ class Migrate_Command {
                     $path
                 )
             );
-
-            return;
         }
 
         WP_CLI::runcommand(
@@ -800,11 +871,13 @@ class Migrate_Command {
             // @phpstan-ignore function.impossibleType (Fremdklasse; die Wache ist Absicht, siehe oben.)
             && method_exists( '\Blockstudio\Static_Prerender_Runtime', 'purge' )
         ) {
+            $purged = (int) \Blockstudio\Static_Prerender_Runtime::purge();
+
             WP_CLI::log(
                 sprintf(
                     /* translators: %d: number of removed cache files. */
-                    __( '    Blockstudio static prerender cache: %d files removed', 'crea-bootstrap-blocks' ),
-                    (int) \Blockstudio\Static_Prerender_Runtime::purge()
+                    _n( '    Blockstudio static prerender cache: %d file removed', '    Blockstudio static prerender cache: %d files removed', $purged, 'crea-bootstrap-blocks' ),
+                    $purged
                 )
             );
         } else {
@@ -894,8 +967,6 @@ class Migrate_Command {
                     $path
                 )
             );
-
-            return;
         }
 
         $plain = str_ends_with( $path, '.gz' ) ? substr( $path, 0, -3 ) : $path;
@@ -908,8 +979,6 @@ class Migrate_Command {
                     $plain
                 )
             );
-
-            return;
         }
 
         WP_CLI::runcommand(
@@ -950,8 +1019,6 @@ class Migrate_Command {
             }
 
             WP_CLI::error( __( 'The dump could not be compressed.', 'crea-bootstrap-blocks' ) );
-
-            return;
         }
 
         $written = 0;
@@ -974,8 +1041,6 @@ class Migrate_Command {
                         $path
                     )
                 );
-
-                return;
             }
 
             $written += strlen( $chunk );
@@ -996,15 +1061,21 @@ class Migrate_Command {
         if ( null === $verified || $verified !== $written ) {
             WP_CLI::error(
                 sprintf(
-                    /* translators: 1: backup path, 2: expected byte count, 3: byte count read back. */
-                    __( 'The backup %1$s does not read back completely: %2$d bytes written, %3$d bytes read. The uncompressed dump is kept.', 'crea-bootstrap-blocks' ),
+                    /* translators: 1: backup path, 2: e.g. "2048 bytes" written, 3: e.g. "1 byte" read back */
+                    __( 'The backup %1$s does not read back completely: %2$s written, %3$s read. The uncompressed dump is kept.', 'crea-bootstrap-blocks' ),
                     $path,
-                    $written,
-                    (int) $verified
+                    sprintf(
+                        /* translators: %d: number of bytes. */
+                        _n( '%d byte', '%d bytes', $written, 'crea-bootstrap-blocks' ),
+                        $written
+                    ),
+                    sprintf(
+                        /* translators: %d: number of bytes. */
+                        _n( '%d byte', '%d bytes', (int) $verified, 'crea-bootstrap-blocks' ),
+                        (int) $verified
+                    )
                 )
             );
-
-            return;
         }
 
         wp_delete_file( $plain );
@@ -1164,7 +1235,7 @@ class Migrate_Command {
      * Rewrites `wp_postmeta.meta_value`, in one transaction.
      *
      * KEIN ROHES UPDATE AUF meta_value. Ein Metawert kann serialisiert sein —
-     * bei „Drittplugins, die Blockmarkup in Meta ablegen" (05-migration.md) ist
+     * bei „Drittplugins, die Blockmarkup in Meta ablegen" (Fundstelle `postmeta`) ist
      * er es, sobald ein Array im Spiel ist. Dann steht der Blockkommentar als
      * Zeichenkette INNERHALB der Serialisierung, und der Attribut-Container
      * veraendert seine Bytelaenge (S-4). Ein zurueckgeschriebener Rohstring
@@ -1345,8 +1416,8 @@ class Migrate_Command {
 
         WP_CLI::error(
             sprintf(
-                /* translators: 1: number of findings, 2: backup path. */
-                __( '%1$d carriers could not be rewritten. Restore the backup: %2$s', 'crea-bootstrap-blocks' ),
+                /* translators: 1: number of carriers, 2: backup path. */
+                _n( '%1$d carrier could not be rewritten. Restore the backup: %2$s', '%1$d carriers could not be rewritten. Restore the backup: %2$s', count( $errors ), 'crea-bootstrap-blocks' ),
                 count( $errors ),
                 '' !== $backup_path ? $backup_path : __( '(none taken)', 'crea-bootstrap-blocks' )
             )

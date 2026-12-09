@@ -57,8 +57,8 @@
  *      gueltige Daten ohne Wirkung.
  *   5. Kein `areoi_is_lightspeed()`-Zweig — das Muster-Partial liefert von
  *      sich aus den Leerstring.
- *   6. Normalisierter Whitespace. Der DOM-Diff aus 06-verifikation.md
- *      normalisiert vor dem Vergleich; Elementstruktur und Klassenreihenfolge
+ *   6. Normalisierter Whitespace. Der DOM-Diff der Abnahme
+ *      (`wp creabb snapshot diff`) normalisiert vor dem Vergleich; Elementstruktur und Klassenreihenfolge
  *      sind unveraendert. Das Original setzt jede der vier Schichten mit
  *      Zeilenumbruch und Tabulatoren zusammen und laesst zwischen ihnen
  *      Leerzeilen stehen (`:30-56`); hier stehen sie ohne Trennzeichen

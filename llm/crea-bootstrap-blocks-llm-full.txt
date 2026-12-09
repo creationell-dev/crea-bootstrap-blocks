@@ -1,6 +1,6 @@
-# CreaBootstrapBlocks — Volltext fuer Agenten
+# CreaBootstrapBlocks — Volltext für Agenten
 
-## REGEL 1 — Attributwerte gehoeren in den blockstudio-Container
+## REGEL 1 — Attributwerte gehören in den blockstudio-Container
 
 Das ist die wichtigste Regel dieses Dokuments, und die einzige, deren
 Verletzung STILL schiefgeht: Es gibt keine Fehlermeldung. Werte, die NUR flach
@@ -15,32 +15,32 @@ RICHTIG:
 
     <!-- wp:creabb/container {"container":"container-fluid","padding_top_xs":"40","blockstudio":{"name":"creabb/container","attributes":{"container":"container-fluid","padding_top_xs":"40"}}} /-->
 
-Die Schluessel, die Werte und ihre Reihenfolge bleiben gleich; es kommt genau
-eine Ebene DAZU. Der Schluessel `name` im Container wiederholt den Blocknamen.
+Die Schlüssel, die Werte und ihre Reihenfolge bleiben gleich; es kommt genau
+eine Ebene DAZU. Der Schlüssel `name` im Container wiederholt den Blocknamen.
 
 **Die flache Ebene bleibt stehen — sie wird nicht verschoben.** Das ist kein
-Versehen und keine Redundanz, die man aufraeumen sollte:
+Versehen und keine Redundanz, die man aufräumen sollte:
 
-- Der WordPress-Kern liest einige Attribute ausschliesslich oben, weil sie aus
+- Der WordPress-Kern liest einige Attribute ausschließlich oben, weil sie aus
   `supports` kommen und keine Blockstudio-Felder sind — `className` und
-  `anchor` sind die beiden haeufigsten. Blockstudio raeumt jeden Nicht-Feld-
-  Schluessel aus dem Container; wer sich auf ihn allein verlaesst, verliert die
+  `anchor` sind die beiden häufigsten. Blockstudio räumt jeden Nicht-Feld-
+  Schlüssel aus dem Container; wer sich auf ihn allein verlässt, verliert die
   CSS-Klasse und das `id`-Attribut im Markup.
 - Blockstudio baut den Block aus der oberen Ebene, BEVOR es den Container
   hineinmischt.
 
-**Welche Ebene beim Rendern gewinnt:** der Container. Wer einen Wert aendern
-will, aendert ihn im Container — eine Aenderung nur an der flachen Kopie bleibt
-wirkungslos, und genau das geht still schief. Am besten aendert man beide, dann
-stimmen sie ueberein.
+**Welche Ebene beim Rendern gewinnt:** der Container. Wer einen Wert ändern
+will, ändert ihn im Container — eine Änderung nur an der flachen Kopie bleibt
+wirkungslos, und genau das geht still schief. Am besten ändert man beide, dann
+stimmen sie überein.
 
-Ausgenommen von der Verdopplung sind die Buchfuehrungsattribute des
+Ausgenommen von der Verdopplung sind die Buchführungsattribute des
 WordPress-Kerns (`lock`, `metadata`): Sie stehen NUR oben, weil der Kern sie
 dort liest und sie keine Blockstudio-Felder sind.
 
 Wer das nicht selbst umsetzen will, ruft die Ability
 `crea-bootstrap-blocks/build-block-markup` auf: Sie nimmt flache Attributwerte
-entgegen und gibt korrektes Markup zurueck, samt einem Hinweis dazu, welche
+entgegen und gibt korrektes Markup zurück, samt einem Hinweis dazu, welche
 Ebene beim Rendern gewinnt.
 
 ## Gerendertes Markup und generiertes CSS
@@ -129,7 +129,8 @@ weiterzulaufen.
 `CREA_BOOTSTRAP_BLOCKS_LEGACY_BLOCKS` (Default `true`) sind bewusst
 Konstanten und keine Filter: Sie werden einmal pro Seite/Theme umgestellt,
 nicht laufend abgefragt. `LEGACY_CLASSES` steuert, ob `areoi-*`-Klassen
-zusätzlich zu `creabb-*` ausgegeben werden (siehe `20-render`).
+zusätzlich zu `creabb-*` ausgegeben werden (siehe Abschnitt „Gerendertes
+Markup und generiertes CSS").
 `LEGACY_BLOCKS` steuert, ob die `areoi/*`-Aliasblöcke überhaupt registriert
 sind und im Editor rendern.
 
@@ -163,7 +164,8 @@ von sich aus wählen.
 ### 3. `block_id` ist die Klammer zum generierten CSS
 
 `block_id` ist eine UUID und der Selektor `.block-<uuid>` des generierten
-Inline-CSS (siehe `20-render`). Wer sie beim Erzeugen oder Ändern von Markup
+Inline-CSS (siehe Abschnitt „Gerendertes Markup und generiertes CSS").
+Wer sie beim Erzeugen oder Ändern von Markup
 weglässt oder verändert, verliert damit alle über dieses Attribut
 adressierten Abstände und Höhen — das Markup rendert weiter, nur ohne die
 zugehörige Regel.
@@ -190,8 +192,8 @@ den Attributtyp, außer an den drei numerischen Attributen von
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/accordion-item
-Grundstruktur beim Einfuegen: creabb/accordion-item
+Erlaubte Kindblöcke: creabb/accordion-item
+Grundstruktur beim Einfügen: creabb/accordion-item
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -246,8 +248,8 @@ Elternblock: keiner
 
 Kategorie: creabb-strips
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/banner-item
-Grundstruktur beim Einfuegen: creabb/banner-item; creabb/banner-item > core/heading; creabb/banner-item > core/paragraph; creabb/banner-item > creabb/button; creabb/banner-item; creabb/banner-item > core/heading; creabb/banner-item; creabb/banner-item > core/heading
+Erlaubte Kindblöcke: creabb/banner-item
+Grundstruktur beim Einfügen: creabb/banner-item; creabb/banner-item > core/heading; creabb/banner-item > core/paragraph; creabb/banner-item > creabb/button; creabb/banner-item; creabb/banner-item > core/heading; creabb/banner-item; creabb/banner-item > core/heading
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -265,7 +267,7 @@ Grundstruktur beim Einfuegen: creabb/banner-item; creabb/banner-item > core/head
 
 Kategorie: creabb-strips
 Elternblock: creabb/banner
-Erlaubte Kindbloecke: core/heading, core/paragraph, creabb/button, core/image, core/video, creabb/icon
+Erlaubte Kindblöcke: core/heading, core/paragraph, creabb/button, core/image, core/video, creabb/icon
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -411,7 +413,7 @@ Elternblock: keiner
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/dropdown-item
+Erlaubte Kindblöcke: creabb/dropdown-item
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -527,8 +529,8 @@ Erlaubte Kindbloecke: creabb/dropdown-item
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/button
-Grundstruktur beim Einfuegen: creabb/button; creabb/button
+Erlaubte Kindblöcke: creabb/button
+Grundstruktur beim Einfügen: creabb/button; creabb/button
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -546,8 +548,8 @@ Grundstruktur beim Einfuegen: creabb/button; creabb/button
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/card-header, creabb/card-body, creabb/card-footer, creabb/list-group, core/image, core/video, core/post-featured-image
-Grundstruktur beim Einfuegen: creabb/card-header; creabb/card-body; creabb/card-footer
+Erlaubte Kindblöcke: creabb/card-header, creabb/card-body, creabb/card-footer, creabb/list-group, core/image, core/video, core/post-featured-image
+Grundstruktur beim Einfügen: creabb/card-header; creabb/card-body; creabb/card-footer
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -602,8 +604,8 @@ Elternblock: creabb/card
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/card
-Grundstruktur beim Einfuegen: creabb/card
+Erlaubte Kindblöcke: creabb/card
+Grundstruktur beim Einfügen: creabb/card
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -637,8 +639,8 @@ Elternblock: creabb/card
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/carousel-item
-Grundstruktur beim Einfuegen: creabb/carousel-item
+Erlaubte Kindblöcke: creabb/carousel-item
+Grundstruktur beim Einfügen: creabb/carousel-item
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -662,7 +664,7 @@ Grundstruktur beim Einfuegen: creabb/carousel-item
 
 Kategorie: creabb-components
 Elternblock: creabb/carousel
-Grundstruktur beim Einfuegen: creabb/strip; creabb/strip > creabb/container; creabb/strip > creabb/container > creabb/row; creabb/strip > creabb/container > creabb/row > creabb/column
+Grundstruktur beim Einfügen: creabb/strip; creabb/strip > creabb/container; creabb/strip > creabb/container > creabb/row; creabb/strip > creabb/container > creabb/row > creabb/column
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -854,7 +856,7 @@ Elternblock: keiner
 
 Kategorie: creabb-layout
 Elternblock: keiner
-Grundstruktur beim Einfuegen: creabb/row; creabb/row > creabb/column
+Grundstruktur beim Einfügen: creabb/row; creabb/row > creabb/column
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -970,8 +972,8 @@ Grundstruktur beim Einfuegen: creabb/row; creabb/row > creabb/column
 
 Kategorie: creabb-strips
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/content-grid-item
-Grundstruktur beim Einfuegen: creabb/content-grid-item; creabb/content-grid-item; creabb/content-grid-item
+Erlaubte Kindblöcke: creabb/content-grid-item
+Grundstruktur beim Einfügen: creabb/content-grid-item; creabb/content-grid-item; creabb/content-grid-item
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -1563,8 +1565,8 @@ Elternblock: keiner
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/list-group-item
-Grundstruktur beim Einfuegen: creabb/list-group-item
+Erlaubte Kindblöcke: creabb/list-group-item
+Grundstruktur beim Einfügen: creabb/list-group-item
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -1823,8 +1825,8 @@ Kontext: allowResize, imageCrop, fixedHeight
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/modal-header, creabb/modal-body, creabb/modal-footer
-Grundstruktur beim Einfuegen: creabb/modal-header; creabb/modal-body; creabb/modal-footer
+Erlaubte Kindblöcke: creabb/modal-header, creabb/modal-body, creabb/modal-footer
+Grundstruktur beim Einfügen: creabb/modal-header; creabb/modal-body; creabb/modal-footer
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -1866,8 +1868,8 @@ Elternblock: creabb/modal
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/nav-and-tab-item
-Grundstruktur beim Einfuegen: creabb/nav-and-tab-item; creabb/nav-and-tab-item
+Erlaubte Kindblöcke: creabb/nav-and-tab-item
+Grundstruktur beim Einfügen: creabb/nav-and-tab-item; creabb/nav-and-tab-item
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -1920,8 +1922,8 @@ Elternblock: creabb/nav-and-tab
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/offcanvas-header, creabb/offcanvas-body
-Grundstruktur beim Einfuegen: creabb/offcanvas-header; creabb/offcanvas-body
+Erlaubte Kindblöcke: creabb/offcanvas-header, creabb/offcanvas-body
+Grundstruktur beim Einfügen: creabb/offcanvas-header; creabb/offcanvas-body
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -2249,8 +2251,8 @@ Elternblock: keiner
 
 Kategorie: creabb-layout
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/column, creabb/column-break
-Grundstruktur beim Einfuegen: creabb/column
+Erlaubte Kindblöcke: creabb/column, creabb/column-break
+Grundstruktur beim Einfügen: creabb/column
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -2393,7 +2395,7 @@ Elternblock: keiner
 
 Kategorie: creabb-layout
 Elternblock: keiner
-Grundstruktur beim Einfuegen: creabb/container; creabb/container > creabb/row; creabb/container > creabb/row > creabb/column
+Grundstruktur beim Einfügen: creabb/container; creabb/container > creabb/row; creabb/container > creabb/row > creabb/column
 
 - preview (boolean), Default: false
 - align (string), Default: 'full', erlaubt: full | wide
@@ -2516,8 +2518,8 @@ Grundstruktur beim Einfuegen: creabb/container; creabb/container > creabb/row; c
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/div
-Grundstruktur beim Einfuegen: creabb/nav-and-tab; creabb/nav-and-tab > creabb/nav-and-tab-item; creabb/nav-and-tab > creabb/nav-and-tab-item; creabb/div; creabb/div > core/paragraph; creabb/div; creabb/div > core/paragraph
+Erlaubte Kindblöcke: creabb/div
+Grundstruktur beim Einfügen: creabb/nav-and-tab; creabb/nav-and-tab > creabb/nav-and-tab-item; creabb/nav-and-tab > creabb/nav-and-tab-item; creabb/div; creabb/div > core/paragraph; creabb/div; creabb/div > core/paragraph
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -2533,8 +2535,8 @@ Grundstruktur beim Einfuegen: creabb/nav-and-tab; creabb/nav-and-tab > creabb/na
 
 Kategorie: creabb-components
 Elternblock: keiner
-Erlaubte Kindbloecke: creabb/toast-header, creabb/toast-body
-Grundstruktur beim Einfuegen: creabb/toast-header; creabb/toast-body
+Erlaubte Kindblöcke: creabb/toast-header, creabb/toast-body
+Grundstruktur beim Einfügen: creabb/toast-header; creabb/toast-body
 
 - preview (boolean), Default: false
 - anchor (string), Default: false
@@ -2563,17 +2565,17 @@ Elternblock: creabb/toast
 - block_id (string), Default: NULL
 
 
-## Was beim Einfuegen wirklich gesaet wird
+## Was beim Einfügen wirklich gesät wird
 
 Die Grundstrukturen oben stehen in der Form des Alt-Plugins. Beim Ausliefern
-gilt zweierlei zusaetzlich:
+gilt zweierlei zusätzlich:
 
 - Der PLATZHALTERTEXT des Originals wird gestrichen. `creabb/banner` und
-  `creabb/tabs` saeen ihre Struktur ohne Inhalt — eine Ueberschrift und ein
+  `creabb/tabs` säen ihre Struktur ohne Inhalt — eine Überschrift und ein
   Absatz entstehen LEER, nicht mit "Enter Heading" oder "Tab 1 Content".
   Die Beschriftung eines Reiters ("Tab 1") bleibt: Sie beschriftet ein
-  Strukturelement, statt es zu fuellen.
-- Die `areoi/*`-Aliasbloecke saeen GAR NICHTS. Sie tragen bestehenden Inhalt
-  aus dem Alt-Plugin; eine Grundstruktur in sie zu saeen wuerde Daten
-  aendern, ohne dass jemand etwas eingegeben hat. Ihre `allowedBlocks`
+  Strukturelement, statt es zu füllen.
+- Die `areoi/*`-Aliasblöcke säen GAR NICHTS. Sie tragen bestehenden Inhalt
+  aus dem Alt-Plugin; eine Grundstruktur in sie zu säen würde Daten
+  ändern, ohne dass jemand etwas eingegeben hat. Ihre `allowedBlocks`
   bleiben — das ist eine Schranke, keine Saat.

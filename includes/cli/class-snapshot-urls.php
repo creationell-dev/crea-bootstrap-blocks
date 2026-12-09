@@ -243,7 +243,7 @@ class Snapshot_Urls {
      * (Zeitueberschreitung, 502, Netzwerkfehler), stuende dann in keinem der
      * beiden Verzeichnisse; die Paarbildung faende sie weder unter `missing`
      * noch unter `extra`, der Vergleich meldete null Fehler und der Lauf endete
-     * mit Exit 0. `06-verifikation.md` sagt aber „jede betroffene URL, nicht
+     * mit Exit 0. Die Abnahme verlangt aber „jede betroffene URL, nicht
      * eine Stichprobe" — und genau diese Zusage waere still gebrochen.
      *
      * Mit der angeforderten Zahl im Verzeichnis kann `snapshot diff` sie gegen

@@ -35,6 +35,26 @@ final class Abilities {
     public const CATEGORY = 'crea-bootstrap-blocks';
 
     /**
+     * Capability of the five reading abilities.
+     *
+     * EINE Quelle fuer zwei Stellen: `may_read()` fragt sie ab, und auf
+     * WordPress 7.2 wird sie als `required_capabilities` deklariert. Laufen
+     * die beiden auseinander, zeigt die REST-Liste eine Faehigkeit an, die
+     * dann abgewiesen wird — oder verschweigt eine, die laufen wuerde.
+     */
+    public const CAP_READ = 'edit_posts';
+
+    /**
+     * Capability of the diagnosis — the same single source for `may_diagnose()`.
+     */
+    public const CAP_DIAGNOSE = 'manage_options';
+
+    /**
+     * Filter that decides `meta.mcp.public` per ability.
+     */
+    public const MCP_PUBLIC_FILTER = 'crea_bootstrap_blocks_ability_mcp_public';
+
+    /**
      * Whether init() has already run.
      *
      * @var bool
@@ -73,13 +93,20 @@ final class Abilities {
             return;
         }
 
-        wp_register_ability_category(
+        $category = wp_register_ability_category(
             self::CATEGORY,
             [
                 'label'       => __( 'CreaBootstrapBlocks', 'crea-bootstrap-blocks' ),
                 'description' => __( 'Read-only insight into the blocks, their attribute contract and their markup.', 'crea-bootstrap-blocks' ),
             ]
         );
+
+        // Der Kern liefert bei JEDEM Fehlschlag `null` und meldet ihn nur ueber
+        // `_doing_it_wrong()`, das im Betrieb schweigt. Ohne Kategorie weist er
+        // danach alle sechs Faehigkeiten ab.
+        if ( null === $category ) {
+            self::log( 'ability category ' . self::CATEGORY . ' was not registered (wp_register_ability_category() returned null).' );
+        }
     }
 
     /**
@@ -99,11 +126,7 @@ final class Abilities {
                 'description'         => __( 'Lists every registered creabb/ block with its category, parent and attribute count.', 'crea-bootstrap-blocks' ),
                 'execute_callback'    => [ self::class, 'run_list_blocks' ],
                 'permission_callback' => [ self::class, 'may_read' ],
-                'input_schema'        => [
-                    'type'                 => 'object',
-                    'properties'           => [],
-                    'additionalProperties' => false,
-                ],
+                'input_schema'        => self::empty_input_schema(),
             ]
         );
 
@@ -191,11 +214,7 @@ final class Abilities {
                 'description'         => __( 'Reports the Blockstudio version, the state of the legacy switches and how many blocks and contracts are present.', 'crea-bootstrap-blocks' ),
                 'execute_callback'    => [ self::class, 'run_diagnose' ],
                 'permission_callback' => [ self::class, 'may_diagnose' ],
-                'input_schema'        => [
-                    'type'                 => 'object',
-                    'properties'           => [],
-                    'additionalProperties' => false,
-                ],
+                'input_schema'        => self::empty_input_schema(),
             ]
         );
     }
@@ -648,8 +667,8 @@ final class Abilities {
             if ( is_string( $attribut ) && isset( $vertrag[ $attribut ] ) ) {
                 /*
                  * Review-Fund Aufgabe 8, Befund 1 (Wichtig): die
-                 * Spezifikation (09-spike-und-bauplan.md, Teil 9) verspricht
-                 * "falsche Typen" als Befund; dieser Zweig kannte bisher nur
+                 * Faehigkeit soll auch einen falschen Wertetyp als
+                 * Befund melden; dieser Zweig kannte bisher nur
                  * missing_container und unknown_attribute — $wert wurde
                  * gebunden und nie gelesen. Die Typpruefung selbst stand
                  * danach WORTGLEICH hier und in contract_errors()
@@ -889,7 +908,7 @@ final class Abilities {
      * braucht auch keine Blockschemata.
      */
     public static function may_read(): bool {
-        return current_user_can( 'edit_posts' );
+        return current_user_can( self::CAP_READ );
     }
 
     /**
@@ -899,7 +918,136 @@ final class Abilities {
      * und den Zustand der Alt-Optionen. Das ist Betriebswissen.
      */
     public static function may_diagnose(): bool {
-        return current_user_can( 'manage_options' );
+        return current_user_can( self::CAP_DIAGNOSE );
+    }
+
+    /**
+     * The `required_capabilities` list for one capability, or nothing.
+     *
+     * NUR AUF WP 7.2. Erst dort kennt `WP_Ability` die Eigenschaft; 6.9 bis
+     * 7.1 melden den unbekannten Schluessel ueber `_doing_it_wrong()` (an
+     * 6.9.1 gemessen). `class_exists( …, false )`, damit kein Autoloader
+     * etwas nachlaedt, nur um diese Frage zu beantworten.
+     *
+     * EINE LEERE CAPABILITY DEKLARIERT NICHTS. Der Kern wirft bei einer
+     * Liste mit leerem oder nur aus Leerraum bestehendem Eintrag, und die
+     * ganze Registrierung scheitert. Der `permission_callback` bleibt in jedem
+     * Fall stehen und entscheidet weiter.
+     *
+     * @param string $capability Capability the permission callback checks.
+     * @return array<int, string>
+     */
+    public static function required_capabilities( string $capability ): array {
+        if ( ! class_exists( 'WP_Ability', false ) || ! method_exists( 'WP_Ability', 'get_required_capabilities' ) ) {
+            return [];
+        }
+
+        if ( '' === trim( $capability ) ) {
+            return [];
+        }
+
+        return [ $capability ];
+    }
+
+    /**
+     * Input schema of an ability that takes no arguments.
+     *
+     * KEIN `properties => []`: PHP kodiert das leere Array als `[]`, und ein
+     * Schema-Validierer sieht an `properties` ein Array statt eines Objekts.
+     * `additionalProperties => false` sagt allein, dass nichts erlaubt ist.
+     *
+     * DER TOP-LEVEL-`default` IST PFLICHT. `WP_Ability::normalize_input()`
+     * setzt ihn ein, wenn die Eingabe genau `null` ist — und nur dann. Ohne
+     * ihn scheitert ein Aufruf ohne Eingabe (REST-`run` ohne `input`,
+     * `execute()` ohne Argument) an `type: object` mit
+     * `ability_invalid_input`, bevor der Callback laeuft; gemessen gegen den
+     * echten Kern 6.9.1 und 7.2. Ein `stdClass`, weil er als `{}` kodiert:
+     * Der MCP Adapter reicht das Schema roh an seine Clients weiter, und `[]`
+     * waere dort ein Array an einem Objekt.
+     *
+     * @return array<string, mixed>
+     */
+    private static function empty_input_schema(): array {
+        return [
+            'type'                 => 'object',
+            'additionalProperties' => false,
+            'default'              => new \stdClass(),
+        ];
+    }
+
+    /**
+     * The capability a known permission callback checks.
+     *
+     * Abgeleitet aus dem Callback statt je Faehigkeit ein zweites Mal
+     * angegeben: So kann die deklarierte Liste nicht von dem abweichen, was
+     * der Callback erfragt. Ein Callback, den diese Methode nicht kennt,
+     * bekommt KEINE geratene Capability.
+     *
+     * @param mixed $permission_callback The registered permission callback.
+     */
+    private static function capability_for( mixed $permission_callback ): string {
+        if ( [ self::class, 'may_read' ] === $permission_callback ) {
+            return self::CAP_READ;
+        }
+
+        if ( [ self::class, 'may_diagnose' ] === $permission_callback ) {
+            return self::CAP_DIAGNOSE;
+        }
+
+        return '';
+    }
+
+    /**
+     * Wraps an execute callback so that nothing it throws escapes.
+     *
+     * AUF WP 6.9 IST EINE AUSNAHME AUS DEM CALLBACK EIN FATAL. Ab 7.0
+     * faengt sie der Kern (`WP_Ability::invoke_callback()`) und reicht
+     * dann ihre Meldung an den Aufrufer weiter. Hier wird sie zu einem
+     * `WP_Error` mit Status 500; die Meldung nennt nur die Faehigkeit, die
+     * Einzelheiten (Klasse, Meldung, Ort) gehen ins eigene Log und nicht an
+     * einen anonymen REST- oder MCP-Client.
+     *
+     * @param string   $name     Full ability name.
+     * @param callable $callback The execute callback.
+     */
+    private static function guarded( string $name, callable $callback ): \Closure {
+        return static function ( mixed $input = null ) use ( $name, $callback ): mixed {
+            try {
+                return $callback( $input );
+            } catch ( \Throwable $e ) {
+                self::log(
+                    sprintf(
+                        'ability %s threw %s: %s in %s:%d',
+                        $name,
+                        get_class( $e ),
+                        $e->getMessage(),
+                        $e->getFile(),
+                        $e->getLine()
+                    )
+                );
+
+                return new \WP_Error(
+                    'crea_bootstrap_blocks_ability_failed',
+                    sprintf(
+                        /* translators: %s: ability name, for example crea-bootstrap-blocks/list-blocks. */
+                        __( 'The ability %s stopped with an internal error.', 'crea-bootstrap-blocks' ),
+                        $name
+                    ),
+                    [ 'status' => 500 ]
+                );
+            }
+        };
+    }
+
+    /**
+     * Writes one line to the plugin log, when the logger is loaded.
+     *
+     * @param string $message Message without a prefix.
+     */
+    private static function log( string $message ): void {
+        if ( function_exists( 'crea_bootstrap_blocks_log' ) ) {
+            \crea_bootstrap_blocks_log( $message );
+        }
     }
 
     /**
@@ -909,19 +1057,56 @@ final class Abilities {
      * `show_in_rest` und die drei Annotationen sind im Kern optional, und wer
      * sie auslaesst, bekommt keine Fehlermeldung — sondern eine unsichtbare
      * bzw. per POST aufgerufene Faehigkeit. Hier kann sie niemand auslassen.
+     * Dasselbe gilt fuer die vier Dinge, die seither dazugekommen sind:
+     *
+     * - `meta.mcp.public` — der Schalter des MCP Adapters, kein Kernschluessel.
+     *   Vorgabe `true`, je Faehigkeit abschaltbar ueber den Filter
+     *   `crea_bootstrap_blocks_ability_mcp_public`. Nur ein echtes `true` gibt
+     *   frei; jeder andere Rueckgabewert schliesst.
+     * - `required_capabilities` auf WordPress 7.2, abgeleitet aus dem
+     *   `permission_callback` (`capability_for()`), der unveraendert bleibt.
+     * - Der `execute_callback` laeuft hinter `guarded()`.
+     * - Der Rueckgabewert von `wp_register_ability()` wird geprueft.
      *
      * @param lowercase-string     $slug Ability slug without the namespace.
      * @param array<string, mixed> $args Label, description, callbacks, schemas.
      */
     private static function ability( string $slug, array $args ): void {
-        wp_register_ability(
-            self::CATEGORY . '/' . $slug,
+        $name = self::CATEGORY . '/' . $slug;
+
+        if ( is_callable( $args['execute_callback'] ?? null ) ) {
+            $args['execute_callback'] = self::guarded( $name, $args['execute_callback'] );
+        }
+
+        $required = self::required_capabilities( self::capability_for( $args['permission_callback'] ?? null ) );
+
+        if ( [] !== $required ) {
+            $args['required_capabilities'] = $required;
+        }
+
+        /**
+         * Filters whether an ability is offered to MCP clients.
+         *
+         * Sets `meta.mcp.public`, the gate the MCP Adapter checks for both
+         * discovery and execution. Only a boolean `true` exposes the ability;
+         * any other return value keeps it closed.
+         *
+         * @since 1.1.0
+         *
+         * @param bool   $public       Whether the ability is exposed over MCP. Default true.
+         * @param string $ability_name Full ability name, for example crea-bootstrap-blocks/diagnose.
+         */
+        $mcp_public = true === apply_filters( 'crea_bootstrap_blocks_ability_mcp_public', true, $name );
+
+        $registered = wp_register_ability(
+            $name,
             array_merge(
                 $args,
                 [
                     'category' => self::CATEGORY,
                     'meta'     => [
                         'show_in_rest' => true,
+                        'mcp'          => [ 'public' => $mcp_public ],
                         'annotations'  => [
                             'readonly'    => true,
                             'destructive' => false,
@@ -931,6 +1116,10 @@ final class Abilities {
                 ]
             )
         );
+
+        if ( null === $registered ) {
+            self::log( 'ability ' . $name . ' was not registered (wp_register_ability() returned null).' );
+        }
     }
 }
 

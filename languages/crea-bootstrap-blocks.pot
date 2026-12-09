@@ -2,44 +2,44 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: CreaBootstrapBlocks 1.0.3\n"
-"Report-Msgid-Bugs-To: https://www.creationell.de/\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T13:25:41+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-09T14:51:08+00:00\n"
+"Project-Id-Version: CreaBootstrapBlocks 1.1.0\n"
+"Report-Msgid-Bugs-To: https://www.creationell.de/\n"
 "X-Domain: crea-bootstrap-blocks\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Plugin Name of the plugin
-#: crea-bootstrap-blocks.php
+#: crea-bootstrap-blocks.php:3
 #: includes/admin-page.php:53
 #: includes/admin-page.php:54
 #: includes/admin-page.php:79
-#: includes/class-abilities.php:79
+#: includes/class-abilities.php:99
 msgid "CreaBootstrapBlocks"
 msgstr ""
 
 #. Plugin URI of the plugin
-#: crea-bootstrap-blocks.php
+#: crea-bootstrap-blocks.php:4
 msgid "https://github.com/creationell-dev/crea-bootstrap-blocks"
 msgstr ""
 
 #. Description of the plugin
-#: crea-bootstrap-blocks.php
+#: crea-bootstrap-blocks.php:5
 msgid "Rückwärtskompatibler Ersatz für All Bootstrap Blocks auf Basis von Blockstudio."
 msgstr ""
 
 #. Author of the plugin
-#: crea-bootstrap-blocks.php
+#: crea-bootstrap-blocks.php:8
 msgid "creationell® – die Werbeagentur"
 msgstr ""
 
 #. Author URI of the plugin
-#: crea-bootstrap-blocks.php
+#: crea-bootstrap-blocks.php:9
 msgid "https://www.creationell.de/"
 msgstr ""
 
@@ -104,7 +104,7 @@ msgid "Bootstrap JavaScript"
 msgstr ""
 
 #: includes/admin-diagnose.php:226
-#: includes/cli/class-doctor-command.php:765
+#: includes/cli/class-doctor-command.php:801
 msgid "Bootstrap Icons"
 msgstr ""
 
@@ -152,126 +152,132 @@ msgstr ""
 msgid "Diagnostics"
 msgstr ""
 
-#: includes/class-abilities.php:80
+#: includes/class-abilities.php:100
 msgid "Read-only insight into the blocks, their attribute contract and their markup."
 msgstr ""
 
-#: includes/class-abilities.php:98
+#: includes/class-abilities.php:125
 msgid "List blocks"
 msgstr ""
 
-#: includes/class-abilities.php:99
+#: includes/class-abilities.php:126
 msgid "Lists every registered creabb/ block with its category, parent and attribute count."
 msgstr ""
 
-#: includes/class-abilities.php:113
+#: includes/class-abilities.php:136
 msgid "Get block schema"
 msgstr ""
 
-#: includes/class-abilities.php:114
+#: includes/class-abilities.php:137
 msgid "Returns the complete attribute contract of one block: name, type, default."
 msgstr ""
 
-#: includes/class-abilities.php:122
+#: includes/class-abilities.php:145
 msgid "Full block name, for example creabb/container."
 msgstr ""
 
-#: includes/class-abilities.php:134
+#: includes/class-abilities.php:157
 msgid "Build block markup"
 msgstr ""
 
-#: includes/class-abilities.php:135
+#: includes/class-abilities.php:158
 msgid "Turns flat attribute values into valid block markup with the required blockstudio container."
 msgstr ""
 
-#: includes/class-abilities.php:153
+#: includes/class-abilities.php:176
 msgid "Validate block markup"
 msgstr ""
 
-#: includes/class-abilities.php:154
+#: includes/class-abilities.php:177
 msgid "Checks existing markup for a missing blockstudio container, attribute values stranded at the top level, unknown attributes, wrong types and leftover areoi/ blocks."
 msgstr ""
 
-#: includes/class-abilities.php:169
+#: includes/class-abilities.php:192
 msgid "Get agent documentation"
 msgstr ""
 
-#: includes/class-abilities.php:170
+#: includes/class-abilities.php:193
 msgid "Returns the index or the full text of the bundled agent documentation."
 msgstr ""
 
-#: includes/class-abilities.php:190
+#: includes/class-abilities.php:213
 msgid "Diagnose"
 msgstr ""
 
-#: includes/class-abilities.php:191
+#: includes/class-abilities.php:214
 msgid "Reports the Blockstudio version, the state of the legacy switches and how many blocks and contracts are present."
 msgstr ""
 
 #. translators: %s: block name.
-#: includes/class-abilities.php:242
-#: includes/class-abilities.php:294
+#: includes/class-abilities.php:261
+#: includes/class-abilities.php:313
 #, php-format
 msgid "No block of this plugin is registered under the name %s."
 msgstr ""
 
-#: includes/class-abilities.php:355
+#: includes/class-abilities.php:374
 msgid "The WordPress core function serialize_block() is not available in this environment."
 msgstr ""
 
-#: includes/class-abilities.php:363
+#: includes/class-abilities.php:382
 msgid "Attribute values appear twice on purpose: flat at the top level and inside the blockstudio container. That is the form the migration writes (it copies, it does not move). At render time the container wins — edit the container copy, not the flat one; the flat level only carries what WordPress itself reads from supports, such as anchor and className."
 msgstr ""
 
-#: includes/class-abilities.php:394
+#: includes/class-abilities.php:413
 msgid "No markup was passed in."
 msgstr ""
 
-#: includes/class-abilities.php:402
+#: includes/class-abilities.php:421
 msgid "The WordPress core function parse_blocks() is not available in this environment."
 msgstr ""
 
-#: includes/class-abilities.php:439
+#: includes/class-abilities.php:458
 msgid "Only \"index\" and \"full\" are available."
 msgstr ""
 
-#: includes/class-abilities.php:449
+#: includes/class-abilities.php:468
 msgid "The documentation is not part of this installation."
 msgstr ""
 
 #. translators: 1: legacy block name, 2: own namespace.
-#: includes/class-abilities.php:530
+#: includes/class-abilities.php:549
 #, php-format
 msgid "%1$s uses the old namespace. New markup belongs in %2$s."
 msgstr ""
 
-#: includes/class-abilities.php:568
+#: includes/class-abilities.php:587
 msgid "Attribute values sit at the top level. They are dropped at render time and replaced by defaults."
 msgstr ""
 
 #. translators: 1: attribute name, 2: block name.
-#: includes/class-abilities.php:628
+#: includes/class-abilities.php:647
 #, php-format
 msgid "The attribute %1$s of %2$s sits at the top level but is missing from the container or differs there. The container wins at render time, so this value is invisible in the editor and gone for good on the first save."
 msgstr ""
 
 #. translators: 1: attribute name, 2: expected type.
-#: includes/class-abilities.php:667
-#: includes/class-abilities.php:811
+#: includes/class-abilities.php:686
+#: includes/class-abilities.php:830
 #, php-format
 msgid "The attribute %1$s must be of type %2$s."
 msgstr ""
 
 #. translators: %s: attribute name.
-#: includes/class-abilities.php:695
-#: includes/class-abilities.php:797
+#: includes/class-abilities.php:714
+#: includes/class-abilities.php:816
 #, php-format
 msgid "The attribute %s is not part of this block's contract."
 msgstr ""
 
 #. translators: stands in for the block name when the caller passed none.
-#: includes/class-abilities.php:861
+#: includes/class-abilities.php:880
 msgid "(empty)"
+msgstr ""
+
+#. translators: %s: ability name, for example crea-bootstrap-blocks/list-blocks.
+#: includes/class-abilities.php:1033
+#, php-format
+msgid "The ability %s stopped with an internal error."
 msgstr ""
 
 #: includes/class-blocks.php:360
@@ -289,26 +295,32 @@ msgstr ""
 msgid "Bootstrap Strips"
 msgstr ""
 
-#: includes/class-plugin-updater.php:781
-msgid "Security verification failed: the update package must be downloaded over HTTPS."
-msgstr ""
-
-#: includes/class-plugin-updater.php:795
-msgid "Security verification failed: the update manifest could not be loaded, so the package cannot be verified. Please try again later."
-msgstr ""
-
-#: includes/class-plugin-updater.php:813
+#: includes/class-plugin-updater.php:1576
 msgid "Security verification failed: the update manifest carries no usable SHA-256 checksum for this package."
 msgstr ""
 
 #. translators: %s: Error message from the failed download
-#: includes/class-plugin-updater.php:828
+#: includes/class-plugin-updater.php:1617
 #, php-format
 msgid "Download failed: %s"
 msgstr ""
 
+#: includes/class-plugin-updater.php:1684
+msgid "Security verification failed: the update package must be downloaded over HTTPS."
+msgstr ""
+
+#. translators: %s: version number of the current release, e.g. 1.3.0
+#: includes/class-plugin-updater.php:1699
+#, php-format
+msgid "Installation by URL refused: only the current release (version %s) can be installed by URL, because the update manifest carries the checksum of that release only."
+msgstr ""
+
+#: includes/class-plugin-updater.php:1717
+msgid "Security verification failed: the update manifest could not be loaded, so the package cannot be verified. Please try again later."
+msgstr ""
+
 #. translators: 1: expected SHA-256 hash, 2: calculated SHA-256 hash
-#: includes/class-plugin-updater.php:845
+#: includes/class-plugin-updater.php:1733
 #, php-format
 msgid "Security verification failed: Plugin checksum mismatch. Expected: %1$s, Got: %2$s"
 msgstr ""
@@ -371,28 +383,28 @@ msgstr ""
 msgid "A schematic drawing instead of the rendered block, as the previous plugin did. Affects the editor only."
 msgstr ""
 
-#: includes/class-settings.php:230
+#: includes/class-settings.php:231
 msgid "Bootstrap assets"
 msgstr ""
 
-#: includes/class-settings.php:237
+#: includes/class-settings.php:238
 msgid "Backwards compatibility"
 msgstr ""
 
-#: includes/class-settings.php:265
+#: includes/class-settings.php:266
 msgid "All three switches are off by default. Bootstrap then comes from the theme, exactly as before."
 msgstr ""
 
-#: includes/class-settings.php:275
+#: includes/class-settings.php:276
 msgid "These switches keep existing pages working. A constant of the same name in wp-config.php overrides the setting."
 msgstr ""
 
-#: includes/class-settings.php:312
+#: includes/class-settings.php:313
 msgid "Overridden:"
 msgstr ""
 
 #. translators: %s: name of a PHP constant.
-#: includes/class-settings.php:316
+#: includes/class-settings.php:317
 #, php-format
 msgid "The constant %s in wp-config.php takes precedence over this setting."
 msgstr ""
@@ -408,8 +420,10 @@ msgstr ""
 #. translators: %d: number of options.
 #: includes/cli/class-cleanup-command.php:152
 #, php-format
-msgid "%d legacy options can be removed."
-msgstr ""
+msgid "%d legacy option can be removed."
+msgid_plural "%d legacy options can be removed."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/cli/class-cleanup-command.php:188
 msgid "Nothing selected. Currently the only subject is --legacy-options."
@@ -426,464 +440,561 @@ msgstr ""
 #. translators: %d: number of removed options.
 #: includes/cli/class-cleanup-command.php:240
 #, php-format
-msgid "%d legacy options removed."
-msgstr ""
+msgid "%d legacy option removed."
+msgid_plural "%d legacy options removed."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-doctor-command.php:214
+#: includes/cli/class-doctor-command.php:222
 msgid "Blockstudio"
 msgstr ""
 
 #. translators: %s: required minimum Blockstudio version.
-#: includes/cli/class-doctor-command.php:222
+#: includes/cli/class-doctor-command.php:230
 #, php-format
 msgid "Blockstudio is not active. Version %s or newer is required — without it not a single block is registered."
 msgstr ""
 
 #. translators: 1: installed Blockstudio version, 2: required minimum version.
-#: includes/cli/class-doctor-command.php:234
+#: includes/cli/class-doctor-command.php:242
 #, php-format
 msgid "Blockstudio %1$s is installed, %2$s or newer is required."
 msgstr ""
 
 #. translators: %s: installed Blockstudio version.
-#: includes/cli/class-doctor-command.php:246
+#: includes/cli/class-doctor-command.php:254
 #, php-format
 msgid "active, version %s"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:279
+#: includes/cli/class-doctor-command.php:286
 msgid "Old plugin (all-bootstrap-blocks)"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:285
+#: includes/cli/class-doctor-command.php:292
 msgid "active — this is the state migration and the before/after captures are meant to run in. After the last step it has to be switched off."
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:295
+#: includes/cli/class-doctor-command.php:302
 msgid "NOT active — a \"before\" capture taken now renders through the areoi/* alias blocks of THIS plugin and would compare the rebuild against itself."
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:315
+#: includes/cli/class-doctor-command.php:322
 msgid "Block counterparts"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:329
+#: includes/cli/class-doctor-command.php:336
 msgid "no areoi/* block found in the content"
 msgstr ""
 
 #. translators: %d: number of distinct areoi/* block types found.
-#: includes/cli/class-doctor-command.php:359
+#: includes/cli/class-doctor-command.php:366
 #, php-format
-msgid "all %d areoi/* block types found in the content have a registered creabb/* counterpart"
-msgstr ""
+msgid "%d areoi/* block type found in the content has a registered creabb/* counterpart"
+msgid_plural "all %d areoi/* block types found in the content have a registered creabb/* counterpart"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: %s: comma separated list of missing block names.
-#: includes/cli/class-doctor-command.php:370
+#: includes/cli/class-doctor-command.php:382
 #, php-format
 msgid "no registered counterpart for: %s. Migrating now would leave those blocks without a block type (partial migration)."
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:395
+#: includes/cli/class-doctor-command.php:407
 msgid "Field types (contract rule 1.4)"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:423
+#: includes/cli/class-doctor-command.php:435
 msgid "Rule 1.4 is UNCHECKED on this installation: not a single block.json could be read. This says nothing about the field types — it says the check did not run."
 msgstr ""
 
-#. translators: 1: number of block.json files read, 2: number of contract files found.
-#: includes/cli/class-doctor-command.php:436
+#. translators: 1: number of block.json files read, 2: number of contract files found; the plural follows the files read
+#: includes/cli/class-doctor-command.php:448
 #, php-format
 msgid "Only %1$d of %2$d block.json could be read — the rest was skipped silently and is unchecked."
-msgstr ""
+msgid_plural "Only %1$d of %2$d block.json could be read — the rest was skipped silently and is unchecked."
+msgstr[0] ""
+msgstr[1] ""
 
-#. translators: 1: number of blocks read, 2: number of attributes found.
-#: includes/cli/class-doctor-command.php:463
+#. translators: 1: number of blocks read, 2: number of attributes found, e.g. "12 attributes"
+#: includes/cli/class-doctor-command.php:480
 #, php-format
-msgid "%1$d blocks were inspected but only %2$d attributes were resolved. A field resolver is losing fields."
-msgstr ""
+msgid "%1$d block was inspected, but it resolved to only %2$s. A field resolver is losing fields."
+msgid_plural "%1$d blocks were inspected, but they resolved to only %2$s. A field resolver is losing fields."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of attributes.
+#: includes/cli/class-doctor-command.php:489
+#, php-format
+msgid "%d attribute"
+msgid_plural "%d attributes"
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: block name, 2: number of missing attributes for that block alone.
-#: includes/cli/class-doctor-command.php:500
+#: includes/cli/class-doctor-command.php:526
 #, php-format
-msgid "%1$s alone is missing %2$d attributes compared to its own contract. A field resolver may have collapsed for this one block."
-msgstr ""
+msgid "%1$s alone is missing %2$d attribute compared to its own contract. A field resolver may have collapsed for this one block."
+msgid_plural "%1$s alone is missing %2$d attributes compared to its own contract. A field resolver may have collapsed for this one block."
+msgstr[0] ""
+msgstr[1] ""
 
-#. translators: 1: number of block.json files read, 2: number of contract attributes compared.
-#: includes/cli/class-doctor-command.php:513
+#. translators: 1: number of block.json files read, 2: number of contract attributes compared; the plural follows the attributes
+#: includes/cli/class-doctor-command.php:544
 #, php-format
-msgid "no locked field type points at a contract attribute — %1$d block.json, %2$d attributes compared"
-msgstr ""
+msgid "no locked field type points at a contract attribute — %1$d block.json, %2$d attribute compared"
+msgid_plural "no locked field type points at a contract attribute — %1$d block.json, %2$d attributes compared"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-doctor-command.php:533
+#: includes/cli/class-doctor-command.php:569
 msgid "numeric field on a non-numeric contract attribute"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:534
+#: includes/cli/class-doctor-command.php:570
 msgid "locked field type"
 msgstr ""
 
 #. translators: %s: list of offending block.json fields.
-#: includes/cli/class-doctor-command.php:547
+#: includes/cli/class-doctor-command.php:583
 #, php-format
 msgid "These fields change the stored value form and break the data contract: %s. Fix the block.json before migrating."
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:566
+#: includes/cli/class-doctor-command.php:602
 msgid "Theme render overrides"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:580
+#: includes/cli/class-doctor-command.php:616
 msgid "no all-bootstrap-blocks/ directory in the active theme"
 msgstr ""
 
 #. translators: %s: list of directory paths.
-#: includes/cli/class-doctor-command.php:591
+#: includes/cli/class-doctor-command.php:627
 #, php-format
 msgid "The theme overrides render files of the old plugin: %s. Those overrides stop taking effect once the blocks are named creabb/*. Port them first."
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:636
+#: includes/cli/class-doctor-command.php:672
 msgid "Legacy options"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:659
+#: includes/cli/class-doctor-command.php:695
 msgid "default: off"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:678
+#: includes/cli/class-doctor-command.php:714
 msgid "default:"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:689
+#: includes/cli/class-doctor-command.php:725
 msgid "all four render-relevant legacy options are on their defaults"
 msgstr ""
 
 #. translators: %s: list of legacy options the rebuild honours.
-#: includes/cli/class-doctor-command.php:717
+#: includes/cli/class-doctor-command.php:753
 #, php-format
 msgid "These options deviate from the default, and the rebuild reads them: %s. Nothing to do — but expect the pages to render in that mode."
 msgstr ""
 
 #. translators: 1: list of deviating options, 2: options the rebuild honours, or a dash.
-#: includes/cli/class-doctor-command.php:728
+#: includes/cli/class-doctor-command.php:764
 #, php-format
 msgid "These options deviate from the default the rebuild hard-codes: %1$s. Adjust them before migrating; the way out is named per line. Read and honoured by the rebuild: %2$s."
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:771
+#: includes/cli/class-doctor-command.php:807
 msgid "no bi- class and no icon attribute in the content"
 msgstr ""
 
-#. translators: 1: number of bi- class occurrences, 2: number of button blocks with an icon attribute.
-#: includes/cli/class-doctor-command.php:777
+#. translators: 1: e.g. "3 bi- class occurrences", 2: e.g. "1 button block with an icon attribute"
+#: includes/cli/class-doctor-command.php:813
 #, php-format
-msgid "%1$d bi- class occurrence(s), %2$d button block(s) with an icon attribute"
+msgid "%1$s, %2$s"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:786
+#. translators: %d: number of bi- class occurrences.
+#: includes/cli/class-doctor-command.php:816
+#, php-format
+msgid "%d bi- class occurrence"
+msgid_plural "%d bi- class occurrences"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of button blocks with an icon attribute.
+#: includes/cli/class-doctor-command.php:821
+#, php-format
+msgid "%d button block with an icon attribute"
+msgid_plural "%d button blocks with an icon attribute"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/cli/class-doctor-command.php:830
 msgid "plugin switch"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:790
+#: includes/cli/class-doctor-command.php:834
 msgid "active theme"
 msgstr ""
 
 #. translators: 1: finding summary, 2: comma separated list of icon sources.
-#: includes/cli/class-doctor-command.php:798
+#: includes/cli/class-doctor-command.php:842
 #, php-format
 msgid "%1$s — the icon font is delivered by: %2$s. Check the rendering of those blocks after the migration."
 msgstr ""
 
 #. translators: %s: finding summary.
-#: includes/cli/class-doctor-command.php:810
+#: includes/cli/class-doctor-command.php:854
 #, php-format
 msgid "%s — but neither the plugin switch (Appearance → CreaBootstrapBlocks, tab Assets) nor the active theme delivers the icon font. Turn the switch on or add the font to the theme before migrating."
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:873
+#: includes/cli/class-doctor-command.php:917
 msgid "read by the rebuild; override with the filter crea_bootstrap_blocks_css_grid"
 msgstr ""
 
 #. translators: %s: filter hook name.
-#: includes/cli/class-doctor-command.php:879
+#: includes/cli/class-doctor-command.php:923
 #, php-format
 msgid "filter: %s"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:884
+#: includes/cli/class-doctor-command.php:928
 msgid "no filter — the rebuild has no equivalent; this option shifts the default of the is_flex attribute, so set is_flex explicitly on the affected blocks or accept the change"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:954
+#: includes/cli/class-doctor-command.php:998
 msgid "Legacy CSS classes"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:960
+#: includes/cli/class-doctor-command.php:1004
 msgid "the active theme carries no areoi selector"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:968
+#: includes/cli/class-doctor-command.php:1012
 msgid "the active theme styles against areoi-* and the legacy classes are being emitted"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:975
+#: includes/cli/class-doctor-command.php:1019
 msgid "The active theme styles against areoi-* selectors, but the legacy classes are switched off. Turn CREA_BOOTSTRAP_BLOCKS_LEGACY_CLASSES back on (or the matching option) and only switch it off once the theme has been ported to creabb-*."
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:1109
+#: includes/cli/class-doctor-command.php:1153
 msgid "Backup target"
 msgstr ""
 
 #. translators: %s: directory path.
-#: includes/cli/class-doctor-command.php:1117
+#: includes/cli/class-doctor-command.php:1161
 #, php-format
 msgid "The backup directory %s does not exist. Create it — there is no migration run without a way back."
 msgstr ""
 
 #. translators: %s: directory path.
-#: includes/cli/class-doctor-command.php:1129
+#: includes/cli/class-doctor-command.php:1173
 #, php-format
 msgid "The backup directory %s is not writable. Fix the permissions — there is no migration run without a way back."
 msgstr ""
 
 #. translators: %s: directory path.
-#: includes/cli/class-doctor-command.php:1141
+#: includes/cli/class-doctor-command.php:1185
 #, php-format
 msgid "writable, but the web server serves %s — a database dump placed there can be downloaded by anyone who guesses its name. Choose a directory outside the web root, or delete the dump the moment the migration is accepted."
 msgstr ""
 
 #. translators: %s: directory path.
-#: includes/cli/class-doctor-command.php:1152
+#: includes/cli/class-doctor-command.php:1196
 #, php-format
 msgid "writable, outside the web root: %s"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:1342
+#: includes/cli/class-doctor-command.php:1386
 msgid "Theme block templates"
 msgstr ""
 
-#: includes/cli/class-doctor-command.php:1356
+#: includes/cli/class-doctor-command.php:1400
 msgid "no areoi/ block in templates/*.html or parts/*.html of the active theme"
 msgstr ""
 
 #. translators: %s: comma separated list of file paths.
-#: includes/cli/class-doctor-command.php:1367
+#: includes/cli/class-doctor-command.php:1411
 #, php-format
 msgid "These theme files carry areoi/ blocks and are NOT in the database — no migration run touches them: %s. Rename the blocks in the theme repository and roll the theme out."
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:111
+#: includes/cli/class-migrate-command.php:116
 msgid "No areoi/* and no creabb/* block found."
 msgstr ""
 
-#. translators: 1: number of carriers, 2: number of block entries.
-#: includes/cli/class-migrate-command.php:123
+#. translators: 1: e.g. "12 carriers", 2: e.g. "1 block entry"
+#: includes/cli/class-migrate-command.php:128
 #, php-format
-msgid "%1$d carriers, %2$d block entries."
+msgid "%1$s, %2$s."
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:174
+#. translators: %d: number of carriers.
+#: includes/cli/class-migrate-command.php:131
+#: includes/cli/class-migrate-command.php:241
+#: includes/cli/class-migrate-command.php:458
+#, php-format
+msgid "%d carrier"
+msgid_plural "%d carriers"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of block entries.
+#: includes/cli/class-migrate-command.php:136
+#: includes/cli/class-migrate-command.php:505
+#, php-format
+msgid "%d block entry"
+msgid_plural "%d block entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/cli/class-migrate-command.php:187
 msgid "1/7 doctor"
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:199
+#: includes/cli/class-migrate-command.php:212
 msgid "doctor reports an error. Nothing has been written."
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:216
+#: includes/cli/class-migrate-command.php:229
 msgid "3/7 inventory before"
 msgstr ""
 
-#. translators: 1: number of carriers, 2: number of blocks.
-#: includes/cli/class-migrate-command.php:225
-#: includes/cli/class-migrate-command.php:429
+#. translators: 1: e.g. "12 carriers", 2: e.g. "1 block"; the leading spaces indent the line
+#: includes/cli/class-migrate-command.php:238
+#: includes/cli/class-migrate-command.php:455
 #, php-format
-msgid "    %1$d carriers, %2$d blocks"
+msgid "    %1$s, %2$s"
 msgstr ""
 
-#. translators: %d: number of findings.
-#: includes/cli/class-migrate-command.php:252
+#. translators: %d: number of blocks.
+#: includes/cli/class-migrate-command.php:246
+#: includes/cli/class-migrate-command.php:463
 #, php-format
-msgid "%d carriers cannot be read. Nothing has been written."
-msgstr ""
+msgid "%d block"
+msgid_plural "%d blocks"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-migrate-command.php:260
+#. translators: %d: number of carriers.
+#: includes/cli/class-migrate-command.php:273
+#, php-format
+msgid "%d carrier cannot be read. Nothing has been written."
+msgid_plural "%d carriers cannot be read. Nothing has been written."
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/cli/class-migrate-command.php:281
 msgid "4/7 dry run — rewriting in memory, writing nothing"
 msgstr ""
 
 #. translators: %d: number of block delimiters that would change.
-#: includes/cli/class-migrate-command.php:271
+#: includes/cli/class-migrate-command.php:292
 #, php-format
-msgid "    %d block delimiters would be rewritten"
-msgstr ""
+msgid "    %d block delimiter would be rewritten"
+msgid_plural "    %d block delimiters would be rewritten"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-migrate-command.php:278
+#: includes/cli/class-migrate-command.php:299
 msgid "5/7 inventory after (simulated)"
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:284
+#: includes/cli/class-migrate-command.php:305
 msgid "6/7 reconciliation (simulated)"
 msgstr ""
 
 #. translators: %d: number of findings.
-#: includes/cli/class-migrate-command.php:322
+#: includes/cli/class-migrate-command.php:343
 #, php-format
-msgid "Dry run: %d findings — see the warnings above. Nothing was written, and a real run would not pass."
-msgstr ""
+msgid "Dry run: %d finding — see the warning above. Nothing was written, and a real run would not pass."
+msgid_plural "Dry run: %d findings — see the warnings above. Nothing was written, and a real run would not pass."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-migrate-command.php:329
+#: includes/cli/class-migrate-command.php:355
 msgid "Dry run finished: the reconciliation passes. Nothing was written."
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:371
+#: includes/cli/class-migrate-command.php:397
 msgid "    probing the rewrite of every carrier"
 msgstr ""
 
-#. translators: %d: number of findings.
-#: includes/cli/class-migrate-command.php:387
+#. translators: %d: number of carriers.
+#: includes/cli/class-migrate-command.php:413
 #, php-format
-msgid "%d carriers cannot be rewritten. Nothing has been written."
-msgstr ""
+msgid "%d carrier cannot be rewritten. Nothing has been written."
+msgid_plural "%d carriers cannot be rewritten. Nothing has been written."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-migrate-command.php:393
+#: includes/cli/class-migrate-command.php:419
 msgid "4/7 rewriting"
 msgstr ""
 
 #. translators: %d: number of rewritten carriers.
-#: includes/cli/class-migrate-command.php:415
+#: includes/cli/class-migrate-command.php:441
 #, php-format
-msgid "    %d carriers rewritten"
-msgstr ""
+msgid "    %d carrier rewritten"
+msgid_plural "    %d carriers rewritten"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-migrate-command.php:421
+#: includes/cli/class-migrate-command.php:447
 msgid "5/7 inventory after"
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:438
+#: includes/cli/class-migrate-command.php:472
 msgid "6/7 reconciliation"
 msgstr ""
 
 #. translators: 1: number of findings, 2: backup path.
-#: includes/cli/class-migrate-command.php:453
+#: includes/cli/class-migrate-command.php:487
 #, php-format
-msgid "Reconciliation failed with %1$d findings. Restore the backup: %2$s"
-msgstr ""
+msgid "Reconciliation failed with %1$d finding. Restore the backup: %2$s"
+msgid_plural "Reconciliation failed with %1$d findings. Restore the backup: %2$s"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-migrate-command.php:455
-#: includes/cli/class-migrate-command.php:1351
+#: includes/cli/class-migrate-command.php:489
+#: includes/cli/class-migrate-command.php:1422
 msgid "(none taken)"
 msgstr ""
 
-#. translators: 1: number of block types, 2: number of block entries.
-#: includes/cli/class-migrate-command.php:463
+#. translators: 1: e.g. "5 block types", 2: e.g. "1 block entry"; the leading spaces indent the line
+#: includes/cli/class-migrate-command.php:497
 #, php-format
-msgid "    %1$d block types and %2$d block entries match exactly"
+msgid "    %1$s and %2$s match exactly"
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:470
+#. translators: %d: number of block types.
+#: includes/cli/class-migrate-command.php:500
+#, php-format
+msgid "%d block type"
+msgid_plural "%d block types"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/cli/class-migrate-command.php:512
 msgid "7/7 flushing caches"
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:531
+#: includes/cli/class-migrate-command.php:573
 msgid "Migration finished. Next: wp creabb migrate verify"
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:616
+#: includes/cli/class-migrate-command.php:692
 msgid "verify passed."
 msgstr ""
 
 #. translators: %s: dump path.
-#: includes/cli/class-migrate-command.php:655
+#: includes/cli/class-migrate-command.php:734
 #, php-format
 msgid "This replaces the entire database with %s. Continue?"
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:683
+#: includes/cli/class-migrate-command.php:762
 msgid "The dump could not be unpacked."
 msgstr ""
 
 #. translators: %s: dump path.
-#: includes/cli/class-migrate-command.php:703
+#: includes/cli/class-migrate-command.php:780
 #, php-format
 msgid "The dump %s is truncated — nothing was imported."
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:716
+#: includes/cli/class-migrate-command.php:791
 msgid "The dump could not be unpacked — nothing was imported."
 msgstr ""
 
 #. translators: %s: dump path.
-#: includes/cli/class-migrate-command.php:743
+#: includes/cli/class-migrate-command.php:816
 #, php-format
 msgid "The dump %s does not look like a database dump — nothing was imported."
 msgstr ""
 
 #. translators: %s: dump path.
-#: includes/cli/class-migrate-command.php:778
+#: includes/cli/class-migrate-command.php:849
 #, php-format
 msgid "Restored: %s"
 msgstr ""
 
 #. translators: %d: number of removed cache files.
-#: includes/cli/class-migrate-command.php:806
+#: includes/cli/class-migrate-command.php:879
 #, php-format
-msgid "    Blockstudio static prerender cache: %d files removed"
-msgstr ""
+msgid "    Blockstudio static prerender cache: %d file removed"
+msgid_plural "    Blockstudio static prerender cache: %d files removed"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-migrate-command.php:812
+#: includes/cli/class-migrate-command.php:885
 msgid "Blockstudio\\Static_Prerender_Runtime::purge() is missing — the static prerender cache was NOT flushed. Run `wp bs prerender purge` or empty wp-content/blockstudio/cache by hand before comparing renderings."
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:827
+#: includes/cli/class-migrate-command.php:900
 msgid "Blockstudio\\Static_Prerender_Early_Serve::remove_current_site() is missing — early serving may keep delivering the old HTML before WordPress loads. Check the advanced-cache drop-in and wp-content/blockstudio/cache by hand."
 msgstr ""
 
 #. translators: %s: directory path.
-#: includes/cli/class-migrate-command.php:848
+#: includes/cli/class-migrate-command.php:921
 #, php-format
 msgid "The backup directory %s is missing or not writable."
 msgstr ""
 
 #. translators: %s: backup path.
-#: includes/cli/class-migrate-command.php:870
+#: includes/cli/class-migrate-command.php:943
 #, php-format
 msgid "The backup %s is written into a directory the web server serves. Anyone who guesses the name can download the full database. Move it out of the web root when the run is done, and delete it once the migration is accepted."
 msgstr ""
 
 #. translators: %s: backup path.
-#: includes/cli/class-migrate-command.php:893
+#: includes/cli/class-migrate-command.php:966
 #, php-format
 msgid "The backup %s already exists. Choose a different path — overwriting it would destroy the way back from an earlier run."
 msgstr ""
 
 #. translators: %s: path of the uncompressed dump.
-#: includes/cli/class-migrate-command.php:907
+#: includes/cli/class-migrate-command.php:978
 #, php-format
 msgid "The uncompressed dump %s already exists. Remove it or choose a different path."
 msgstr ""
 
-#: includes/cli/class-migrate-command.php:952
+#: includes/cli/class-migrate-command.php:1021
 msgid "The dump could not be compressed."
 msgstr ""
 
 #. translators: %s: backup path.
-#: includes/cli/class-migrate-command.php:973
+#: includes/cli/class-migrate-command.php:1040
 #, php-format
 msgid "The dump could not be compressed completely — %s is truncated. The uncompressed dump is kept."
 msgstr ""
 
-#. translators: 1: backup path, 2: expected byte count, 3: byte count read back.
-#: includes/cli/class-migrate-command.php:1000
+#. translators: 1: backup path, 2: e.g. "2048 bytes" written, 3: e.g. "1 byte" read back
+#: includes/cli/class-migrate-command.php:1065
 #, php-format
-msgid "The backup %1$s does not read back completely: %2$d bytes written, %3$d bytes read. The uncompressed dump is kept."
+msgid "The backup %1$s does not read back completely: %2$s written, %3$s read. The uncompressed dump is kept."
 msgstr ""
 
-#. translators: 1: number of findings, 2: backup path.
-#: includes/cli/class-migrate-command.php:1349
+#. translators: %d: number of bytes.
+#: includes/cli/class-migrate-command.php:1069
+#: includes/cli/class-migrate-command.php:1074
 #, php-format
-msgid "%1$d carriers could not be rewritten. Restore the backup: %2$s"
-msgstr ""
+msgid "%d byte"
+msgid_plural "%d bytes"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: number of carriers, 2: backup path.
+#: includes/cli/class-migrate-command.php:1420
+#, php-format
+msgid "%1$d carrier could not be rewritten. Restore the backup: %2$s"
+msgid_plural "%1$d carriers could not be rewritten. Restore the backup: %2$s"
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/cli/class-migration-support.php:886
 msgid "dry run — nothing is written, no backup is taken"
@@ -923,118 +1034,128 @@ msgstr ""
 msgid "areoi/* blocks are left: %s. Do not switch off the legacy blocks yet."
 msgstr ""
 
-#: includes/cli/class-migration-support.php:1281
+#: includes/cli/class-migration-support.php:1314
 msgid "--from=<path> is required: name the dump that is to be restored."
 msgstr ""
 
 #. translators: %s: dump path.
-#: includes/cli/class-migration-support.php:1290
+#: includes/cli/class-migration-support.php:1323
 #, php-format
 msgid "The dump %s does not exist."
 msgstr ""
 
 #. translators: %s: dump path.
-#: includes/cli/class-migration-support.php:1301
+#: includes/cli/class-migration-support.php:1334
 #, php-format
 msgid "The dump %s is not readable."
 msgstr ""
 
 #. translators: %s: dump path.
-#: includes/cli/class-migration-support.php:1311
+#: includes/cli/class-migration-support.php:1344
 #, php-format
 msgid "restoring: %s"
 msgstr ""
 
 #. translators: 1: number of carriers, 2: source kind, e.g. postmeta
-#: includes/cli/class-snapshot-command.php:150
+#: includes/cli/class-snapshot-command.php:154
 #, php-format
-msgid "%1$d carrier(s) of kind \"%2$s\" have no URL of their own. They render inside pages; check that those pages are in the list."
-msgstr ""
+msgid "%1$d carrier of kind \"%2$s\" has no URL of its own. It renders inside pages; check that those pages are in the list."
+msgid_plural "%1$d carriers of kind \"%2$s\" have no URL of their own. They render inside pages; check that those pages are in the list."
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-snapshot-command.php:167
+#: includes/cli/class-snapshot-command.php:173
 msgid "No affected URL found."
 msgstr ""
 
 #. translators: %s: file path
-#: includes/cli/class-snapshot-command.php:178
-#: includes/cli/class-snapshot-command.php:367
+#: includes/cli/class-snapshot-command.php:184
+#: includes/cli/class-snapshot-command.php:381
 #, php-format
 msgid "Could not write: %s"
 msgstr ""
 
 #. translators: 1: number of URLs, 2: file path
-#: includes/cli/class-snapshot-command.php:187
+#: includes/cli/class-snapshot-command.php:193
 #, php-format
-msgid "%1$d URLs written to %2$s"
-msgstr ""
+msgid "%1$d URL written to %2$s"
+msgid_plural "%1$d URLs written to %2$s"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-snapshot-command.php:235
+#: includes/cli/class-snapshot-command.php:244
 msgid "--out=<directory> is required."
 msgstr ""
 
-#: includes/cli/class-snapshot-command.php:239
+#: includes/cli/class-snapshot-command.php:248
 msgid "--urls=<file> is required and must be readable."
 msgstr ""
 
-#: includes/cli/class-snapshot-command.php:246
+#: includes/cli/class-snapshot-command.php:255
 msgid "The URL list is empty."
 msgstr ""
 
 #. translators: %s: directory path
-#: includes/cli/class-snapshot-command.php:253
+#: includes/cli/class-snapshot-command.php:262
 #, php-format
 msgid "Could not create directory: %s"
 msgstr ""
 
-#. translators: 1: number of failed URLs, 2: number of URLs
-#: includes/cli/class-snapshot-command.php:334
+#. translators: 1: number of failed URLs, 2: number of URLs; the plural follows the number of URLs
+#: includes/cli/class-snapshot-command.php:343
 #, php-format
-msgid "%1$d of %2$d URLs could not be captured — the snapshot is incomplete."
-msgstr ""
+msgid "%1$d of %2$d URL could not be captured — the snapshot is incomplete."
+msgid_plural "%1$d of %2$d URLs could not be captured — the snapshot is incomplete."
+msgstr[0] ""
+msgstr[1] ""
 
 #. translators: 1: number of URLs, 2: directory
-#: includes/cli/class-snapshot-command.php:344
+#: includes/cli/class-snapshot-command.php:358
 #, php-format
-msgid "%1$d URLs captured into %2$s"
-msgstr ""
+msgid "%1$d URL captured into %2$s"
+msgid_plural "%1$d URLs captured into %2$s"
+msgstr[0] ""
+msgstr[1] ""
 
-#: includes/cli/class-snapshot-command.php:406
+#: includes/cli/class-snapshot-command.php:429
 msgid "Two snapshot directories are required."
 msgstr ""
 
 #. translators: %s: URL
-#: includes/cli/class-snapshot-command.php:511
+#: includes/cli/class-snapshot-command.php:533
 #, php-format
 msgid "Missing in the second snapshot: %s"
 msgstr ""
 
 #. translators: %s: URL
-#: includes/cli/class-snapshot-command.php:521
+#: includes/cli/class-snapshot-command.php:543
 #, php-format
 msgid "Only in the second snapshot: %s"
 msgstr ""
 
-#: includes/cli/class-snapshot-command.php:548
+#: includes/cli/class-snapshot-command.php:570
 msgid "No unexpected deviation."
 msgstr ""
 
 #. translators: %s: file path
-#: includes/cli/class-snapshot-command.php:568
+#: includes/cli/class-snapshot-command.php:590
 #, php-format
 msgid "Snapshot file not readable: %s"
 msgstr ""
 
 #. translators: %s: file path
-#: includes/cli/class-snapshot-command.php:591
+#: includes/cli/class-snapshot-command.php:613
 #, php-format
 msgid "Snapshot index is not valid JSON: %s"
 msgstr ""
 
 #. translators: %d: term limit
-#: includes/cli/class-snapshot-command.php:710
+#: includes/cli/class-snapshot-command.php:732
 #, php-format
-msgid "Term archive limit of %d reached — raise --max-terms for a complete list."
-msgstr ""
+msgid "Limit of %d term archive reached — raise --max-terms for a complete list."
+msgid_plural "Limit of %d term archives reached — raise --max-terms for a complete list."
+msgstr[0] ""
+msgstr[1] ""
 
 #: includes/helpers.php:954
 msgid "Home"

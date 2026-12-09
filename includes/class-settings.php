@@ -126,8 +126,9 @@ function crea_bootstrap_blocks_settings_tab_keys( string $tab ): array {
  *   auch nur dessen Felder. Wer im Tab „Assets" speichert, sendet nur die
  *   `bootstrap_*`-Felder; `legacy_classes` und `legacy_blocks` (Default `true`)
  *   fielen sonst still auf `false`, und auf einer Bestandsseite verschwaenden
- *   damit die `areoi-*`-Klassen und der `areoi/*`-Alias. Das ist der
- *   Layoutbruch, den Regel 3 des Kompatibilitaetsvertrags ausschliesst.
+ *   damit die `areoi-*`-Klassen und der `areoi/*`-Alias. Das ist genau der
+ *   Layoutbruch, der nie passieren darf: Bestandsthemes stylen gegen die
+ *   `areoi-*`-Klassen, also muss jeder Block sie weiter ausgeben.
  * - Innerhalb des aktiven Tabs wird ein fehlender Schluessel sehr wohl `false`.
  *   Ein nicht angehaktes Kaestchen sendet der Browser gar nicht erst mit;
  *   wuerde es dort uebergangen, liesse sich ein einmal gesetzter Schalter nie
@@ -174,8 +175,8 @@ function crea_bootstrap_blocks_sanitize_settings( mixed $input ): array {
          * Konstante steht, faellt das nicht auf, denn sie hat beim Lesen
          * Vorrang. Wird sie spaeter aus der `wp-config.php` entfernt, ist der
          * Schalter still umgesprungen — bei `legacy_classes` auf einer
-         * Bestandsseite genau der Layoutbruch, den Regel 3 des
-         * Kompatibilitaetsvertrags ausschliesst.
+         * Bestandsseite genau der Layoutbruch, der nie passieren darf:
+         * Bestandsthemes stylen gegen die `areoi-*`-Klassen.
          *
          * Bewahrt wird der GESPEICHERTE Wert, nicht der der Konstante: Die
          * Konstante uebersteuert beim Lesen, sie soll die Wahl des Betreibers

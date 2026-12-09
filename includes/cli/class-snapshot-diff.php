@@ -4,19 +4,32 @@
  *
  * WAS DIESE KLASSE LEISTEN MUSS
  *
- * `06-verifikation.md` nennt sieben erwartete, zulaessige Abweichungen und
- * sagt dazu: „Diese Liste ist abschliessend — jede Abweichung ausserhalb ist
- * ein Fehler. Jede Abweichung innerhalb ist im Diff einzeln nachzuweisen,
- * nicht wegzuerklaeren." Genau das tut diese Klasse: Sie erklaert nichts weg,
- * sie BENENNT jede Abweichung einzeln und stellt sie als `expected` oder
- * `error` hin.
+ * Die Abnahmevorgabe des Projekts nennt die erwarteten, zulaessigen
+ * Abweichungen und sagt dazu: „Diese Liste ist abschliessend — jede
+ * Abweichung ausserhalb ist ein Fehler. Jede Abweichung innerhalb ist im Diff
+ * einzeln nachzuweisen, nicht wegzuerklaeren." Genau das tut diese Klasse:
+ * Sie erklaert nichts weg, sie BENENNT jede Abweichung einzeln und stellt sie
+ * als `expected` oder `error` hin. Die Nummern, auf die sich die Kommentare
+ * unten beziehen:
+ *
+ *   1. Blockkommentar — Namens-Token `areoi/` → `creabb/` und der
+ *      `blockstudio`-Container (geprueft in Bein 1, nicht hier).
+ *   2. Fehlende CSS-Regeln fuer Bloecke, die auf der Seite nicht vorkommen.
+ *   3. entfallen.
+ *   4. Tag-Allowlist beim `button`-Block.
+ *   5. `wp_kses_post()` auf `button.text`.
+ *   6. Kein Minifizieren des generierten Inline-CSS.
+ *   7. Abgewiesene Werte im generierten CSS.
+ *   8. Logische Seiten im generierten CSS (seit 1.0.3, `css-logical-side`).
+ *   9. Zugaengliche Namen im Markup (seit 1.0.3, `aria-name-added`).
  *
  * DIE ZWEI GRENZEN DER NORMALISIERUNG
  *
  * Ohne Normalisierung ist jeder Diff rot — Nonces, Cache-Buster und Leerraum
  * unterscheiden zwei Aufrufe derselben Seite. Mit zu viel Normalisierung ist
  * jeder Diff gruen. Deshalb wird die Klassenreihenfolge ausdruecklich NICHT
- * angefasst: Sie ist Teil des Kompatibilitaetsvertrags.
+ * angefasst: Themes und Skripte duerfen sich auf die Klassenfolge des
+ * Originals verlassen, und der Nachbau muss sie deshalb unveraendert ausgeben.
  *
  * DIE DRITTE GRENZE: DIESE KLASSE KENNT DIE RAUSCHGRENZE DER SEITE NICHT
  *
@@ -76,7 +89,7 @@ class Snapshot_Diff {
      * Handle under which the ORIGINAL prints its generated stylesheet.
      *
      * Waehrend der Uebergangsphase sind beide Plugins gleichzeitig aktiv
-     * (05-migration.md, Schritt 3 bis 7). Beide erzeugen dann ein Inline-CSS
+     * (README, Teil B, B4 bis B7). Beide erzeugen dann ein Inline-CSS
      * mit DENSELBEN Selektoren `.block-<id>` — das Alt-Plugin, weil sein
      * Sammler nicht auf den Blocknamen keyt, sondern `block_id`, `padding_*`,
      * `margin_*` und `height_dimension_*` flach aus den Attributen liest, und
@@ -99,6 +112,15 @@ class Snapshot_Diff {
      * Handle under which THIS plugin prints its generated stylesheet.
      */
     public const HANDLE_REBUILD = 'crea-bootstrap-blocks-inline-css';
+
+    /**
+     * Pseudo URL of the report that carries the survey over the whole stock.
+     *
+     * `diff()` haengt den Allowlist-Nachweis als eigenen Bericht an. Er ist
+     * keine verglichene Seite: Seine Befunde zaehlen in der Bilanz mit, als
+     * URL zaehlt er nicht (`url_count()`).
+     */
+    public const SURVEY_REPORT = '(Bestand)';
 
     private const INLINE_CSS_PATTERN =
         '#<style[^>]*id=[\'"](?:areoi-style-index-inline-css|crea-bootstrap-blocks-inline-css)[\'"][^>]*>(.*?)</style>#is';
@@ -159,7 +181,7 @@ class Snapshot_Diff {
         // WordPress benutzbar bleibt. Beide Bestandteile sind eigene Literale
         // beziehungsweise die Meldung der PCRE-Erweiterung, keine Nutzereingabe.
         $message = sprintf(
-            'Regex-Abbruch in %s: %s. Der Vergleich waere danach still leer — deshalb bricht er hier ab.',
+            'Regex-Abbruch in %s: %s. Der Vergleich wäre danach still leer — deshalb bricht er hier ab.',
             $where,
             preg_last_error_msg()
         );
@@ -326,7 +348,7 @@ class Snapshot_Diff {
                 self::finding(
                     'error',
                     'css-reference-missing',
-                    'die Vorher-Aufnahme traegt kein Stylesheet des Alt-Plugins, nur eines des Nachbaus'
+                    'die Vorher-Aufnahme trägt kein Stylesheet des Alt-Plugins, nur eines des Nachbaus'
                     . ' — sie taugt nicht als Referenz'
                 ),
             ];
@@ -374,8 +396,8 @@ class Snapshot_Diff {
      *
      * Gebraucht fuer `block_ids()`: Gesucht sind die block_id-Werte, die auf der
      * SEITE vorkommen — nicht die, fuer die es zufaellig eine CSS-Regel gibt.
-     * Genau an dieser Unterscheidung haengt die erwartete Abweichung 2 aus
-     * `06-verifikation.md`.
+     * Genau an dieser Unterscheidung haengt die erwartete Abweichung 2
+     * (Klassen-Docblock).
      *
      * @param string $html Captured page source.
      * @throws \RuntimeException When the regex engine aborted.
@@ -403,7 +425,7 @@ class Snapshot_Diff {
         $out = self::replace( '/<!--.*?-->/s', '', $out, 'normalize_html()' );
 
         // Nonces und CSRF-Token. Auf die Gattung geschnitten, nicht auf den
-        // heute bekannten Namen: `06-verifikation.md` verlangt „Nonces,
+        // heute bekannten Namen: Die Abnahmevorgabe verlangt „Nonces,
         // wp_nonce-Felder, CSRF-Token" in der Mehrzahl, und der Kern erzeugt
         // ausser `_wpnonce` noch Felder wie `_wp_unfiltered_html_comment_*`
         // sowie den REST-Nonce als blosses Funktionsargument. Nonces sind je
@@ -433,7 +455,7 @@ class Snapshot_Diff {
         $out = self::replace( '/(datetime=)[\'"][^\'"]*[\'"]/i', '$1"TS"', $out, 'normalize_html()' );
 
         // Zeitstempel, Kommentarzaehler und "vor x Stunden" im TEXT
-        // (06-verifikation.md, Abschnitt Normalisierung).
+        // (Abnahmevorgabe, Abschnitt Normalisierung).
         $out = self::normalize_text_nodes( $out );
 
         // Leerraum zwischen Tags. Das Original erzeugt sein Markup per
@@ -449,7 +471,7 @@ class Snapshot_Diff {
      *
      * WARUM DAS SEIN MUSS: Zwischen der Vorher- und der Nachher-Aufnahme liegen
      * Minuten bis Stunden — Migration, Zaehlabgleich und `verify` dazwischen.
-     * `06-verifikation.md` nennt deshalb unter „Normalisierung" ausdruecklich
+     * Die Abnahmevorgabe nennt deshalb unter „Normalisierung" ausdruecklich
      * „Zeitstempel, Kommentarzaehler, ‚vor x Stunden'-Angaben".
      *
      * NUR IN TEXTKNOTEN, NIE INNERHALB EINES TAGS. Ein `href` mit einem Datum
@@ -923,7 +945,7 @@ class Snapshot_Diff {
      *      `class`-Attribut, und die Differenz besteht ausschliesslich aus
      *      hinzugekommenen `creabb-*`-Klassen. Streicht man sie, steht die alte
      *      Klassenliste in derselben Reihenfolge da. Genau das sagt
-     *      `06-verifikation.md` zu: „Die creabb-*-Klassen kommen grundsaetzlich
+     *      die Abnahmevorgabe zu: „Die creabb-*-Klassen kommen grundsaetzlich
      *      hinzu … verschiebt sich eine areoi-*-Klasse, ist es ein Fehler."
      *   `kses` — Der Unterschied ist genau das, was `wp_kses_post()` entfernt
      *      (erwartete Abweichung 5). Dieser Zweig kommt ZULETZT: Er greift nur
@@ -953,8 +975,9 @@ class Snapshot_Diff {
                         'error',
                         'markup',
                         sprintf(
-                            'vorher %d Marke(n), nachher %d: %s → %s',
+                            'vorher %d %s, nachher %d: %s → %s',
                             count( $before ),
+                            1 === count( $before ) ? 'Marke' : 'Marken',
                             count( $after ),
                             $left_run,
                             $right_run
@@ -1124,7 +1147,7 @@ class Snapshot_Diff {
      *
      * Gespeist wird sie stattdessen aus dem Bestand, ueber das Inventar von
      * `wp creabb migrate scan`. Das ist zugleich die vollstaendigere Quelle:
-     * `06-verifikation.md` verlangt zu Abweichung 4 den Beleg fuer „jeder im
+     * Die Abnahmevorgabe verlangt zu Abweichung 4 den Beleg fuer „jeder im
      * BESTAND vorkommende `type`-Wert", nicht fuer die aufgenommenen Seiten.
      *
      * Der Schluessel ist der getrimmte Rohwert. Zwei Schreibweisen desselben
@@ -1166,7 +1189,7 @@ class Snapshot_Diff {
     /**
      * The proof for expected deviation 4 — the tag allowlist of `button`.
      *
-     * KEIN VERGLEICH, SONDERN EINE ERHEBUNG. `06-verifikation.md` verlangt zu
+     * KEIN VERGLEICH, SONDERN EINE ERHEBUNG. Die Abnahmevorgabe verlangt zu
      * dieser Abweichung: „Belegen, dass jeder im Bestand vorkommende
      * `type`-Wert auf der Allowlist steht — dann ist der gerenderte Tag
      * identisch und der Diff an dieser Stelle leer." Ein leerer Diff belegt
@@ -1698,7 +1721,7 @@ class Snapshot_Diff {
                         'expected',
                         'css-rejected-value',
                         sprintf(
-                            '%s: "%s" faellt weg — %s',
+                            '%s: "%s" fällt weg — %s',
                             (string) $key,
                             implode( '; ', $dropped ),
                             self::rejection_detail( $entries )
@@ -1870,7 +1893,7 @@ class Snapshot_Diff {
      * von `wp_kses_post()`.
      *
      * Verglichen wird OHNE Leerraum. `tokenize()` trimmt Textmarken ohnehin,
-     * und Leerraum zwischen Tags ist nach `06-verifikation.md` keine
+     * und Leerraum zwischen Tags ist nach der Abnahmevorgabe keine
      * Abweichung.
      *
      * Ohne WordPress gibt es kein `wp_kses_post()`. Dann liefert diese Methode
@@ -2108,7 +2131,7 @@ class Snapshot_Diff {
      * NACHWEISE, deren Leerstand aussieht wie ein erbrachter Nachweis.
      *
      * Deshalb:
-     *   - Der Vergleich der Blockkommentare entfaellt. `06-verifikation.md`
+     *   - Der Vergleich der Blockkommentare entfaellt. Die Abnahmevorgabe
      *     weist ihn ausdruecklich Bein 1 zu („geprueft wird das in Bein 1,
      *     nicht hier"), und dort ist er ueber den ganzen Bestand gefahren.
      *   - Die abgewiesenen Werte kommen als `$rejected` herein, erhoben ueber
@@ -2295,13 +2318,37 @@ class Snapshot_Diff {
      */
     public static function summary_line( array $reports ): string {
         $totals = self::totals( $reports );
+        $urls   = self::url_count( $reports );
 
         return sprintf(
-            '%d URLs, %d erwartete Abweichungen, %d Fehler',
-            count( $reports ),
+            '%d %s, %d %s, %d Fehler',
+            $urls,
+            1 === $urls ? 'URL' : 'URLs',
             $totals['expected'],
+            1 === $totals['expected'] ? 'erwartete Abweichung' : 'erwartete Abweichungen',
             $totals['errors']
         );
+    }
+
+    /**
+     * Counts the compared URLs — the survey report is not one.
+     *
+     * Bis 1.1.0 zaehlten Bilanz und JSON-Dokument jeden Bericht, die
+     * Bestandszeile eingeschlossen: Ein Vergleich ueber eine Seite meldete
+     * „2 URLs".
+     *
+     * @param array<int, array{url:string, findings:array<int, array<string, mixed>>}> $reports Per-URL reports.
+     */
+    public static function url_count( array $reports ): int {
+        $count = 0;
+
+        foreach ( $reports as $report ) {
+            if ( self::SURVEY_REPORT !== $report['url'] ) {
+                ++$count;
+            }
+        }
+
+        return $count;
     }
 
     /**
@@ -2335,7 +2382,9 @@ class Snapshot_Diff {
      * @param array<int, array{url:string, findings:array<int, array<string, mixed>>}> $reports Per-URL reports.
      */
     public static function exit_code( array $reports ): int {
-        if ( [] === $reports ) {
+        // Die Bestandszeile steht in JEDEM Lauf da. Wer nur `[] === $reports`
+        // fragt, erreicht „nichts verglichen" nie.
+        if ( 0 === self::url_count( $reports ) ) {
             return 2;
         }
 
@@ -2359,7 +2408,7 @@ class Snapshot_Diff {
      * und `rollback` gefuehrt.
      *
      * DREI GRUENDE HEBEN DEN CODE, und alle drei sind derselbe Satz aus
-     * `06-verifikation.md`: „jede betroffene URL, nicht eine Stichprobe."
+     * der Abnahmevorgabe: „jede betroffene URL, nicht eine Stichprobe."
      *
      *   1. Eine URL steht nur in einer der beiden Aufnahmen.
      *   2. Eine Aufnahme hat weniger Seiten aufgenommen, als angefordert waren.
@@ -2380,7 +2429,7 @@ class Snapshot_Diff {
         if ( [] !== $paired['missing'] ) {
             $code      = max( $code, 1 );
             $reasons[] = sprintf(
-                '%d URL(s) fehlen in der zweiten Aufnahme',
+                1 === count( $paired['missing'] ) ? '%d URL fehlt in der zweiten Aufnahme' : '%d URLs fehlen in der zweiten Aufnahme',
                 count( $paired['missing'] )
             );
         }
@@ -2388,7 +2437,7 @@ class Snapshot_Diff {
         if ( [] !== $paired['extra'] ) {
             $code      = max( $code, 1 );
             $reasons[] = sprintf(
-                '%d URL(s) stehen nur in der zweiten Aufnahme',
+                1 === count( $paired['extra'] ) ? '%d URL steht nur in der zweiten Aufnahme' : '%d URLs stehen nur in der zweiten Aufnahme',
                 count( $paired['extra'] )
             );
         }
@@ -2404,7 +2453,7 @@ class Snapshot_Diff {
             if ( ! isset( $index['requested'], $index['captured'] ) ) {
                 $code      = max( $code, 1 );
                 $reasons[] = sprintf(
-                    'Aufnahme "%s" nennt nicht, wie viele URLs angefordert waren — Vollstaendigkeit nicht pruefbar',
+                    'Aufnahme "%s" nennt nicht, wie viele URLs angefordert waren — Vollständigkeit nicht prüfbar',
                     (string) $label
                 );
 
@@ -2414,10 +2463,11 @@ class Snapshot_Diff {
             if ( $captured < $requested ) {
                 $code      = max( $code, 1 );
                 $reasons[] = sprintf(
-                    'Aufnahme "%s" ist unvollstaendig: %d von %d URLs aufgenommen',
+                    'Aufnahme "%s" ist unvollständig: %d von %d %s aufgenommen',
                     (string) $label,
                     $captured,
-                    $requested
+                    $requested,
+                    1 === $requested ? 'URL' : 'URLs'
                 );
             }
         }
@@ -2431,7 +2481,7 @@ class Snapshot_Diff {
     /**
      * Surveys the whole stock for the two proofs that need block delimiters.
      *
-     * ERWARTETE ABWEICHUNG 4 und 7 aus `06-verifikation.md`. Beide sind
+     * ERWARTETE ABWEICHUNG 4 und 7 (Klassen-Docblock). Beide sind
      * Aussagen ueber den BESTAND, nicht ueber eine Seite: Abweichung 4 verlangt
      * den Beleg fuer „jeder im Bestand vorkommende `type`-Wert", Abweichung 7
      * erklaert eine fehlende CSS-Regel durch einen Wert, den die Wertpruefung

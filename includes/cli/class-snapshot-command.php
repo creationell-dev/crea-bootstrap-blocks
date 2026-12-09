@@ -1,6 +1,6 @@
 <?php
 /**
- * WP-CLI: captures and compares rendered pages (06-verifikation.md, leg 2).
+ * WP-CLI: captures and compares rendered pages (acceptance leg 2, README part B, B3 and B7).
  *
  * @package Creationell\BootstrapBlocks
  */
@@ -16,28 +16,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 use WP_CLI;
 
 /**
- * `wp creabb snapshot`
+ * Captures rendered pages before and after the migration and compares them.
  */
 class Snapshot_Command {
 
     /**
      * Prints every URL whose rendering is affected by the migration.
      *
-     * Sucht `wp:areoi/` UND `wp:creabb/`, damit der Befehl vor und nach der
-     * Migration lauffaehig ist. Fuer die Abnahme wird trotzdem EINE vor der
-     * Migration erzeugte Liste fuer beide Aufnahmen benutzt — nur so
-     * vergleicht der Diff dieselben Seiten.
+     * Finds `areoi/*` and `creabb/*` blocks, so the command works before and
+     * after the migration. Content is searched the same way as by
+     * `wp creabb migrate scan`, revisions excluded. For the comparison, use
+     * ONE list made before the migration for both snapshots; only then does
+     * `snapshot diff` compare the same pages.
      *
-     * WOHER DIE TRAEGER KOMMEN: aus `Migration_Support::snapshot()`, dem
-     * Inventar, das auch Bein 1 fuehrt. Es gibt im Repo genau EINE Stelle, an
-     * der die Traegermenge entsteht; eine zweite Abfrage mit einem eigenen
-     * Muster liesse die Differenz genau dort stehen, wo niemand hinsieht.
-     * Damit kommen `wp_postmeta` und die E-113-Behandlung einer kaputt
-     * serialisierten Option gratis mit.
-     *
-     * DIE AUSGABE DIESES BEFEHLS IST ZUGLEICH DIE EINGABE VON BEIN 3
-     * (`bin/creabb-shot.php plan --urls=…`). Format: eine absolute URL je
-     * Zeile, `#` leitet einen Kommentar ein.
+     * Output: one absolute URL per line. `snapshot create` skips empty lines
+     * and lines starting with `#` in this list.
      *
      * ## OPTIONS
      *
@@ -61,6 +54,17 @@ class Snapshot_Command {
      * @param array<string, string> $assoc_args Associative arguments.
      */
     public function urls( array $args, array $assoc_args ): void {
+        /*
+         * WOHER DIE TRAEGER KOMMEN: aus `Migration_Support::snapshot()`, dem
+         * Inventar, das auch Bein 1 fuehrt. Es gibt im Repo genau EINE Stelle,
+         * an der die Traegermenge entsteht; eine zweite Abfrage mit einem
+         * eigenen Muster liesse die Differenz genau dort stehen, wo niemand
+         * hinsieht. Damit kommen `wp_postmeta` und die E-113-Behandlung einer
+         * kaputt serialisierten Option gratis mit.
+         *
+         * DIE AUSGABE DIESES BEFEHLS IST ZUGLEICH DIE EINGABE VON BEIN 3
+         * (`bin/creabb-shot.php plan --urls=…`).
+         */
         unset( $args );
 
         $max_terms = isset( $assoc_args['max-terms'] ) ? max( 0, (int) $assoc_args['max-terms'] ) : 50;
@@ -147,8 +151,10 @@ class Snapshot_Command {
             WP_CLI::warning(
                 sprintf(
                     /* translators: 1: number of carriers, 2: source kind, e.g. postmeta */
-                    __(
-                        '%1$d carrier(s) of kind "%2$s" have no URL of their own. They render inside pages; check that those pages are in the list.',
+                    _n(
+                        '%1$d carrier of kind "%2$s" has no URL of its own. It renders inside pages; check that those pages are in the list.',
+                        '%1$d carriers of kind "%2$s" have no URL of their own. They render inside pages; check that those pages are in the list.',
+                        $count,
                         'crea-bootstrap-blocks'
                     ),
                     $count,
@@ -184,7 +190,7 @@ class Snapshot_Command {
             WP_CLI::success(
                 sprintf(
                     /* translators: 1: number of URLs, 2: file path */
-                    __( '%1$d URLs written to %2$s', 'crea-bootstrap-blocks' ),
+                    _n( '%1$d URL written to %2$s', '%1$d URLs written to %2$s', count( $urls ), 'crea-bootstrap-blocks' ),
                     count( $urls ),
                     $out
                 )
@@ -201,8 +207,9 @@ class Snapshot_Command {
     /**
      * Captures the rendered HTML and the generated inline CSS of every URL.
      *
-     * Aufgenommen wird UNVERAENDERT. Normalisiert wird erst beim Vergleich —
-     * sonst laesst sich ein Befund nie mehr an der Quelle nachsehen.
+     * Pages are stored exactly as delivered. Parts that change on every
+     * request, such as nonces and HTML comments, are evened out only by
+     * `snapshot diff`, so every finding can be traced back to the source.
      *
      * ## OPTIONS
      *
@@ -217,7 +224,7 @@ class Snapshot_Command {
      *
      * ## EXAMPLES
      *
-     *     wp creabb snapshot create --out=snapshots/vorher --urls=urls.txt
+     *     wp creabb snapshot create --out=snapshots/before --urls=urls.txt
      *
      * @when after_wp_load
      *
@@ -225,6 +232,8 @@ class Snapshot_Command {
      * @param array<string, string> $assoc_args Associative arguments.
      */
     public function create( array $args, array $assoc_args ): void {
+        // Aufgenommen wird UNVERAENDERT. Normalisiert wird erst beim Vergleich —
+        // sonst laesst sich ein Befund nie mehr an der Quelle nachsehen.
         unset( $args );
 
         $out     = (string) ( $assoc_args['out'] ?? '' );
@@ -330,8 +339,13 @@ class Snapshot_Command {
         if ( [] !== $failed ) {
             WP_CLI::error(
                 sprintf(
-                    /* translators: 1: number of failed URLs, 2: number of URLs */
-                    __( '%1$d of %2$d URLs could not be captured — the snapshot is incomplete.', 'crea-bootstrap-blocks' ),
+                    /* translators: 1: number of failed URLs, 2: number of URLs; the plural follows the number of URLs */
+                    _n(
+                        '%1$d of %2$d URL could not be captured — the snapshot is incomplete.',
+                        '%1$d of %2$d URLs could not be captured — the snapshot is incomplete.',
+                        count( $urls ),
+                        'crea-bootstrap-blocks'
+                    ),
                     count( $failed ),
                     count( $urls )
                 )
@@ -341,7 +355,7 @@ class Snapshot_Command {
         WP_CLI::success(
             sprintf(
                 /* translators: 1: number of URLs, 2: directory */
-                __( '%1$d URLs captured into %2$s', 'crea-bootstrap-blocks' ),
+                _n( '%1$d URL captured into %2$s', '%1$d URLs captured into %2$s', count( $entries ), 'crea-bootstrap-blocks' ),
                 count( $entries ),
                 $out
             )
@@ -353,7 +367,7 @@ class Snapshot_Command {
      *
      * Direkter Dateizugriff ist hier richtig: Das ist ein WP-CLI-Werkzeug mit
      * einem vom Aufrufer bestimmten Zielpfad, kein Laufzeitschreibzugriff des
-     * Plugins (09-spike-und-bauplan.md, Teil 10).
+     * Plugins.
      *
      * @param string $path     Target path.
      * @param string $contents File contents.
@@ -374,9 +388,18 @@ class Snapshot_Command {
     /**
      * Compares two snapshots and reports every deviation.
      *
-     * Erwartete Abweichungen werden einzeln als solche ausgewiesen
-     * (06-verifikation.md, Nummern 1 bis 7); alles andere ist ein Fehler und
-     * faerbt den Exit-Code.
+     * Every deviation is listed under its URL and marked `erwartet`
+     * (expected) or `FEHLER` (error). Expected are only the known
+     * differences of the rebuild: CSS rules for blocks that are not on the
+     * page, the tag allowlist and the filtered text of the button block,
+     * unminified inline CSS, values the rebuild rejects, logical sides in
+     * the inline CSS and added accessible names. Everything else is an
+     * error. The last section, `(Bestand)`, checks the button tags of all
+     * content once and is not a URL.
+     *
+     * Exit code: 0 when URLs were compared and only expected deviations
+     * remain; 1 on an error, a URL in only one snapshot or an incomplete
+     * snapshot; 2 when no URL was compared.
      *
      * ## OPTIONS
      *
@@ -394,7 +417,7 @@ class Snapshot_Command {
      *
      * ## EXAMPLES
      *
-     *     wp creabb snapshot diff snapshots/vorher snapshots/nachher
+     *     wp creabb snapshot diff snapshots/before snapshots/after
      *
      * @when after_wp_load
      *
@@ -454,11 +477,10 @@ class Snapshot_Command {
          * Aussage ueber den Bestand und keine Abweichung einer Seite — deshalb
          * steht er als eigener Bericht ohne URL und nicht je Seite wiederholt.
          * Er erscheint auch dann, wenn der Diff leer ist: Genau das IST seine
-         * Aussage. `06-verifikation.md` sagt dazu, ein leerer Diff belege fuer
-         * sich genommen nichts.
+         * Aussage. Ein leerer Diff belegt fuer sich genommen nichts.
          */
         $reports[] = [
-            'url'      => '(Bestand)',
+            'url'      => Snapshot_Diff::SURVEY_REPORT,
             'findings' => Snapshot_Diff::classify_button_tags( $survey['button_types'] ),
         ];
 
@@ -484,7 +506,7 @@ class Snapshot_Command {
             WP_CLI::line(
                 (string) wp_json_encode(
                     [
-                        'urls'     => count( $reports ),
+                        'urls'     => Snapshot_Diff::url_count( $reports ),
                         'expected' => $totals['expected'],
                         'errors'   => $totals['errors'],
                         'missing'  => $paired['missing'],
@@ -707,8 +729,10 @@ class Snapshot_Command {
             WP_CLI::warning(
                 sprintf(
                     /* translators: %d: term limit */
-                    __(
-                        'Term archive limit of %d reached — raise --max-terms for a complete list.',
+                    _n(
+                        'Limit of %d term archive reached — raise --max-terms for a complete list.',
+                        'Limit of %d term archives reached — raise --max-terms for a complete list.',
+                        $max_terms,
                         'crea-bootstrap-blocks'
                     ),
                     $max_terms

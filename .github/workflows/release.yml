@@ -14,7 +14,7 @@ jobs:
     steps:
       # 1. Checkout repository
       - name: Checkout repository
-        uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       # 2. Setup variables
       - name: Setup variables
@@ -29,20 +29,21 @@ jobs:
           echo "DOWNLOAD_URL=https://github.com/${GITHUB_REPOSITORY}/releases/download/${GITHUB_REF##*/}/$(basename $GITHUB_REPOSITORY).zip" >> $GITHUB_ENV
 
       # 3. Setup PHP
+      #
+      # Nur fuer phpDocumentor (Schritt 10, ein per SHA-256 gepinntes Phar).
+      # Bewusst KEIN composer install: Dieses Repo fuehrt composer.json, aber
+      # kein composer.lock, und nichts im Release braucht vendor/. Ein Install
+      # loeste jedes Mal alle Entwicklungspakete frisch auf und liesse deren
+      # Composer-Plugins VOR dem Packen (Schritt 7) im Workspace laufen.
       - name: Setup PHP
-        uses: shivammathur/setup-php@7c071dfe9dc99bdf297fa79cb49ea005b9fcadbc # 2.37.1
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
         with:
           php-version: '8.3'
-          tools: composer
           coverage: none
-
-      # 3.1. Install Composer dependencies (runs Strauss via post-install-cmd)
-      - name: Install Composer dependencies
-        run: composer install --no-interaction --prefer-dist
 
       # 4. Setup Python
       - name: Setup Python
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.x"
 
@@ -80,8 +81,8 @@ jobs:
           # gesamte Release kippen (kein ZIP, kein Manifest, kein gh-pages-
           # Deploy), wegen eines reinen Doku-Stylesheets, das den Build vorher
           # nie berühren konnte (`<link>`-Tag zur Laufzeit). git selbst sichert
-          # jetzt die Integrität der Datei; zum Aktualisieren siehe
-          # DEVELOPMENT.md, Abschnitt 7.
+          # jetzt die Integrität der Datei; aktualisiert wird sie im
+          # Quell-Repo, von dort kommt sie mit dem nächsten Sync hierher.
           cp .github/simple.min.css gh-pages-html/simple.min.css
 
           # Original styled HTML für gh-pages Webseite (optional)
@@ -170,8 +171,8 @@ jobs:
       # nur den Schalter, und der Sicherheits-Guard prueft den STAGING-Baum, in
       # dem die Dateien noch liegen.
       #
-      # `tests/test-release-zip.php` haelt die Musterliste seither gegen den
-      # Auslieferungsbaum.
+      # Seither haelt eine Suite des Entwicklungsrepos die Musterliste gegen
+      # den Auslieferungsbaum.
       - name: Create plugin ZIP
         run: |
           STAGING_DIR="${{ env.PLUGIN_SLUG }}"
@@ -214,8 +215,14 @@ jobs:
           echo "$SHA256_HASH  ${{ env.ZIP_FILE }}" > ${{ env.ZIP_FILE }}.sha256
 
       # 8. Upload ZIP and checksum to GitHub release
+      #
+      # v3 seit dem 2026-12-09 (vorher v2.6.2). action.yml bei v3.0.5
+      # nachgelesen: dieselben Eingaben, Laufzeit node24 statt node20. Ein
+      # Lauf, der nur Assets hochlaedt — wie dieser —, aendert seitdem Titel
+      # und Text des Releases nicht mehr; die setzt der Sync-Workflow des
+      # Entwicklungsrepos, der das Release hier anlegt.
       - name: Upload ZIP and checksum to GitHub release
-        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
         with:
           files: |
             ${{ env.ZIP_FILE }}
@@ -251,8 +258,14 @@ jobs:
                       "avatar": f"https://wordpress.org/grav-redirect.php?user={username}&s=36"
                   }
 
-          tags_raw = os.environ.get("TAGS", '["captcha","spam","anti-spam","anti-bot","proof of work"]')
-          tags = json.loads(tags_raw) if tags_raw.strip() else ["captcha","spam","anti-spam","anti-bot","proof of work"]
+          # Rueckfallwerte greifen nur, wenn die README die Zeile nicht fuehrt.
+          # Sie stehen deshalb auf dem Wert der README und nicht auf einem
+          # eigenen: Bis 1.0.5 stand hier die Schlagwortliste von CreaCaptcha
+          # und fuer "Testedupto" 6.9, waehrend die README 7.1 sagte.
+          # Eine Suite des Entwicklungsrepos haelt beide gegen die README —
+          # wer "Tested up to" anhebt, hebt den Wert unten mit an.
+          tags_raw = os.environ.get("TAGS", '["bootstrap","blocks","gutenberg","layout","grid"]')
+          tags = json.loads(tags_raw) if tags_raw.strip() else ["bootstrap","blocks","gutenberg","layout","grid"]
 
           def clean_meta_value(value):
               if isinstance(value, str):
@@ -267,7 +280,7 @@ jobs:
               "download_url": os.environ.get("DOWNLOAD_URL"),
               "checksum_sha256": os.environ.get("SHA256_HASH", ""),
               "requires": clean_meta_value(meta.get("Requiresatleast", "6.9")),
-              "tested": clean_meta_value(meta.get("Testedupto", "6.9")),
+              "tested": clean_meta_value(meta.get("Testedupto", "7.2")),
               "requires_php": clean_meta_value(meta.get("RequiresPHP", "8.3")),
               "author": clean_meta_value(meta.get("Author", "")),
               "author_profile": clean_meta_value(meta.get("AuthorURI", "")),
@@ -301,17 +314,18 @@ jobs:
           with open(f"gh-pages-json/plugin_{os.environ.get('PLUGIN_SLUG')}.json", "w", encoding="utf-8") as f:
               json.dump(plugin, f, indent=2, ensure_ascii=False)
 
-      # 10. Generate PHPDoc API documentation (gepinnt auf v3.9.1 + Prüfsumme)
+      # 10. Generate PHPDoc API documentation (gepinnt auf v3.10.0 + Prüfsumme)
       #
       # Ein Release-Tag auf GitHub lässt sich umhängen und ein Release-Asset
       # ersetzen; der phar wird hier ausgeführt. Deshalb Version UND SHA-256
       # gepinnt (Wert = der von der GitHub-API gemeldete Asset-Digest für
-      # v3.9.1). Beim Anheben der Version die Prüfsumme miterneuern —
-      # Verfahren in DEVELOPMENT.md, Abschnitt 7.
+      # v3.10.0). Beim Anheben der Version die Prüfsumme miterneuern: den
+      # `digest` des phar-Assets aus der GitHub-API des neuen Releases
+      # übernehmen (`gh api repos/phpDocumentor/phpDocumentor/releases/tags/<v>`).
       - name: Generate PHPDoc API documentation
         run: |
-          PHPDOC_VERSION=v3.9.1
-          PHPDOC_SHA256=ef5509af790c8e56d11fff8162f12c7c19473b9af6e79b0fb9a62aff26da2ea5
+          PHPDOC_VERSION=v3.10.0
+          PHPDOC_SHA256=fe1e7c23ba3329aa6f19ac3c807446159a431a195ec5d9163b0c281a15105207
           wget -q "https://github.com/phpDocumentor/phpDocumentor/releases/download/${PHPDOC_VERSION}/phpDocumentor.phar" -O phpDocumentor.phar
           echo "$PHPDOC_SHA256  phpDocumentor.phar" | sha256sum -c -
           chmod +x phpDocumentor.phar

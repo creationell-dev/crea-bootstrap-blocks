@@ -182,8 +182,8 @@ final class Styles {
      * KEINE UUID, sondern redaktionelle Kennungen wie `team-grid` oder `hn-1`.
      * Auf einer der drei Installationen sind es 6710 von 6741, und das aktive
      * Theme dort stylt direkt gegen fuenf dieser Klassen. Die Sperre kostete
-     * damit genau das, was der Kompatibilitaetsvertrag schuetzen soll
-     * (Vertragsregel 3), ohne auf dem Klassenweg ueberhaupt etwas zu gewinnen:
+     * damit genau das, was nie brechen darf — ein Theme, das gegen die Klassen
+     * des Originals stylt —, ohne auf dem Klassenweg ueberhaupt etwas zu gewinnen:
      * Dort escapt schon das Original.
      *
      * Der Zeichenvorrat ALLER 1436 verschiedenen Nicht-UUID-Werte des Bestands
@@ -222,7 +222,7 @@ final class Styles {
      *
      * Ersetzt die Alt-Option `areoi-dashboard-global-display-units`. Sie steht in
      * allen drei geprueften Projekten auf `px` und ist deshalb hartkodiert, mit
-     * dem Filter als Ausweg (04-kompatibilitaets-vertrag.md).
+     * dem Filter als Ausweg.
      */
     public static function spacing_unit(): string {
         $unit = apply_filters( 'crea_bootstrap_blocks_spacing_unit', 'px' );
@@ -662,7 +662,7 @@ final class Styles {
      * der Installation auf JEDEM Seitenaufruf und erzeugt Regeln fuer Bloecke,
      * die auf der Seite gar nicht vorkommen. Diese Regeln sind wirkungslos; die
      * Verifikation muss die Differenz als erwartet einstufen
-     * (06-verifikation.md).
+     * (`wp creabb snapshot diff`).
      *
      * `get_the_ID()` ist bewusst die einzige Quelle fuer den Post — ein
      * Rueckfall auf `get_queried_object_id()` lieferte auf Archivseiten eine
