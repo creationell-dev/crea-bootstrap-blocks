@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -164,28 +167,28 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Styles.html#constant_BLOCK_ID_PATTERN">BLOCK_ID_PATTERN</a>
     <span>
-        &nbsp;= &#039;/^[A-Za-z0-9_-]+$/&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;/^[A-Za-z0-9_-]+$/&#039;                            </span>
 </dt>
 <dd>The character set a `block_id` must consist of.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Styles.html#constant_DEFAULT_BREAKPOINTS">DEFAULT_BREAKPOINTS</a>
     <span>
-        &nbsp;= [&#039;xs&#039; =&gt; 0, &#039;sm&#039; =&gt; 576, &#039;md&#039; =&gt; 768, &#039;lg&#039; =&gt; 992, &#039;xl&#039; =&gt; 1200, &#039;xxl&#039; =&gt; 1400]                            </span>
+        &nbsp;: array&lt;string, int&gt;&nbsp;= [&#039;xs&#039; =&gt; 0, &#039;sm&#039; =&gt; 576, &#039;md&#039; =&gt; 768, &#039;lg&#039; =&gt; 9...                            </span>
 </dt>
 <dd>Breakpoint minimum widths of Bootstrap 5.3, keyed by suffix.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Styles.html#constant_DEFAULT_UNITS">DEFAULT_UNITS</a>
     <span>
-        &nbsp;= [&#039;px&#039;, &#039;%&#039;, &#039;vh&#039;, &#039;vw&#039;, &#039;rem&#039;, &#039;em&#039;]                            </span>
+        &nbsp;: array&lt;int, string&gt;&nbsp;= [&#039;px&#039;, &#039;%&#039;, &#039;vh&#039;, &#039;vw&#039;, &#039;rem&#039;, &#039;em&#039;]                            </span>
 </dt>
 <dd>Allowed CSS length units.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Styles.html#constant_LOGICAL_SIDES">LOGICAL_SIDES</a>
     <span>
-        &nbsp;= [&#039;top&#039; =&gt; &#039;top&#039;, &#039;right&#039; =&gt; &#039;inline-end&#039;, &#039;bottom&#039; =&gt; &#039;bottom&#039;, &#039;left&#039; =&gt; &#039;inline-start&#039;]                            </span>
+        &nbsp;: mixed&nbsp;= [&#039;top&#039; =&gt; &#039;top&#039;, &#039;right&#039; =&gt; &#039;inline-end&#039;, &#039;bott...                            </span>
 </dt>
 <dd>CSS side per attribute side: left and right as logical sides, so right-to-left pages mirror them.</dd>
 
@@ -701,8 +704,8 @@ drei Produktivdatenbanken, 30 674 Belegungen — sind 7124 davon (23,2 %)
 KEINE UUID, sondern redaktionelle Kennungen wie <code class="prettyprint">team-grid</code> oder <code class="prettyprint">hn-1</code>.
 Auf einer der drei Installationen sind es 6710 von 6741, und das aktive
 Theme dort stylt direkt gegen fuenf dieser Klassen. Die Sperre kostete
-damit genau das, was der Kompatibilitaetsvertrag schuetzen soll
-(Vertragsregel 3), ohne auf dem Klassenweg ueberhaupt etwas zu gewinnen:
+damit genau das, was nie brechen darf — ein Theme, das gegen die Klassen
+des Originals stylt —, ohne auf dem Klassenweg ueberhaupt etwas zu gewinnen:
 Dort escapt schon das Original.</p>
 <p>Der Zeichenvorrat ALLER 1436 verschiedenen Nicht-UUID-Werte des Bestands
 ist <code class="prettyprint">a-z</code>, <code class="prettyprint">0-9</code> und <code class="prettyprint">-</code>. Der Zeichensatz hier laesst jeden davon durch
@@ -880,7 +883,7 @@ erzeugte einen @media-Block, dem im Markup nichts entspricht.</p>
 der Installation auf JEDEM Seitenaufruf und erzeugt Regeln fuer Bloecke,
 die auf der Seite gar nicht vorkommen. Diese Regeln sind wirkungslos; die
 Verifikation muss die Differenz als erwartet einstufen
-(06-verifikation.md).</p>
+(<code class="prettyprint">wp creabb snapshot diff</code>).</p>
 <p><code class="prettyprint">get_the_ID()</code> ist bewusst die einzige Quelle fuer den Post — ein
 Rueckfall auf <code class="prettyprint">get_queried_object_id()</code> lieferte auf Archivseiten eine
 Term-ID und damit den Inhalt eines wildfremden Posts.</p>
@@ -1409,7 +1412,7 @@ UND ein gueltiges <code class="prettyprint">block_id</code> gibt.</p>
     
         <section class="phpdocumentor-description"><p>Ersetzt die Alt-Option <code class="prettyprint">areoi-dashboard-global-display-units</code>. Sie steht in
 allen drei geprueften Projekten auf <code class="prettyprint">px</code> und ist deshalb hartkodiert, mit
-dem Filter als Ausweg (04-kompatibilitaets-vertrag.md).</p>
+dem Filter als Ausweg.</p>
 </section>
 
     
@@ -1794,100 +1797,7 @@ unter demselben <code class="prettyprint">&lt;n&gt;</code> in der Option <code c
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="files/includes/class-styles.php.txt" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">

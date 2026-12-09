@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -130,7 +133,7 @@
         <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">70</span>
+    <span class="phpdocumentor-element-found-in__line">83</span>
 
     </aside>
 
@@ -163,48 +166,55 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_BUTTON_TAGS">BUTTON_TAGS</a>
     <span>
-        &nbsp;= [&#039;a&#039;, &#039;button&#039;, &#039;div&#039;, &#039;span&#039;]                            </span>
+        &nbsp;: array&lt;int, string&gt;&nbsp;= [&#039;a&#039;, &#039;button&#039;, &#039;div&#039;, &#039;span&#039;]                            </span>
 </dt>
 <dd>The tag allowlist of the `button` block.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_HANDLE_ORIGINAL">HANDLE_ORIGINAL</a>
     <span>
-        &nbsp;= &#039;areoi-style-index-inline-css&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;areoi-style-index-inline-css&#039;                            </span>
 </dt>
 <dd>Handle under which the ORIGINAL prints its generated stylesheet.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_HANDLE_REBUILD">HANDLE_REBUILD</a>
     <span>
-        &nbsp;= &#039;crea-bootstrap-blocks-inline-css&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;crea-bootstrap-blocks-inline-css&#039;                            </span>
 </dt>
 <dd>Handle under which THIS plugin prints its generated stylesheet.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_SURVEY_REPORT">SURVEY_REPORT</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;(Bestand)&#039;                            </span>
+</dt>
+<dd>Pseudo URL of the report that carries the survey over the whole stock.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_INLINE_CSS_PATTERN">INLINE_CSS_PATTERN</a>
     <span>
-        &nbsp;= &#039;#&lt;style[^&gt;]*id=[\&#039;&quot;](?:areoi-style-index-inline-css|crea-bootstrap-blocks-inline-css)[\&#039;&quot;][^&gt;]*&gt;(.*?)&lt;/style&gt;#is&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;#&lt;style[^&gt;]*id=[\&#039;&quot;](?:areoi-style-index-inlin...                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_MAX_DIFF_DEPTH">MAX_DIFF_DEPTH</a>
     <span>
-        &nbsp;= 24                            </span>
+        &nbsp;: mixed&nbsp;= 24                            </span>
 </dt>
 <dd>How deep the anchor based comparison recurses before it gives up.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_OPAQUE_ELEMENTS">OPAQUE_ELEMENTS</a>
     <span>
-        &nbsp;= [&#039;script&#039;, &#039;style&#039;, &#039;pre&#039;, &#039;textarea&#039;]                            </span>
+        &nbsp;: mixed&nbsp;= [&#039;script&#039;, &#039;style&#039;, &#039;pre&#039;, &#039;textarea&#039;]                            </span>
 </dt>
 <dd>Elements whose content is not prose and must not be normalised as text.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_PAYLOAD_ATTRIBUTES">PAYLOAD_ATTRIBUTES</a>
     <span>
-        &nbsp;= [&#039;src&#039;, &#039;srcset&#039;, &#039;data&#039;, &#039;value&#039;, &#039;href&#039;, &#039;action&#039;, &#039;poster&#039;]                            </span>
+        &nbsp;: array&lt;int, string&gt;&nbsp;= [&#039;src&#039;, &#039;srcset&#039;, &#039;data&#039;, &#039;value&#039;, &#039;href&#039;, &#039;act...                            </span>
 </dt>
 <dd>Attributes that carry a payload of their own.</dd>
 
@@ -385,6 +395,13 @@
                                 &nbsp;: array{expected: int, errors: int}    </span>
 </dt>
 <dd>Sums the tally over all reports.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_url_count">url_count()</a>
+    <span>
+                                &nbsp;: int    </span>
+</dt>
+<dd>Counts the compared URLs — the survey report is not one.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_abort">abort()</a>
@@ -582,7 +599,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">903</span>
+    <span class="phpdocumentor-element-found-in__line">925</span>
 
     </aside>
 
@@ -619,7 +636,7 @@ verwirft.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">96</span>
+    <span class="phpdocumentor-element-found-in__line">109</span>
 
     </aside>
 
@@ -635,7 +652,7 @@ verwirft.</p>
 
 
         <section class="phpdocumentor-description"><p>Waehrend der Uebergangsphase sind beide Plugins gleichzeitig aktiv
-(05-migration.md, Schritt 3 bis 7). Beide erzeugen dann ein Inline-CSS
+(README, Teil B, B4 bis B7). Beide erzeugen dann ein Inline-CSS
 mit DENSELBEN Selektoren <code class="prettyprint">.block-&lt;id&gt;</code> — das Alt-Plugin, weil sein
 Sammler nicht auf den Blocknamen keyt, sondern <code class="prettyprint">block_id</code>, <code class="prettyprint">padding_*</code>,
 <code class="prettyprint">margin_*</code> und <code class="prettyprint">height_dimension_*</code> flach aus den Attributen liest, und
@@ -666,7 +683,7 @@ des Nachbaus.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">101</span>
+    <span class="phpdocumentor-element-found-in__line">114</span>
 
     </aside>
 
@@ -687,6 +704,41 @@ des Nachbaus.</p>
 
         
     </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_SURVEY_REPORT">
+        SURVEY_REPORT
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_SURVEY_REPORT" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">123</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Pseudo URL of the report that carries the survey over the whole stock.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">SURVEY_REPORT</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;(Bestand)&#039;</span>
+</code>
+
+
+        <section class="phpdocumentor-description"><p><code class="prettyprint">diff()</code> haengt den Allowlist-Nachweis als eigenen Bericht an. Er ist
+keine verglichene Seite: Seine Befunde zaehlen in der Bilanz mit, als
+URL zaehlt er nicht (<code class="prettyprint">url_count()</code>).</p>
+</section>
+
+    
+    
+
+        
+    </article>
                     <article class="phpdocumentor-element -constant -private ">
     <h4 class="phpdocumentor-element__name" id="constant_INLINE_CSS_PATTERN">
         INLINE_CSS_PATTERN
@@ -697,7 +749,7 @@ des Nachbaus.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">103</span>
+    <span class="phpdocumentor-element-found-in__line">125</span>
 
     </aside>
 
@@ -727,7 +779,7 @@ des Nachbaus.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">122</span>
+    <span class="phpdocumentor-element-found-in__line">144</span>
 
     </aside>
 
@@ -761,7 +813,7 @@ den Bereich mindestens einmal, 24 Ebenen decken jede reale Seite ab.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">114</span>
+    <span class="phpdocumentor-element-found-in__line">136</span>
 
     </aside>
 
@@ -797,7 +849,7 @@ be unified away and the diff would stay silent about a real change.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">915</span>
+    <span class="phpdocumentor-element-found-in__line">937</span>
 
     </aside>
 
@@ -847,7 +899,7 @@ stehen — ein <code class="prettyprint">&lt;iframe src=&quot;…&quot;&gt;</cod
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1604</span>
+    <span class="phpdocumentor-element-found-in__line">1627</span>
 
     </aside>
 
@@ -903,7 +955,7 @@ fragt, ob die Kennung auf der Seite vorkommt, meint den Block.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">630</span>
+    <span class="phpdocumentor-element-found-in__line">652</span>
 
     </aside>
 
@@ -931,23 +983,22 @@ fragt, ob die Kennung auf der Seite vorkommt, meint den Block.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_block_ids_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_block_ids#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_block_ids_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -975,7 +1026,7 @@ fragt, ob die Kennung auf der Seite vorkommt, meint den Block.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1137</span>
+    <span class="phpdocumentor-element-found-in__line">1160</span>
 
     </aside>
 
@@ -1000,7 +1051,7 @@ lieferte diese Erhebung deshalb immer den Leerstring — und ein leerer
 Nachweis sieht aus wie ein erbrachter.</p>
 <p>Gespeist wird sie stattdessen aus dem Bestand, ueber das Inventar von
 <code class="prettyprint">wp creabb migrate scan</code>. Das ist zugleich die vollstaendigere Quelle:
-<code class="prettyprint">06-verifikation.md</code> verlangt zu Abweichung 4 den Beleg fuer „jeder im
+Die Abnahmevorgabe verlangt zu Abweichung 4 den Beleg fuer „jeder im
 BESTAND vorkommende <code class="prettyprint">type</code>-Wert&quot;, nicht fuer die aufgenommenen Seiten.</p>
 <p>Der Schluessel ist der getrimmte Rohwert. Zwei Schreibweisen desselben
 Wertes bleiben damit zwei Eintraege — beim Nachweis will man sehen, was
@@ -1048,7 +1099,7 @@ tatsaechlich in der Datenbank steht.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1180</span>
+    <span class="phpdocumentor-element-found-in__line">1203</span>
 
     </aside>
 
@@ -1061,7 +1112,7 @@ tatsaechlich in der Datenbank steht.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>KEIN VERGLEICH, SONDERN EINE ERHEBUNG. <code class="prettyprint">06-verifikation.md</code> verlangt zu
+        <section class="phpdocumentor-description"><p>KEIN VERGLEICH, SONDERN EINE ERHEBUNG. Die Abnahmevorgabe verlangt zu
 dieser Abweichung: „Belegen, dass jeder im Bestand vorkommende
 <code class="prettyprint">type</code>-Wert auf der Allowlist steht — dann ist der gerenderte Tag
 identisch und der Diff an dieser Stelle leer.&quot; Ein leerer Diff belegt
@@ -1107,7 +1158,7 @@ hat — je vorkommendem Wert eine Zeile, mit dem Wert und seiner Zahl.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">945</span>
+    <span class="phpdocumentor-element-found-in__line">967</span>
 
     </aside>
 
@@ -1125,7 +1176,7 @@ hat — je vorkommendem Wert eine Zeile, mit dem Wert und seiner Zahl.</p>
 <code class="prettyprint">class</code>-Attribut, und die Differenz besteht ausschliesslich aus
 hinzugekommenen <code class="prettyprint">creabb-*</code>-Klassen. Streicht man sie, steht die alte
 Klassenliste in derselben Reihenfolge da. Genau das sagt
-<code class="prettyprint">06-verifikation.md</code> zu: „Die creabb-<em>-Klassen kommen grundsaetzlich
+die Abnahmevorgabe zu: „Die creabb-<em>-Klassen kommen grundsaetzlich
 hinzu … verschiebt sich eine areoi-</em>-Klasse, ist es ein Fehler.&quot;
 <code class="prettyprint">kses</code> — Der Unterschied ist genau das, was <code class="prettyprint">wp_kses_post()</code> entfernt
 (erwartete Abweichung 5). Dieser Zweig kommt ZULETZT: Er greift nur
@@ -1193,7 +1244,7 @@ erwartet. Mit ihm ist <code class="prettyprint">same_kind()</code> weggefallen, 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2136</span>
+    <span class="phpdocumentor-element-found-in__line">2159</span>
 
     </aside>
 
@@ -1220,7 +1271,7 @@ registriert. Alle drei lieferten dort immer nichts — und zwei davon sind
 NACHWEISE, deren Leerstand aussieht wie ein erbrachter Nachweis.</p>
 <p>Deshalb:</p>
 <ul>
-<li>Der Vergleich der Blockkommentare entfaellt. <code class="prettyprint">06-verifikation.md</code>
+<li>Der Vergleich der Blockkommentare entfaellt. Die Abnahmevorgabe
 weist ihn ausdruecklich Bein 1 zu („geprueft wird das in Bein 1,
 nicht hier&quot;), und dort ist er ueber den ganzen Bestand gefahren.</li>
 <li>Die abgewiesenen Werte kommen als <code class="prettyprint">$rejected</code> herein, erhoben ueber
@@ -1295,7 +1346,7 @@ es muss keine Seite neu aufgenommen werden.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1625</span>
+    <span class="phpdocumentor-element-found-in__line">1648</span>
 
     </aside>
 
@@ -1373,7 +1424,7 @@ es muss keine Seite neu aufgenommen werden.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">317</span>
+    <span class="phpdocumentor-element-found-in__line">339</span>
 
     </aside>
 
@@ -1431,23 +1482,22 @@ des Nachbaus, meldet <code class="prettyprint">compare_css()</code> jede Regel d
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_css_reference_findings_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_css_reference_findings#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_css_reference_findings_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -1471,7 +1521,7 @@ des Nachbaus, meldet <code class="prettyprint">compare_css()</code> jede Regel d
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1457</span>
+    <span class="phpdocumentor-element-found-in__line">1480</span>
 
     </aside>
 
@@ -1529,7 +1579,7 @@ Abweichung.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2337</span>
+    <span class="phpdocumentor-element-found-in__line">2384</span>
 
     </aside>
 
@@ -1584,7 +1634,7 @@ ein leerer Lauf ist kein gruener Lauf.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">357</span>
+    <span class="phpdocumentor-element-found-in__line">379</span>
 
     </aside>
 
@@ -1631,33 +1681,28 @@ sich das Handle aendert — was bei der Migration genau der Fall ist.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_extract_inline_css_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_extract_inline_css#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_extract_inline_css_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\InvalidArgumentException">InvalidArgumentException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the handle is neither known nor empty.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the handle is neither known nor empty.</p>
 </section>
 
                                     </dd>
-                            <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -1681,7 +1726,7 @@ sich das Handle aendert — was bei der Migration genau der Fall ist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">133</span>
+    <span class="phpdocumentor-element-found-in__line">155</span>
 
     </aside>
 
@@ -1759,7 +1804,7 @@ sich das Handle aendert — was bei der Migration genau der Fall ist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">689</span>
+    <span class="phpdocumentor-element-found-in__line">711</span>
 
     </aside>
 
@@ -1840,7 +1885,7 @@ Markup traegt das gut: Ein Grossteil der Marken einer Seite ist einmalig.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">383</span>
+    <span class="phpdocumentor-element-found-in__line">405</span>
 
     </aside>
 
@@ -1855,8 +1900,8 @@ Markup traegt das gut: Ein Grossteil der Marken einer Seite ist einmalig.</p>
     
         <section class="phpdocumentor-description"><p>Gebraucht fuer <code class="prettyprint">block_ids()</code>: Gesucht sind die block_id-Werte, die auf der
 SEITE vorkommen — nicht die, fuer die es zufaellig eine CSS-Regel gibt.
-Genau an dieser Unterscheidung haengt die erwartete Abweichung 2 aus
-<code class="prettyprint">06-verifikation.md</code>.</p>
+Genau an dieser Unterscheidung haengt die erwartete Abweichung 2
+(Klassen-Docblock).</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -1873,23 +1918,22 @@ Genau an dieser Unterscheidung haengt die erwartete Abweichung 2 aus
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_mask_inline_css_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_mask_inline_css#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_mask_inline_css_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -1913,7 +1957,7 @@ Genau an dieser Unterscheidung haengt die erwartete Abweichung 2 aus
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">393</span>
+    <span class="phpdocumentor-element-found-in__line">415</span>
 
     </aside>
 
@@ -1941,23 +1985,22 @@ Genau an dieser Unterscheidung haengt die erwartete Abweichung 2 aus
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_normalize_html_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_normalize_html#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_normalize_html_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -1981,7 +2024,7 @@ Genau an dieser Unterscheidung haengt die erwartete Abweichung 2 aus
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2230</span>
+    <span class="phpdocumentor-element-found-in__line">2253</span>
 
     </aside>
 
@@ -2041,7 +2084,7 @@ Genau an dieser Unterscheidung haengt die erwartete Abweichung 2 aus
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1321</span>
+    <span class="phpdocumentor-element-found-in__line">1344</span>
 
     </aside>
 
@@ -2111,7 +2154,7 @@ blockierenden Fehler, statt als abgewiesener Wert erklaert zu werden.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2201</span>
+    <span class="phpdocumentor-element-found-in__line">2224</span>
 
     </aside>
 
@@ -2171,7 +2214,7 @@ blockierenden Fehler, statt als abgewiesener Wert erklaert zu werden.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2376</span>
+    <span class="phpdocumentor-element-found-in__line">2425</span>
 
     </aside>
 
@@ -2191,7 +2234,7 @@ der Abnahme auf — als gruener Lauf ueber eine unvollstaendige Aufnahme.
 Dieselbe Auslagerung hat Block 3 fuer die Entscheidungen von <code class="prettyprint">verify</code>
 und <code class="prettyprint">rollback</code> gefuehrt.</p>
 <p>DREI GRUENDE HEBEN DEN CODE, und alle drei sind derselbe Satz aus
-<code class="prettyprint">06-verifikation.md</code>: „jede betroffene URL, nicht eine Stichprobe.&quot;</p>
+der Abnahmevorgabe: „jede betroffene URL, nicht eine Stichprobe.&quot;</p>
 <ol>
 <li>Eine URL steht nur in einer der beiden Aufnahmen.</li>
 <li>Eine Aufnahme hat weniger Seiten aufgenommen, als angefordert waren.
@@ -2257,7 +2300,7 @@ taucht weder unter <code class="prettyprint">missing</code> noch unter <code cla
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2296</span>
+    <span class="phpdocumentor-element-found-in__line">2319</span>
 
     </aside>
 
@@ -2320,7 +2363,7 @@ Dieselbe Trennung fuehrt <code class="prettyprint">wp creabb doctor</code>: Sein
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2454</span>
+    <span class="phpdocumentor-element-found-in__line">2504</span>
 
     </aside>
 
@@ -2333,7 +2376,7 @@ Dieselbe Trennung fuehrt <code class="prettyprint">wp creabb doctor</code>: Sein
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>ERWARTETE ABWEICHUNG 4 und 7 aus <code class="prettyprint">06-verifikation.md</code>. Beide sind
+        <section class="phpdocumentor-description"><p>ERWARTETE ABWEICHUNG 4 und 7 (Klassen-Docblock). Beide sind
 Aussagen ueber den BESTAND, nicht ueber eine Seite: Abweichung 4 verlangt
 den Beleg fuer „jeder im Bestand vorkommende <code class="prettyprint">type</code>-Wert&quot;, Abweichung 7
 erklaert eine fehlende CSS-Regel durch einen Wert, den die Wertpruefung
@@ -2361,23 +2404,22 @@ vorher in den Speicher zu holen — im gemessenen Bestand sind das bis zu
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_survey_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_survey#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_survey_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -2401,7 +2443,7 @@ vorher in den Speicher zu holen — im gemessenen Bestand sind das bis zu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2176</span>
+    <span class="phpdocumentor-element-found-in__line">2199</span>
 
     </aside>
 
@@ -2452,7 +2494,7 @@ vorher in den Speicher zu holen — im gemessenen Bestand sind das bis zu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">602</span>
+    <span class="phpdocumentor-element-found-in__line">624</span>
 
     </aside>
 
@@ -2480,23 +2522,22 @@ vorher in den Speicher zu holen — im gemessenen Bestand sind das bis zu
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_tokenize_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_tokenize#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_tokenize_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -2520,7 +2561,7 @@ vorher in den Speicher zu holen — im gemessenen Bestand sind das bis zu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2313</span>
+    <span class="phpdocumentor-element-found-in__line">2360</span>
 
     </aside>
 
@@ -2560,6 +2601,61 @@ vorher in den Speicher zu holen — im gemessenen Bestand sind das bis zu
                     <article
         class="phpdocumentor-element
             -method
+            -public
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_url_count">
+        url_count()
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_url_count" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">2342</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Counts the compared URLs — the survey report is not one.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">url_count</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;int, array{url: string, findings: array<int,array<string,mixed>>}&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$reports</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">int</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Bis 1.1.0 zaehlten Bilanz und JSON-Dokument jeden Bericht, die
+Bestandszeile eingeschlossen: Ein Vergleich ueber eine Seite meldete
+„2 URLs&quot;.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$reports</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;int, array{url: string, findings: array<int,array<string,mixed>>}&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Per-URL reports.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">int</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
             -private
                                     -static                    "
 >
@@ -2571,7 +2667,7 @@ vorher in den Speicher zu holen — im gemessenen Bestand sind das bis zu
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">156</span>
+    <span class="phpdocumentor-element-found-in__line">178</span>
 
     </aside>
 
@@ -2607,23 +2703,22 @@ daraus einen Befund, statt den ganzen Lauf zu verlieren.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_abort_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_abort#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_abort_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>Always.</p>
+                                                                                        <section class="phpdocumentor-description"><p>Always.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -2647,7 +2742,7 @@ daraus einen Befund, statt den ganzen Lauf zu verlieren.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">812</span>
+    <span class="phpdocumentor-element-found-in__line">834</span>
 
     </aside>
 
@@ -2747,7 +2842,7 @@ hundertfach und sagt nichts darueber, welche Stelle welcher entspricht.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1734</span>
+    <span class="phpdocumentor-element-found-in__line">1757</span>
 
     </aside>
 
@@ -2798,7 +2893,7 @@ hundertfach und sagt nichts darueber, welche Stelle welcher entspricht.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1096</span>
+    <span class="phpdocumentor-element-found-in__line">1119</span>
 
     </aside>
 
@@ -2866,7 +2961,7 @@ die Vorher-Seite eines, ist eine Aenderung daran KEINE Abweichung 9.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1826</span>
+    <span class="phpdocumentor-element-found-in__line">1849</span>
 
     </aside>
 
@@ -2917,7 +3012,7 @@ die Vorher-Seite eines, ist eine Aenderung daran KEINE Abweichung 9.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2052</span>
+    <span class="phpdocumentor-element-found-in__line">2075</span>
 
     </aside>
 
@@ -2977,7 +3072,7 @@ die Vorher-Seite eines, ist eine Aenderung daran KEINE Abweichung 9.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2006</span>
+    <span class="phpdocumentor-element-found-in__line">2029</span>
 
     </aside>
 
@@ -3028,7 +3123,7 @@ die Vorher-Seite eines, ist eine Aenderung daran KEINE Abweichung 9.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">712</span>
+    <span class="phpdocumentor-element-found-in__line">734</span>
 
     </aside>
 
@@ -3138,7 +3233,7 @@ die Vorher-Seite eines, ist eine Aenderung daran KEINE Abweichung 9.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2024</span>
+    <span class="phpdocumentor-element-found-in__line">2047</span>
 
     </aside>
 
@@ -3203,7 +3298,7 @@ was added, changed or reordered.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1967</span>
+    <span class="phpdocumentor-element-found-in__line">1990</span>
 
     </aside>
 
@@ -3254,7 +3349,7 @@ was added, changed or reordered.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">258</span>
+    <span class="phpdocumentor-element-found-in__line">280</span>
 
     </aside>
 
@@ -3287,23 +3382,22 @@ auf leeren Regelmengen, und die Bilanz meldet „identisch&quot;.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_inline_css_pattern_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_inline_css_pattern#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_inline_css_pattern_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\InvalidArgumentException">InvalidArgumentException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the handle is neither known nor empty.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the handle is neither known nor empty.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -3327,7 +3421,7 @@ auf leeren Regelmengen, und die Bilanz meldet „identisch&quot;.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1885</span>
+    <span class="phpdocumentor-element-found-in__line">1908</span>
 
     </aside>
 
@@ -3351,7 +3445,7 @@ Seite ist die Herkunft einer Marke nicht mehr zu sehen. Er braucht es
 auch nicht: Was er durchlaesst, ist per Konstruktion genau die Wirkung
 von <code class="prettyprint">wp_kses_post()</code>.</p>
 <p>Verglichen wird OHNE Leerraum. <code class="prettyprint">tokenize()</code> trimmt Textmarken ohnehin,
-und Leerraum zwischen Tags ist nach <code class="prettyprint">06-verifikation.md</code> keine
+und Leerraum zwischen Tags ist nach der Abnahmevorgabe keine
 Abweichung.</p>
 <p>Ohne WordPress gibt es kein <code class="prettyprint">wp_kses_post()</code>. Dann liefert diese Methode
 <code class="prettyprint">null</code> und der Befund bleibt <code class="prettyprint">error:markup</code> — Fehlschlag zur sicheren
@@ -3417,7 +3511,7 @@ Seite.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">853</span>
+    <span class="phpdocumentor-element-found-in__line">875</span>
 
     </aside>
 
@@ -3472,7 +3566,7 @@ nur eine solche Folge kann eine Zuordnung ohne Ueberkreuzung sein.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">199</span>
+    <span class="phpdocumentor-element-found-in__line">221</span>
 
     </aside>
 
@@ -3518,23 +3612,22 @@ nur eine solche Folge kann eine Zuordnung ohne Ueberkreuzung sein.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_match_all_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_match_all#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_match_all_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -3562,7 +3655,7 @@ nur eine solche Folge kann eine Zuordnung ohne Ueberkreuzung sein.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1841</span>
+    <span class="phpdocumentor-element-found-in__line">1864</span>
 
     </aside>
 
@@ -3613,7 +3706,7 @@ nur eine solche Folge kann eine Zuordnung ohne Ueberkreuzung sein.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">475</span>
+    <span class="phpdocumentor-element-found-in__line">497</span>
 
     </aside>
 
@@ -3628,7 +3721,7 @@ nur eine solche Folge kann eine Zuordnung ohne Ueberkreuzung sein.</p>
     
         <section class="phpdocumentor-description"><p>WARUM DAS SEIN MUSS: Zwischen der Vorher- und der Nachher-Aufnahme liegen
 Minuten bis Stunden — Migration, Zaehlabgleich und <code class="prettyprint">verify</code> dazwischen.
-<code class="prettyprint">06-verifikation.md</code> nennt deshalb unter „Normalisierung&quot; ausdruecklich
+Die Abnahmevorgabe nennt deshalb unter „Normalisierung&quot; ausdruecklich
 „Zeitstempel, Kommentarzaehler, ‚vor x Stunden'-Angaben&quot;.</p>
 <p>NUR IN TEXTKNOTEN, NIE INNERHALB EINES TAGS. Ein <code class="prettyprint">href</code> mit einem Datum
 darin ist Teil des Vertrags; verschiebt es sich, ist das ein Fehler und
@@ -3663,23 +3756,22 @@ echte Aenderung ist und keine Zeitangabe im Fliesstext.</li>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_normalize_text_nodes_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_normalize_text_nodes#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_normalize_text_nodes_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -3703,7 +3795,7 @@ echte Aenderung ist und keine Zeitangabe im Fliesstext.</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">526</span>
+    <span class="phpdocumentor-element-found-in__line">548</span>
 
     </aside>
 
@@ -3740,23 +3832,22 @@ echte Aenderung ist und keine Zeitangabe im Fliesstext.</li>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_normalize_text_run_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_normalize_text_run#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_normalize_text_run_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -3780,7 +3871,7 @@ echte Aenderung ist und keine Zeitangabe im Fliesstext.</li>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1992</span>
+    <span class="phpdocumentor-element-found-in__line">2015</span>
 
     </aside>
 
@@ -3839,7 +3930,7 @@ where the original plugin's rules were taken. Values stay untouched.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1231</span>
+    <span class="phpdocumentor-element-found-in__line">1254</span>
 
     </aside>
 
@@ -3914,7 +4005,7 @@ den nur der Nachbau abweist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">2077</span>
+    <span class="phpdocumentor-element-found-in__line">2100</span>
 
     </aside>
 
@@ -3965,7 +4056,7 @@ den nur der Nachbau abweist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">180</span>
+    <span class="phpdocumentor-element-found-in__line">202</span>
 
     </aside>
 
@@ -4020,23 +4111,22 @@ den nur der Nachbau abweist.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_replace_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_replace#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_replace_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -4060,7 +4150,7 @@ den nur der Nachbau abweist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1978</span>
+    <span class="phpdocumentor-element-found-in__line">2001</span>
 
     </aside>
 
@@ -4111,7 +4201,7 @@ den nur der Nachbau abweist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">229</span>
+    <span class="phpdocumentor-element-found-in__line">251</span>
 
     </aside>
 
@@ -4166,23 +4256,22 @@ den nur der Nachbau abweist.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_split_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_split#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_split_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">throws</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">throws</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
                                                                 <span class="phpdocumentor-tag-link"><abbr title="\RuntimeException">RuntimeException</abbr></span>
-                                                            
-                                                 <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
+                                                                                        <section class="phpdocumentor-description"><p>When the regex engine aborted.</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -4206,7 +4295,7 @@ den nur der Nachbau abweist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1783</span>
+    <span class="phpdocumentor-element-found-in__line">1806</span>
 
     </aside>
 
@@ -4261,7 +4350,7 @@ den nur der Nachbau abweist.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-diff.php"><a href="files/includes-cli-class-snapshot-diff.html"><abbr title="includes/cli/class-snapshot-diff.php">class-snapshot-diff.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">509</span>
+    <span class="phpdocumentor-element-found-in__line">531</span>
 
     </aside>
 
@@ -4300,100 +4389,7 @@ den nur der Nachbau abweist.</p>
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="files/includes/cli/class-snapshot-diff.php.txt" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">
@@ -4415,6 +4411,7 @@ den nur der Nachbau abweist.</p>
                                                     <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_BUTTON_TAGS">BUTTON_TAGS</a></li>
                                                     <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_HANDLE_ORIGINAL">HANDLE_ORIGINAL</a></li>
                                                     <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_HANDLE_REBUILD">HANDLE_REBUILD</a></li>
+                                                    <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_SURVEY_REPORT">SURVEY_REPORT</a></li>
                                                     <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_INLINE_CSS_PATTERN">INLINE_CSS_PATTERN</a></li>
                                                     <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_MAX_DIFF_DEPTH">MAX_DIFF_DEPTH</a></li>
                                                     <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_OPAQUE_ELEMENTS">OPAQUE_ELEMENTS</a></li>
@@ -4450,6 +4447,7 @@ den nur der Nachbau abweist.</p>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_tally">tally()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_tokenize">tokenize()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_totals">totals()</a></li>
+                                            <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_url_count">url_count()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_abort">abort()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_anchors">anchors()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_block_comments">block_comments()</a></li>

@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -485,7 +488,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">69</span>
+    <span class="phpdocumentor-element-found-in__line">71</span>
 
     </aside>
 
@@ -500,15 +503,17 @@
     
         <section class="phpdocumentor-description"><p>Exit code 1 as soon as one row carries <code class="prettyprint">error</code>, 0 otherwise. Rows with
 <code class="prettyprint">warn</code> are information: they change nothing about the exit code.</p>
-<p>DIESES KOMMANDO SCHREIBT NICHTS. Es liest Optionen, Postinhalte,
-Themedateien und die eigenen <code class="prettyprint">block.json</code> — mehr nicht. Wer hier einen
-Schreibaufruf ergaenzt, bricht die Zusage, mit der <code class="prettyprint">doctor</code> VOR jedem
-Backup laufen darf; <code class="prettyprint">tests/test-cli-doctor-invoke.php</code> haelt das fest.</p>
+<p>The command writes nothing. It reads options, post content, theme
+files and the plugin's own block definitions, so it is safe to run
+before any backup.</p>
 <h2>OPTIONS</h2>
 <p>[--backup=<path>]
 : Backup target the migration would write to. Defaults to the uploads directory.</p>
 <p>[--format=<format>]
-: Output format (table, json, yaml, csv).</p>
+: Output format (table, json, yaml, csv). WP-CLI 3 cuts every value
+longer than 2,048 bytes in <code class="prettyprint">table</code> and <code class="prettyprint">csv</code> and appends <code class="prettyprint">...</code>; <code class="prettyprint">json</code>
+and <code class="prettyprint">yaml</code> print it complete. A message that lists every affected block
+or file can grow that long — read it with <code class="prettyprint">--format=json</code>.</p>
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creabb doctor
 wp creabb doctor --backup=/var/backups/dump.sql.gz --format=json
@@ -538,22 +543,21 @@ wp creabb doctor --backup=/var/backups/dump.sql.gz --format=json
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method___invoke_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Doctor-Command.html#method___invoke#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Doctor-Command.html#method___invoke_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">when</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
-                                                                                
-                                                 <section class="phpdocumentor-description"><p>after_wp_load</p>
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">when</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>after_wp_load</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -573,7 +577,7 @@ wp creabb doctor --backup=/var/backups/dump.sql.gz --format=json
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1214</span>
+    <span class="phpdocumentor-element-found-in__line">1258</span>
 
     </aside>
 
@@ -632,7 +636,7 @@ ein Blogbeitrag ueber die Migration selbst einen Treffer.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">988</span>
+    <span class="phpdocumentor-element-found-in__line">1032</span>
 
     </aside>
 
@@ -687,7 +691,7 @@ am Verzeichnis, nicht an der noch nicht existierenden Datei.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1108</span>
+    <span class="phpdocumentor-element-found-in__line">1152</span>
 
     </aside>
 
@@ -780,7 +784,7 @@ besser als keines; es muss nur hinterher weg.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1241</span>
+    <span class="phpdocumentor-element-found-in__line">1285</span>
 
     </aside>
 
@@ -834,7 +838,7 @@ blosse <code class="prettyprint">bi</code> ohne Symbolnamen ist die Basisklasse 
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">213</span>
+    <span class="phpdocumentor-element-found-in__line">221</span>
 
     </aside>
 
@@ -900,7 +904,7 @@ Inhalt&quot; und verwirft die Attribute beim naechsten Speichern.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1260</span>
+    <span class="phpdocumentor-element-found-in__line">1304</span>
 
     </aside>
 
@@ -960,7 +964,7 @@ keine Abbruchbedingung fuer sich.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">314</span>
+    <span class="phpdocumentor-element-found-in__line">321</span>
 
     </aside>
 
@@ -1025,7 +1029,7 @@ hilft dort nicht — er faengt den umgekehrten Fall ab (nicht migrierter
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1305</span>
+    <span class="phpdocumentor-element-found-in__line">1349</span>
 
     </aside>
 
@@ -1079,7 +1083,7 @@ Alt-Plugin erwaehnt, ist kein Grund, die Legacy-Klassen festzuhalten.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">394</span>
+    <span class="phpdocumentor-element-found-in__line">406</span>
 
     </aside>
 
@@ -1141,7 +1145,7 @@ hat, und dann ist der Altwert weg.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1627</span>
+    <span class="phpdocumentor-element-found-in__line">1671</span>
 
     </aside>
 
@@ -1220,7 +1224,7 @@ Fehlbetrag (Vertragsattribute minus aufgeloeste Felder) samt Blockname.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1314</span>
+    <span class="phpdocumentor-element-found-in__line">1358</span>
 
     </aside>
 
@@ -1271,7 +1275,7 @@ Fehlbetrag (Vertragsattribute minus aufgeloeste Felder) samt Blockname.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">759</span>
+    <span class="phpdocumentor-element-found-in__line">795</span>
 
     </aside>
 
@@ -1355,7 +1359,7 @@ Icon-Schrift. Dann fehlten nach der Migration sichtbare Symbole.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">953</span>
+    <span class="phpdocumentor-element-found-in__line">997</span>
 
     </aside>
 
@@ -1421,7 +1425,7 @@ Seite ihr Layout — und zwar vollstaendig, nicht in Nuancen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">614</span>
+    <span class="phpdocumentor-element-found-in__line">650</span>
 
     </aside>
 
@@ -1435,7 +1439,7 @@ Seite ihr Layout — und zwar vollstaendig, nicht in Nuancen.</p>
         </div>
     
         <section class="phpdocumentor-description"><p>Von den Optionen des achtteiligen Alt-Backends beeinflussen genau vier
-Familien die Ausgabe (<code class="prettyprint">04-kompatibilitaets-vertrag.md</code>). Weil sie in allen
+Familien die Ausgabe; alle anderen wirken nur im Alt-Backend. Weil sie in allen
 drei geprueften Projekten auf Default stehen, werden ihre Werte im Nachbau
 HARTKODIERT — je mit einem <code class="prettyprint">crea_bootstrap_blocks_*</code>-Filter als Ausweg.
 Diese Pruefung ist die Absicherung dieser Entscheidung: Weicht eine
@@ -1471,7 +1475,7 @@ koennen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">635</span>
+    <span class="phpdocumentor-element-found-in__line">671</span>
 
     </aside>
 
@@ -1523,7 +1527,7 @@ A missing key or null means &quot;not set&quot;.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">278</span>
+    <span class="phpdocumentor-element-found-in__line">285</span>
 
     </aside>
 
@@ -1536,10 +1540,9 @@ A missing key or null means &quot;not set&quot;.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>WARUM DAS GEFRAGT GEHOERT. <code class="prettyprint">05-migration.md</code> schreibt die Reihenfolge je
-Seite vor: Referenzaufnahme (Schritt 2) und Vergleichsaufnahme
-(Schritt 6) entstehen BEIDE, waehrend das Alt-Plugin noch aktiv ist;
-erst Schritt 7 schaltet es ab. Keine der uebrigen Zeilen fragt danach,
+        <section class="phpdocumentor-description"><p>WARUM DAS GEFRAGT GEHOERT. Die Reihenfolge je Seite (README, Teil B):
+Referenzaufnahme (B3) und Vergleichsaufnahme (B7) entstehen BEIDE,
+waehrend das Alt-Plugin noch aktiv ist; erst B8 schaltet es ab. Keine der uebrigen Zeilen fragt danach,
 und im ganzen Produktivcode kommt weder <code class="prettyprint">is_plugin_active()</code> noch
 <code class="prettyprint">active_plugins</code> vor.</p>
 <p>DER STILLE FALL IST „NICHT AKTIV&quot;. Wer das Alt-Plugin vor der
@@ -1592,7 +1595,7 @@ verbietet nichts.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1012</span>
+    <span class="phpdocumentor-element-found-in__line">1056</span>
 
     </aside>
 
@@ -1648,7 +1651,7 @@ Leerstring — und ein Leerstring liegt unter JEDER Wurzel.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1060</span>
+    <span class="phpdocumentor-element-found-in__line">1104</span>
 
     </aside>
 
@@ -1722,7 +1725,7 @@ sichere Seite: Sie meldet eher zu viel als zu wenig.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1169</span>
+    <span class="phpdocumentor-element-found-in__line">1213</span>
 
     </aside>
 
@@ -1767,7 +1770,7 @@ der jemand ueber den Aufbau nachgedacht hat.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1190</span>
+    <span class="phpdocumentor-element-found-in__line">1234</span>
 
     </aside>
 
@@ -1834,7 +1837,7 @@ darueber.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">565</span>
+    <span class="phpdocumentor-element-found-in__line">601</span>
 
     </aside>
 
@@ -1891,7 +1894,7 @@ Layoutbruch genau an den Stellen, die jemand bewusst angepasst hat.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1341</span>
+    <span class="phpdocumentor-element-found-in__line">1385</span>
 
     </aside>
 
@@ -1904,7 +1907,7 @@ Layoutbruch genau an den Stellen, die jemand bewusst angepasst hat.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p><code class="prettyprint">05-migration.md</code> fuehrt <code class="prettyprint">templates/*.html</code> und <code class="prettyprint">parts/*.html</code> des Themes
+        <section class="phpdocumentor-description"><p>Die Migration fuehrt <code class="prettyprint">templates/*.html</code> und <code class="prettyprint">parts/*.html</code> des Themes
 als eigene Fundstelle mit der Behandlung „manuell im Theme-Repo aendern&quot;.
 Diese Dateien liegen im Dateisystem, nicht in der Datenbank: <code class="prettyprint">migrate run</code> erreicht sie nicht, <code class="prettyprint">migrate verify</code> sieht sie nicht, und der
 Alias-Fallback laesst sie stillschweigend weiterrendern, bis er faellt.</p>
@@ -1951,7 +1954,7 @@ fuer Schritt 8 der Reihenfolge pro Seite.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1390</span>
+    <span class="phpdocumentor-element-found-in__line">1434</span>
 
     </aside>
 
@@ -1967,10 +1970,10 @@ fuer Schritt 8 der Reihenfolge pro Seite.</p>
         <section class="phpdocumentor-description"><p>Die Abfrage grenzt ueber ein LIKE auf den Blockbegrenzer ein, damit nicht
 die gesamte <code class="prettyprint">wp_posts</code> durch den Speicher wandert. Revisionen sind
 bewusst eingeschlossen — sie sind eine Fundstelle wie jede andere
-(<code class="prettyprint">05-migration.md</code>).</p>
+(siehe <code class="prettyprint">wp creabb migrate</code>, <code class="prettyprint">--skip-revisions</code>).</p>
 <p>DIE MENGE MUSS DIE DER MIGRATION SEIN. <code class="prettyprint">migrate run</code> migriert neben
 <code class="prettyprint">wp_posts</code> und <code class="prettyprint">widget_block</code> auch <code class="prettyprint">wp_postmeta</code>
-(<code class="prettyprint">05-migration.md</code>, Fundstellentabelle). Fehlte Postmeta hier, koennte
+(dieselben Fundstellen wie <code class="prettyprint">migrate scan</code>). Fehlte Postmeta hier, koennte
 ein Blocktyp, der ausschliesslich in einer Meta-Zeile liegt, durch
 Pruefung 2 rutschen — doctor waere gruen, und die Migration braeche an
 genau diesem Blocktyp ab.</p>
@@ -2001,7 +2004,7 @@ genau diesem Blocktyp ab.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">834</span>
+    <span class="phpdocumentor-element-found-in__line">878</span>
 
     </aside>
 
@@ -2072,7 +2075,7 @@ der Abstandseinheit ist <code class="prettyprint">px</code> der Wert selbst.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1883</span>
+    <span class="phpdocumentor-element-found-in__line">1927</span>
 
     </aside>
 
@@ -2111,7 +2114,7 @@ der Abstandseinheit ist <code class="prettyprint">px</code> der Wert selbst.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1412</span>
+    <span class="phpdocumentor-element-found-in__line">1456</span>
 
     </aside>
 
@@ -2157,7 +2160,7 @@ nichts — an der Meldung schon, und die liest ein Mensch.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">892</span>
+    <span class="phpdocumentor-element-found-in__line">936</span>
 
     </aside>
 
@@ -2208,7 +2211,7 @@ nichts — an der Meldung schon, und die liest ein Mensch.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">905</span>
+    <span class="phpdocumentor-element-found-in__line">949</span>
 
     </aside>
 
@@ -2262,7 +2265,7 @@ nichts — an der Meldung schon, und die liest ein Mensch.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">740</span>
+    <span class="phpdocumentor-element-found-in__line">776</span>
 
     </aside>
 
@@ -2313,7 +2316,7 @@ nichts — an der Meldung schon, und die liest ein Mensch.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">862</span>
+    <span class="phpdocumentor-element-found-in__line">906</span>
 
     </aside>
 
@@ -2373,7 +2376,7 @@ diese Zeile abbricht.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1739</span>
+    <span class="phpdocumentor-element-found-in__line">1783</span>
 
     </aside>
 
@@ -2415,7 +2418,7 @@ nicht erst uebergeben — „nicht gesetzt&quot; heisst „auf Default&quot;.</p
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1576</span>
+    <span class="phpdocumentor-element-found-in__line">1620</span>
 
     </aside>
 
@@ -2459,7 +2462,7 @@ unabhaengig davon, wie sein Verzeichnis heisst.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1488</span>
+    <span class="phpdocumentor-element-found-in__line">1532</span>
 
     </aside>
 
@@ -2517,7 +2520,7 @@ vorkommen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1435</span>
+    <span class="phpdocumentor-element-found-in__line">1479</span>
 
     </aside>
 
@@ -2574,7 +2577,7 @@ Inhalt wie ihr Elternbeitrag und sind trotzdem eigene Fundstellen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1560</span>
+    <span class="phpdocumentor-element-found-in__line">1604</span>
 
     </aside>
 
@@ -2613,7 +2616,7 @@ Inhalt wie ihr Elternbeitrag und sind trotzdem eigene Fundstellen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">918</span>
+    <span class="phpdocumentor-element-found-in__line">962</span>
 
     </aside>
 
@@ -2664,7 +2667,7 @@ Inhalt wie ihr Elternbeitrag und sind trotzdem eigene Fundstellen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1758</span>
+    <span class="phpdocumentor-element-found-in__line">1802</span>
 
     </aside>
 
@@ -2703,7 +2706,7 @@ Inhalt wie ihr Elternbeitrag und sind trotzdem eigene Fundstellen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1810</span>
+    <span class="phpdocumentor-element-found-in__line">1854</span>
 
     </aside>
 
@@ -2747,7 +2750,7 @@ und dieser Befund ist ein Hinweis, keine Beweisfuehrung.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1790</span>
+    <span class="phpdocumentor-element-found-in__line">1834</span>
 
     </aside>
 
@@ -2796,7 +2799,7 @@ Elternthema. Sie wird ausdruecklich nicht nachgebaut.)</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1851</span>
+    <span class="phpdocumentor-element-found-in__line">1895</span>
 
     </aside>
 
@@ -2809,8 +2812,8 @@ Elternthema. Sie wird ausdruecklich nicht nachgebaut.)</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Genau die zwei Verzeichnisse aus der Fundstellentabelle in
-<code class="prettyprint">05-migration.md</code> — <code class="prettyprint">templates/</code> und <code class="prettyprint">parts/</code> —, je Theme und
+        <section class="phpdocumentor-description"><p>Genau die zwei Verzeichnisse, die die Migration als Theme-Fundstelle
+fuehrt — <code class="prettyprint">templates/</code> und <code class="prettyprint">parts/</code> —, je Theme und
 Elterntheme, per <code class="prettyprint">glob()</code> und nicht rekursiv: FSE legt seine Templates
 flach in diesen beiden Ordnern ab.</p>
 <p>Gesucht wird der Blockbegrenzer <code class="prettyprint">&lt;!-- wp:areoi/</code>, nicht der blosse
@@ -2847,7 +2850,7 @@ Markup einen Treffer, und die Zeile waere Rauschen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-doctor-command.php"><a href="files/includes-cli-class-doctor-command.html"><abbr title="includes/cli/class-doctor-command.php">class-doctor-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1537</span>
+    <span class="phpdocumentor-element-found-in__line">1581</span>
 
     </aside>
 
@@ -2878,100 +2881,7 @@ gelesen.</p>
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="files/includes/cli/class-doctor-command.php.txt" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">

@@ -77,6 +77,82 @@ denselben Cache-Zustand haben.</p>
 <code>--skip-revisions</code> lässt sie stehen; dann braucht auch die
 Nachkontrolle das Flag:
 <code>wp creabb migrate verify --skip-revisions</code>.</p>
+<p><strong>Wie kommen Updates, und was prüft der Updater?</strong> Neue
+Versionen erscheinen unter Dashboard → Aktualisierungen wie bei jedem
+anderen Plugin. Der eingebaute Updater liest das Update-Manifest des
+öffentlichen Repos und installiert nur ein ZIP, dessen SHA-256-Prüfsumme
+zum Manifest passt. Fehlt die Prüfsumme, ist das Manifest nicht
+erreichbar oder kommt das Paket nicht über HTTPS, bricht das Update ab,
+statt ungeprüft zu installieren.</p>
+<ul>
+<li><strong>Ein Updater für alle Creationell-Plugins.</strong> Jedes
+Creationell-Plugin bringt dieselbe Updater-Kopie mit. Die neueste
+geladene Kopie übernimmt die Updates aller installierten
+Creationell-Plugins — auch inaktiver, deren eigener Code gar nicht
+läuft, und aktiver, die ohne eigenen Updater ausgeliefert wurden
+(CreaBootstrapBlocks 1.0.0 bis 1.0.3). Das setzt voraus, dass mindestens
+ein Creationell-Plugin mit diesem Updater aktiv ist; sind alle
+deaktiviert, läuft kein Updater, und es wird nichts angeboten. Erkannt
+wird ein Creationell-Plugin an seiner Plugin-URI
+<code>https://github.com/creationell-dev/&lt;slug&gt;</code> im Ordner
+<code>&lt;slug&gt;/&lt;slug&gt;.php</code>.</li>
+<li><strong>Auch ohne Blockstudio.</strong> Der Updater startet
+unabhängig von der Umgebungsprüfung; eine Installation, auf der
+Blockstudio fehlt oder zu alt ist, bekommt ein Update genauso
+angeboten.</li>
+<li><strong>Arbeitskopien bleiben unberührt.</strong> Ein Plugin in
+einem Git-, SVN-, Mercurial- oder Bazaar-Checkout (auch Git-Worktree)
+bekommt die neue Version angezeigt, aber kein Ein-Klick-Update — es
+würde den Arbeitsstand ersetzen. Es zählt nur der Plugin-Ordner selbst:
+Liegt <code>wp-content</code> oder die ganze Website in einem
+Git-Repository, werden die Plugins normal aktualisiert. Ein aktives
+Plugin in einem umbenannten Ordner (z. B.
+<code>crea-bootstrap-blocks-main</code>) bekommt ebenfalls die neue
+Version angezeigt, aber kein Ein-Klick-Update; ein inaktives in einem
+umbenannten Ordner wird nicht erkannt und zeigt kein Update.</li>
+<li><strong>Installation per URL.</strong>
+<code>wp plugin install &lt;url&gt;</code> wird ebenfalls gegen das
+Manifest geprüft, wenn die URL ein Release-Asset von
+<code>github.com/creationell-dev</code> ist oder die Datei
+<code>crea-bootstrap-blocks.zip</code> bzw.
+<code>creationell-captcha.zip</code> heißt — vorausgesetzt, ein
+Creationell-Plugin mit diesem Updater ist aktiv. Geprüft wird gegen ein
+frisch geladenes Manifest, und das nennt die Prüfsumme genau einer
+Version: Per URL lässt sich nur die aktuelle Version installieren. Eine
+Release-URL einer anderen Version (etwa für einen Rollback) wird mit
+einer eigenen Meldung abgelehnt, die die aktuelle Version nennt. Eine
+ältere Version wird als ZIP über <em>Plugins → Installieren → Plugin
+hochladen</em> oder als lokale Datei
+(<code>wp plugin install ./crea-bootstrap-blocks.zip --force</code>)
+eingespielt — ein hochgeladenes oder lokales ZIP wird
+<strong>nicht</strong> gegen das Manifest geprüft; die Prüfsumme vorher
+selbst mit der Datei <code>crea-bootstrap-blocks.zip.sha256</code> des
+Releases vergleichen.</li>
+<li><strong>Schonende Abrufe.</strong> Manifeste werden etwa einen Tag
+zwischengespeichert (auf Multisite einmal fürs ganze Netzwerk) und beim
+Anzeigen von Update-Daten nur für Benutzer mit dem Recht
+<code>update_plugins</code>, per Cron oder WP-CLI abgerufen — höchstens
+fünf ungecachte pro Seitenaufruf. Ist der Manifest-Host gestört oder
+langsam, pausieren diese Abrufe für alle Creationell-Plugins 15 Minuten.
+Ist der Abruf eines Plugins fehlgeschlagen, wird dessen Manifest beim
+Anzeigen eine Stunde lang nicht erneut geladen. Ein angeklicktes Update,
+eine Installation per URL und „Details ansehen” versuchen es in beiden
+Fällen trotzdem.</li>
+<li><strong>Multisite.</strong> Mindestens ein Creationell-Plugin mit
+diesem Updater muss netzwerkweit oder auf der Hauptseite aktiv sein; ein
+nur auf einer Unterseite aktives Plugin kann keine Updates anbieten
+(installiert wird dann auch nichts Ungeprüftes).</li>
+<li><strong>Deinstallation.</strong> Beim Löschen des Plugins entfernt
+<code>uninstall.php</code> Manifest-Cache, Fehlermarke und Sperre des
+Updaters. Die mit den anderen Creationell-Plugins geteilte Host-Sperre
+(höchstens 15 Minuten gültig) wird nur gelöscht, wenn kein anderes
+Creationell-Plugin mehr installiert ist. Wird ein anderes
+Creationell-Plugin gelöscht, entfernt der Updater dessen Manifest-Cache,
+Fehlermarke und Sperre ebenfalls — auch für ein Plugin, das keinen
+eigenen Updater dieser Fassung mitbringt und dessen Deinstallation diese
+Einträge deshalb nicht kennt (etwa CreaBootstrapBlocks bis 1.0.5); die
+Host-Sperre bleibt.</li>
+</ul>
 <p><strong>Was ist mit FSE-Templates im Theme?</strong>
 <code>templates/*.html</code> und <code>parts/*.html</code> liegen als
 Dateien im Theme, nicht in der Datenbank — die Migration fasst sie nicht

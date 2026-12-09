@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -162,42 +165,42 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/Creationell-BootstrapBlocks-Migrator.html#constant_NEW_NAMESPACE">NEW_NAMESPACE</a>
     <span>
-        &nbsp;= &#039;creabb/&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;creabb/&#039;                            </span>
 </dt>
 <dd>The namespace being migrated to, including the slash.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/Creationell-BootstrapBlocks-Migrator.html#constant_OLD_NAMESPACE">OLD_NAMESPACE</a>
     <span>
-        &nbsp;= &#039;areoi/&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;areoi/&#039;                            </span>
 </dt>
 <dd>The namespace being migrated away from, including the slash.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Migrator.html#constant_JSON_DEPTH">JSON_DEPTH</a>
     <span>
-        &nbsp;= 514                            </span>
+        &nbsp;: mixed&nbsp;= 514                            </span>
 </dt>
 <dd>The nesting depth every `json_decode()` and `json_encode()` here works with.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Migrator.html#constant_JSON_PATTERN">JSON_PATTERN</a>
     <span>
-        &nbsp;= &#039;\{(?:[^{}&quot;]++|&quot;(?:[^&quot;\\\\]++|\\\\.)*+&quot;|(?P&gt;json))*\}&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;\{(?:[^{}&quot;]++|&quot;(?:[^&quot;\\\\]++|\\\\.)*+&quot;|(?P&gt;jso...                            </span>
 </dt>
 <dd>Matches a balanced JSON object, string literals included.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Migrator.html#constant_JSON_STRING">JSON_STRING</a>
     <span>
-        &nbsp;= &#039;&quot;(?:[^&quot;\\\\]++|\\\\.)*+&quot;&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;&quot;(?:[^&quot;\\\\]++|\\\\.)*+&quot;&#039;                            </span>
 </dt>
 <dd>Matches one complete JSON string literal, escapes included.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Migrator.html#constant_PARSER_DEPTH">PARSER_DEPTH</a>
     <span>
-        &nbsp;= 512                            </span>
+        &nbsp;: mixed&nbsp;= 512                            </span>
 </dt>
 <dd>The nesting depth the WordPress block parser reads with.</dd>
 
@@ -807,7 +810,7 @@ geht aber nie verloren. Er nennt die Methode, aus der er stammt.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-migrator.php"><a href="files/includes-class-migrator.html"><abbr title="includes/class-migrator.php">class-migrator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1470</span>
+    <span class="phpdocumentor-element-found-in__line">1472</span>
 
     </aside>
 
@@ -865,7 +868,7 @@ miteinander, die nichts miteinander zu tun haben.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-migrator.php"><a href="files/includes-class-migrator.html"><abbr title="includes/class-migrator.php">class-migrator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1366</span>
+    <span class="phpdocumentor-element-found-in__line">1368</span>
 
     </aside>
 
@@ -938,7 +941,7 @@ fahren, ist die Gegenzaehlung ueberhaupt eine Aussage.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-migrator.php"><a href="files/includes-class-migrator.html"><abbr title="includes/class-migrator.php">class-migrator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1422</span>
+    <span class="phpdocumentor-element-found-in__line">1424</span>
 
     </aside>
 
@@ -952,7 +955,7 @@ fahren, ist die Gegenzaehlung ueberhaupt eine Aussage.</p>
         </div>
     
         <section class="phpdocumentor-description"><p>DER GEGENZWEIG ZU <code class="prettyprint">count_blocks()</code>, und er existiert fuer die Abnahme:
-<code class="prettyprint">05-migration.md</code> verlangt von <code class="prettyprint">verify</code>, dass oeffnende UND schliessende
+Die Abnahmeregel verlangt von <code class="prettyprint">verify</code>, dass oeffnende UND schliessende
 Begrenzer gezaehlt werden — „ein verwaister <code class="prettyprint">&lt;!-- /wp:areoi/… --&gt;</code> ist
 ein Treffer&quot;. <code class="prettyprint">count_blocks()</code> ueberspringt jeden Schliesser, und das
 bleibt so: Der Zaehlabgleich von Bein 1 zaehlt Bloecke, nicht Kommentare.
@@ -1013,7 +1016,7 @@ mit umgekehrter Bedingung auf <code class="prettyprint">close</code>.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-migrator.php"><a href="files/includes-class-migrator.html"><abbr title="includes/class-migrator.php">class-migrator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1516</span>
+    <span class="phpdocumentor-element-found-in__line">1518</span>
 
     </aside>
 
@@ -1100,7 +1103,7 @@ Keine von beiden ist fuer sich allein vollstaendig.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-migrator.php"><a href="files/includes-class-migrator.html"><abbr title="includes/class-migrator.php">class-migrator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1631</span>
+    <span class="phpdocumentor-element-found-in__line">1633</span>
 
     </aside>
 
@@ -1113,10 +1116,10 @@ Keine von beiden ist fuer sich allein vollstaendig.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>DREIFACH STRIKT, weil jede der drei Eigenschaften Teil des
-Kompatibilitaetsvertrags ist: die Schluesselmenge (Regel 1.1), die
-Schluesselreihenfolge (Regel 1.2, sie steht so im Blockkommentar) und die
-Werte samt Typ (Regel 1.5 — aus dem String &quot;64&quot; darf nie die Zahl 64
+        <section class="phpdocumentor-description"><p>DREIFACH STRIKT, weil die Migration keine der drei Eigenschaften
+veraendern darf: die Schluesselmenge (kein Attribut kommt hinzu oder
+faellt weg), die Schluesselreihenfolge (sie steht so im Blockkommentar)
+und die Werte samt Typ (aus dem String &quot;64&quot; darf nie die Zahl 64
 werden).</p>
 <p>VERGLICHEN WIRD JE EINTRAG, NICHT JE <code class="prettyprint">block_id</code>. Der Schluessel der Karte
 ist <code class="prettyprint">&lt;laufende Nummer&gt;:&lt;block_id&gt;</code>, in Aufgabe 11 zusaetzlich mit
@@ -1176,7 +1179,7 @@ Vergleich prueft nur noch einen von beiden.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-migrator.php"><a href="files/includes-class-migrator.html"><abbr title="includes/class-migrator.php">class-migrator.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1588</span>
+    <span class="phpdocumentor-element-found-in__line">1590</span>
 
     </aside>
 
@@ -1900,8 +1903,8 @@ TROTZDEM MELDET. Gemessen auf PHP 8.4: <code class="prettyprint">1e5</code> wird
 <code class="prettyprint">100000</code>, <code class="prettyprint">100.0</code> zu <code class="prettyprint">100</code>, <code class="prettyprint">1.0</code> zu <code class="prettyprint">1</code>. Die Ziffernfolge stimmt in allen
 drei Faellen — <code class="prettyprint">significant_digits()</code> sieht keinen Unterschied —, aber aus
 einer JSON-Gleitkommazahl ist eine JSON-Ganzzahl geworden.</p>
-<p>WARUM DAS EINE BEANSTANDUNG IST. Regel 1.5 des Kompatibilitaetsvertrags
-haelt Wert UND Typ fest, und <code class="prettyprint">reconcile_attributes()</code> (Aufgabe 10)
+<p>WARUM DAS EINE BEANSTANDUNG IST. Ein Attributwert muss die Migration mit
+Wert UND Typ ueberstehen, und <code class="prettyprint">reconcile_attributes()</code> (Aufgabe 10)
 vergleicht typgleich. Bliebe der Fall hier unbeanstandet, schriebe der
 Lauf den Begrenzer um, Bein 1 meldete danach eine Abweichung, und der
 Befehl endete mit dem Hinweis auf das Backup — NACH dem Schreiben, auf
@@ -1910,7 +1913,7 @@ dem Schreiben auf, und der Begrenzer bleibt unveraendert stehen.</p>
 <p>ERKANNT WIRD ER AN DER SCHREIBWEISE, nicht am PHP-Typ: Das Literal der
 Eingabe traegt einen Dezimalpunkt oder ein Exponentzeichen, die
 zurueckgeschriebene Form keines von beidem. <code class="prettyprint">0.15</code> aus dem Farbobjekt
-(Regel 1.6) kommt als <code class="prettyprint">0.15</code> zurueck und faellt nicht darunter; <code class="prettyprint">1.50</code>
+kommt als <code class="prettyprint">0.15</code> zurueck und faellt nicht darunter; <code class="prettyprint">1.50</code>
 kommt als <code class="prettyprint">1.5</code> zurueck und ebenfalls nicht. Eine Ganzzahl wie <code class="prettyprint">0</code> oder
 <code class="prettyprint">42</code> traegt schon in der Eingabe keinen Punkt und wird gar nicht erst
 geprueft.</p>
@@ -2117,8 +2120,8 @@ die <code class="prettyprint">reconcile_attributes()</code> vergleicht.</p>
         <section class="phpdocumentor-description"><p><code class="prettyprint">serialize_precision</code> ist eine gewoehnliche ini-Einstellung, und <code class="prettyprint">17</code> ist
 ein legaler Wert. Unter <code class="prettyprint">17</code> schreibt <code class="prettyprint">json_encode()</code> aus <code class="prettyprint">0.15</code> die Zahl
 <code class="prettyprint">0.14999999999999999</code>. Das traefe diesen Umschreiber doppelt: Der
-Rundlauftest beanstandete jeden Block mit Hintergrundfarbe (Regel 1.6 des
-Kompatibilitaetsvertrags legt dort <code class="prettyprint">&quot;a&quot;: 0.15</code> ab), und das
+Rundlauftest beanstandete jeden Block mit Hintergrundfarbe (das
+gespeicherte Farbobjekt traegt dort <code class="prettyprint">&quot;a&quot;: 0.15</code>), und das
 Zurueckschreiben veraenderte den gespeicherten Wert.</p>
 <p>Beides waere ein Schaden, den die Zielinstanz bestimmt und nicht der
 Code. <code class="prettyprint">-1</code> ist die kuerzeste Darstellung, die verlustfrei zurueckliest —
@@ -2319,8 +2322,8 @@ dekodiert (Objekte bleiben Objekte) und <code class="prettyprint">attribute_map(
         </div>
     
         <section class="phpdocumentor-description"><p>DIE PRUEFUNG GILT DEM RUNDLAUF, NICHT DEM TYP. Gleitkommazahlen sind im
-Bestand legitim: Das Farbobjekt aus Regel 1.6 des
-Kompatibilitaetsvertrags traegt &quot;a&quot;: 0.15 im rgb-Schluessel und dieselben
+Bestand legitim: Das gespeicherte Farbobjekt eines Farbfelds
+traegt &quot;a&quot;: 0.15 im rgb-Schluessel und dieselben
 Werte in hsv und hsl. Eine pauschale Beanstandung jedes Floats traefe
 JEDEN Block mit Hintergrundfarbe — auf einer Bestandsinstallation ueber tausend.</p>
 <p>Der Schaden ist enger und lautlos: Ein Literal mit mehr Stellen, als ein
@@ -3121,100 +3124,7 @@ Befund saehe im Scan anders aus als im Lauf.</p>
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="files/includes/class-migrator.php.txt" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">

@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -134,7 +137,7 @@
 
     </aside>
 
-            <p class="phpdocumentor-summary">`wp creabb snapshot`</p>
+            <p class="phpdocumentor-summary">Captures rendered pages before and after the migration and compares them.</p>
 
 
 
@@ -247,7 +250,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-command.php"><a href="files/includes-cli-class-snapshot-command.html"><abbr title="includes/cli/class-snapshot-command.php">class-snapshot-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">227</span>
+    <span class="phpdocumentor-element-found-in__line">234</span>
 
     </aside>
 
@@ -260,8 +263,9 @@
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Aufgenommen wird UNVERAENDERT. Normalisiert wird erst beim Vergleich —
-sonst laesst sich ein Befund nie mehr an der Quelle nachsehen.</p>
+        <section class="phpdocumentor-description"><p>Pages are stored exactly as delivered. Parts that change on every
+request, such as nonces and HTML comments, are evened out only by
+<code class="prettyprint">snapshot diff</code>, so every finding can be traced back to the source.</p>
 <h2>OPTIONS</h2>
 <p>--out=<directory>
 : Directory the snapshot is written to. Created when missing.</p>
@@ -270,7 +274,7 @@ sonst laesst sich ein Befund nie mehr an der Quelle nachsehen.</p>
 <p>[--timeout=<seconds>]
 : Request timeout per URL. Default: 60.</p>
 <h2>EXAMPLES</h2>
-<pre class="prettyprint"><code class="prettyprint">wp creabb snapshot create --out=snapshots/vorher --urls=urls.txt
+<pre class="prettyprint"><code class="prettyprint">wp creabb snapshot create --out=snapshots/before --urls=urls.txt
 </code></pre>
 </section>
 
@@ -297,22 +301,21 @@ sonst laesst sich ein Befund nie mehr an der Quelle nachsehen.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_create_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Command.html#method_create#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Command.html#method_create_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">when</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
-                                                                                
-                                                 <section class="phpdocumentor-description"><p>after_wp_load</p>
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">when</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>after_wp_load</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -332,7 +335,7 @@ sonst laesst sich ein Befund nie mehr an der Quelle nachsehen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-command.php"><a href="files/includes-cli-class-snapshot-command.html"><abbr title="includes/cli/class-snapshot-command.php">class-snapshot-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">404</span>
+    <span class="phpdocumentor-element-found-in__line">427</span>
 
     </aside>
 
@@ -345,9 +348,17 @@ sonst laesst sich ein Befund nie mehr an der Quelle nachsehen.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Erwartete Abweichungen werden einzeln als solche ausgewiesen
-(06-verifikation.md, Nummern 1 bis 7); alles andere ist ein Fehler und
-faerbt den Exit-Code.</p>
+        <section class="phpdocumentor-description"><p>Every deviation is listed under its URL and marked <code class="prettyprint">erwartet</code>
+(expected) or <code class="prettyprint">FEHLER</code> (error). Expected are only the known
+differences of the rebuild: CSS rules for blocks that are not on the
+page, the tag allowlist and the filtered text of the button block,
+unminified inline CSS, values the rebuild rejects, logical sides in
+the inline CSS and added accessible names. Everything else is an
+error. The last section, <code class="prettyprint">(Bestand)</code>, checks the button tags of all
+content once and is not a URL.</p>
+<p>Exit code: 0 when URLs were compared and only expected deviations
+remain; 1 on an error, a URL in only one snapshot or an incomplete
+snapshot; 2 when no URL was compared.</p>
 <h2>OPTIONS</h2>
 <before>
 : Directory of the reference snapshot.
@@ -358,7 +369,7 @@ faerbt den Exit-Code.</p>
 <p>[--only-errors]
 : Print URLs with errors only. The balance still counts everything.</p>
 <h2>EXAMPLES</h2>
-<pre class="prettyprint"><code class="prettyprint">wp creabb snapshot diff snapshots/vorher snapshots/nachher
+<pre class="prettyprint"><code class="prettyprint">wp creabb snapshot diff snapshots/before snapshots/after
 </code></pre>
 </section>
 
@@ -385,22 +396,21 @@ faerbt den Exit-Code.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_diff_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Command.html#method_diff#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Command.html#method_diff_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">when</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
-                                                                                
-                                                 <section class="phpdocumentor-description"><p>after_wp_load</p>
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">when</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>after_wp_load</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -420,7 +430,7 @@ faerbt den Exit-Code.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-command.php"><a href="files/includes-cli-class-snapshot-command.html"><abbr title="includes/cli/class-snapshot-command.php">class-snapshot-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">63</span>
+    <span class="phpdocumentor-element-found-in__line">56</span>
 
     </aside>
 
@@ -433,19 +443,13 @@ faerbt den Exit-Code.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>Sucht <code class="prettyprint">wp:areoi/</code> UND <code class="prettyprint">wp:creabb/</code>, damit der Befehl vor und nach der
-Migration lauffaehig ist. Fuer die Abnahme wird trotzdem EINE vor der
-Migration erzeugte Liste fuer beide Aufnahmen benutzt — nur so
-vergleicht der Diff dieselben Seiten.</p>
-<p>WOHER DIE TRAEGER KOMMEN: aus <code class="prettyprint">Migration_Support::snapshot()</code>, dem
-Inventar, das auch Bein 1 fuehrt. Es gibt im Repo genau EINE Stelle, an
-der die Traegermenge entsteht; eine zweite Abfrage mit einem eigenen
-Muster liesse die Differenz genau dort stehen, wo niemand hinsieht.
-Damit kommen <code class="prettyprint">wp_postmeta</code> und die E-113-Behandlung einer kaputt
-serialisierten Option gratis mit.</p>
-<p>DIE AUSGABE DIESES BEFEHLS IST ZUGLEICH DIE EINGABE VON BEIN 3
-(<code class="prettyprint">bin/creabb-shot.php plan --urls=…</code>). Format: eine absolute URL je
-Zeile, <code class="prettyprint">#</code> leitet einen Kommentar ein.</p>
+        <section class="phpdocumentor-description"><p>Finds <code class="prettyprint">areoi/*</code> and <code class="prettyprint">creabb/*</code> blocks, so the command works before and
+after the migration. Content is searched the same way as by
+<code class="prettyprint">wp creabb migrate scan</code>, revisions excluded. For the comparison, use
+ONE list made before the migration for both snapshots; only then does
+<code class="prettyprint">snapshot diff</code> compare the same pages.</p>
+<p>Output: one absolute URL per line. <code class="prettyprint">snapshot create</code> skips empty lines
+and lines starting with <code class="prettyprint">#</code> in this list.</p>
 <h2>OPTIONS</h2>
 <p>[--out=<file>]
 : Write the list to this file instead of stdout.</p>
@@ -482,22 +486,21 @@ wp creabb snapshot urls --max-terms=200 --out=urls.txt
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_urls_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Command.html#method_urls#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Snapshot-Command.html#method_urls_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">when</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
-                                                                                
-                                                 <section class="phpdocumentor-description"><p>after_wp_load</p>
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">when</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>after_wp_load</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -517,7 +520,7 @@ wp creabb snapshot urls --max-terms=200 --out=urls.txt
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-command.php"><a href="files/includes-cli-class-snapshot-command.html"><abbr title="includes/cli/class-snapshot-command.php">class-snapshot-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">647</span>
+    <span class="phpdocumentor-element-found-in__line">669</span>
 
     </aside>
 
@@ -568,7 +571,7 @@ wp creabb snapshot urls --max-terms=200 --out=urls.txt
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-command.php"><a href="files/includes-cli-class-snapshot-command.html"><abbr title="includes/cli/class-snapshot-command.php">class-snapshot-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">583</span>
+    <span class="phpdocumentor-element-found-in__line">605</span>
 
     </aside>
 
@@ -619,7 +622,7 @@ wp creabb snapshot urls --max-terms=200 --out=urls.txt
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-command.php"><a href="files/includes-cli-class-snapshot-command.html"><abbr title="includes/cli/class-snapshot-command.php">class-snapshot-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">560</span>
+    <span class="phpdocumentor-element-found-in__line">582</span>
 
     </aside>
 
@@ -674,7 +677,7 @@ Vergleich gegen nichts — der als „identisch&quot; durchginge.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-command.php"><a href="files/includes-cli-class-snapshot-command.html"><abbr title="includes/cli/class-snapshot-command.php">class-snapshot-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">606</span>
+    <span class="phpdocumentor-element-found-in__line">628</span>
 
     </aside>
 
@@ -725,7 +728,7 @@ Vergleich gegen nichts — der als „identisch&quot; durchginge.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-snapshot-command.php"><a href="files/includes-cli-class-snapshot-command.html"><abbr title="includes/cli/class-snapshot-command.php">class-snapshot-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">361</span>
+    <span class="phpdocumentor-element-found-in__line">375</span>
 
     </aside>
 
@@ -740,7 +743,7 @@ Vergleich gegen nichts — der als „identisch&quot; durchginge.</p>
     
         <section class="phpdocumentor-description"><p>Direkter Dateizugriff ist hier richtig: Das ist ein WP-CLI-Werkzeug mit
 einem vom Aufrufer bestimmten Zielpfad, kein Laufzeitschreibzugriff des
-Plugins (09-spike-und-bauplan.md, Teil 10).</p>
+Plugins.</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -773,100 +776,7 @@ Plugins (09-spike-und-bauplan.md, Teil 10).</p>
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="files/includes/cli/class-snapshot-command.php.txt" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">

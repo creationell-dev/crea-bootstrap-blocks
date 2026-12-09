@@ -30,12 +30,13 @@ php tests/test-bootstrap-vendor.php
 ```
 
 Das Skript verweigert alles außerhalb von 5.3.x: Ein Sprung auf 6.x ändert
-Klassennamen und bricht Ebene 2 des Kompatibilitätsvertrags. Ein Wechsel der
+Klassennamen, und das Markup muss die Klassen des Originals unverändert
+ausgeben. Ein Wechsel der
 Hauptversion ist eine eigene Entscheidung, kein Nebeneffekt eines Updates.
 
 Nach jedem Lauf gehören die neuen Versionsnummern in die README des Plugins
-(`09-spike-und-bauplan.md`, Teil 12: „Bootstrap-Version wird beim Vendoring exakt
-gepinnt und in der README genannt").
+(Abschnitt „Mitgelieferte Fremdbestandteile"): Die Bootstrap-Version wird beim
+Vendoring exakt gepinnt und dort genannt.
 
 ## Herkunft und Prüfsummen
 

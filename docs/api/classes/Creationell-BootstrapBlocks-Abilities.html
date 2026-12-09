@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -162,11 +165,32 @@
 </h4>
 <dl class="phpdocumentor-table-of-contents">
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CAP_DIAGNOSE">CAP_DIAGNOSE</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;manage_options&#039;                            </span>
+</dt>
+<dd>Capability of the diagnosis — the same single source for `may_diagnose()`.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CAP_READ">CAP_READ</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;edit_posts&#039;                            </span>
+</dt>
+<dd>Capability of the five reading abilities.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CATEGORY">CATEGORY</a>
     <span>
-        &nbsp;= &#039;crea-bootstrap-blocks&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;crea-bootstrap-blocks&#039;                            </span>
 </dt>
 <dd>Category slug shared by all six abilities.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_MCP_PUBLIC_FILTER">MCP_PUBLIC_FILTER</a>
+    <span>
+        &nbsp;: mixed&nbsp;= &#039;crea_bootstrap_blocks_ability_mcp_public&#039;                            </span>
+</dt>
+<dd>Filter that decides `meta.mcp.public` per ability.</dd>
 
     </dl>
 
@@ -226,6 +250,13 @@
                                 &nbsp;: void    </span>
 </dt>
 <dd>Registers the category.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#method_required_capabilities">required_capabilities()</a>
+    <span>
+                                &nbsp;: array&lt;int, string&gt;    </span>
+</dt>
+<dd>The `required_capabilities` list for one capability, or nothing.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#method_run_build_block_markup">run_build_block_markup()</a>
@@ -291,11 +322,39 @@
 <dd>The block name for an error message, with a readable stand-in for none.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#method_capability_for">capability_for()</a>
+    <span>
+                                &nbsp;: string    </span>
+</dt>
+<dd>The capability a known permission callback checks.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#method_contract_errors">contract_errors()</a>
     <span>
                                 &nbsp;: <abbr title="\WP_Error">WP_Error</abbr>|null    </span>
 </dt>
 <dd>Checks flat attribute values against the contract.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#method_empty_input_schema">empty_input_schema()</a>
+    <span>
+                                &nbsp;: array&lt;string, mixed&gt;    </span>
+</dt>
+<dd>Input schema of an ability that takes no arguments.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#method_guarded">guarded()</a>
+    <span>
+                                &nbsp;: <abbr title="\Closure">Closure</abbr>    </span>
+</dt>
+<dd>Wraps an execute callback so that nothing it throws escapes.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -private">
+    <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#method_log">log()</a>
+    <span>
+                                &nbsp;: void    </span>
+</dt>
+<dd>Writes one line to the plugin log, when the logger is loaded.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-Abilities.html#method_own_blocks">own_blocks()</a>
@@ -337,6 +396,73 @@
 
         </h3>
                     <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_CAP_DIAGNOSE">
+        CAP_DIAGNOSE
+        <a href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CAP_DIAGNOSE" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">50</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Capability of the diagnosis — the same single source for `may_diagnose()`.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">CAP_DIAGNOSE</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;manage_options&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_CAP_READ">
+        CAP_READ
+        <a href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CAP_READ" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">45</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Capability of the five reading abilities.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">CAP_READ</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;edit_posts&#039;</span>
+</code>
+
+
+        <section class="phpdocumentor-description"><p>EINE Quelle fuer zwei Stellen: <code class="prettyprint">may_read()</code> fragt sie ab, und auf
+WordPress 7.2 wird sie als <code class="prettyprint">required_capabilities</code> deklariert. Laufen
+die beiden auseinander, zeigt die REST-Liste eine Faehigkeit an, die
+dann abgewiesen wird — oder verschweigt eine, die laufen wuerde.</p>
+</section>
+
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
     <h4 class="phpdocumentor-element__name" id="constant_CATEGORY">
         CATEGORY
         <a href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CATEGORY" class="headerlink"><i class="fas fa-link"></i></a>
@@ -358,6 +484,37 @@
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">CATEGORY</span>
     = <span class="phpdocumentor-signature__default-value">&#039;crea-bootstrap-blocks&#039;</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_MCP_PUBLIC_FILTER">
+        MCP_PUBLIC_FILTER
+        <a href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_MCP_PUBLIC_FILTER" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">55</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Filter that decides `meta.mcp.public` per ability.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">mixed</span>
+    <span class="phpdocumentor-signature__name">MCP_PUBLIC_FILTER</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;crea_bootstrap_blocks_ability_mcp_public&#039;</span>
 </code>
 
 
@@ -393,7 +550,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">42</span>
+    <span class="phpdocumentor-element-found-in__line">62</span>
 
     </aside>
 
@@ -436,7 +593,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">51</span>
+    <span class="phpdocumentor-element-found-in__line">71</span>
 
     </aside>
 
@@ -475,7 +632,7 @@ nicht in den Callbacks.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">901</span>
+    <span class="phpdocumentor-element-found-in__line">920</span>
 
     </aside>
 
@@ -517,7 +674,7 @@ und den Zustand der Alt-Optionen. Das ist Betriebswissen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">891</span>
+    <span class="phpdocumentor-element-found-in__line">910</span>
 
     </aside>
 
@@ -559,7 +716,7 @@ braucht auch keine Blockschemata.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">90</span>
+    <span class="phpdocumentor-element-found-in__line">117</span>
 
     </aside>
 
@@ -596,7 +753,7 @@ braucht auch keine Blockschemata.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">71</span>
+    <span class="phpdocumentor-element-found-in__line">91</span>
 
     </aside>
 
@@ -623,6 +780,66 @@ braucht auch keine Blockschemata.</p>
             -public
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_required_capabilities">
+        required_capabilities()
+        <a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_required_capabilities" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">940</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The `required_capabilities` list for one capability, or nothing.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">required_capabilities</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$capability</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>NUR AUF WP 7.2. Erst dort kennt <code class="prettyprint">WP_Ability</code> die Eigenschaft; 6.9 bis
+7.1 melden den unbekannten Schluessel ueber <code class="prettyprint">_doing_it_wrong()</code> (an
+6.9.1 gemessen). <code class="prettyprint">class_exists( …, false )</code>, damit kein Autoloader
+etwas nachlaedt, nur um diese Frage zu beantworten.</p>
+<p>EINE LEERE CAPABILITY DEKLARIERT NICHTS. Der Kern wirft bei einer
+Liste mit leerem oder nur aus Leerraum bestehendem Eintrag, und die
+ganze Registrierung scheitert. Der <code class="prettyprint">permission_callback</code> bleibt in jedem
+Fall stehen und entscheidet weiter.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$capability</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Capability the permission callback checks.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, string&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_run_build_block_markup">
         run_build_block_markup()
         <a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_run_build_block_markup" class="headerlink"><i class="fas fa-link"></i></a>
@@ -631,7 +848,7 @@ braucht auch keine Blockschemata.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">285</span>
+    <span class="phpdocumentor-element-found-in__line">304</span>
 
     </aside>
 
@@ -696,7 +913,7 @@ Fehler ehrlicher ist als ein leeres Markup.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">488</span>
+    <span class="phpdocumentor-element-found-in__line">507</span>
 
     </aside>
 
@@ -761,7 +978,7 @@ und <code class="prettyprint">[]</code> hiesse „nachgesehen, nichts gefunden&q
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">234</span>
+    <span class="phpdocumentor-element-found-in__line">253</span>
 
     </aside>
 
@@ -812,7 +1029,7 @@ und <code class="prettyprint">[]</code> hiesse „nachgesehen, nichts gefunden&q
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">428</span>
+    <span class="phpdocumentor-element-found-in__line">447</span>
 
     </aside>
 
@@ -868,7 +1085,7 @@ es keinen Pfad, den jemand aus der Eingabe heraus verbiegen koennte.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">209</span>
+    <span class="phpdocumentor-element-found-in__line">228</span>
 
     </aside>
 
@@ -919,7 +1136,7 @@ es keinen Pfad, den jemand aus der Eingabe heraus verbiegen koennte.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">388</span>
+    <span class="phpdocumentor-element-found-in__line">407</span>
 
     </aside>
 
@@ -981,7 +1198,7 @@ Entweder beide oder keine; hier beide.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">916</span>
+    <span class="phpdocumentor-element-found-in__line">1074</span>
 
     </aside>
 
@@ -997,7 +1214,18 @@ Entweder beide oder keine; hier beide.</p>
         <section class="phpdocumentor-description"><p>FUER DIE REGEL GESCHNITTEN, nicht fuer die heute bekannten sechs:
 <code class="prettyprint">show_in_rest</code> und die drei Annotationen sind im Kern optional, und wer
 sie auslaesst, bekommt keine Fehlermeldung — sondern eine unsichtbare
-bzw. per POST aufgerufene Faehigkeit. Hier kann sie niemand auslassen.</p>
+bzw. per POST aufgerufene Faehigkeit. Hier kann sie niemand auslassen.
+Dasselbe gilt fuer die vier Dinge, die seither dazugekommen sind:</p>
+<ul>
+<li><code class="prettyprint">meta.mcp.public</code> — der Schalter des MCP Adapters, kein Kernschluessel.
+Vorgabe <code class="prettyprint">true</code>, je Faehigkeit abschaltbar ueber den Filter
+<code class="prettyprint">crea_bootstrap_blocks_ability_mcp_public</code>. Nur ein echtes <code class="prettyprint">true</code> gibt
+frei; jeder andere Rueckgabewert schliesst.</li>
+<li><code class="prettyprint">required_capabilities</code> auf WordPress 7.2, abgeleitet aus dem
+<code class="prettyprint">permission_callback</code> (<code class="prettyprint">capability_for()</code>), der unveraendert bleibt.</li>
+<li>Der <code class="prettyprint">execute_callback</code> laeuft hinter <code class="prettyprint">guarded()</code>.</li>
+<li>Der Rueckgabewert von <code class="prettyprint">wp_register_ability()</code> wird geprueft.</li>
+</ul>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -1042,7 +1270,7 @@ bzw. per POST aufgerufene Faehigkeit. Hier kann sie niemand auslassen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">557</span>
+    <span class="phpdocumentor-element-found-in__line">576</span>
 
     </aside>
 
@@ -1110,7 +1338,7 @@ bzw. per POST aufgerufene Faehigkeit. Hier kann sie niemand auslassen.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">859</span>
+    <span class="phpdocumentor-element-found-in__line">878</span>
 
     </aside>
 
@@ -1158,6 +1386,62 @@ hindurch, und zwar an genau einer Stelle.</p>
             -private
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_capability_for">
+        capability_for()
+        <a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_capability_for" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">988</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The capability a known permission callback checks.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">capability_for</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">mixed&nbsp;</span><span class="phpdocumentor-signature__argument__name">$permission_callback</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">string</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>Abgeleitet aus dem Callback statt je Faehigkeit ein zweites Mal
+angegeben: So kann die deklarierte Liste nicht von dem abweichen, was
+der Callback erfragt. Ein Callback, den diese Methode nicht kennt,
+bekommt KEINE geratene Capability.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$permission_callback</span>
+                : <span class="phpdocumentor-argument-list__argument__type">mixed</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The registered permission callback.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">string</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_contract_errors">
         contract_errors()
         <a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_contract_errors" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1166,7 +1450,7 @@ hindurch, und zwar an genau einer Stelle.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">742</span>
+    <span class="phpdocumentor-element-found-in__line">761</span>
 
     </aside>
 
@@ -1235,6 +1519,171 @@ rate dann.</p>
             -private
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_empty_input_schema">
+        empty_input_schema()
+        <a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_empty_input_schema" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">970</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Input schema of an ability that takes no arguments.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">empty_input_schema</span><span>(</span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;string, mixed&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>KEIN <code class="prettyprint">properties =&gt; []</code>: PHP kodiert das leere Array als <code class="prettyprint">[]</code>, und ein
+Schema-Validierer sieht an <code class="prettyprint">properties</code> ein Array statt eines Objekts.
+<code class="prettyprint">additionalProperties =&gt; false</code> sagt allein, dass nichts erlaubt ist.</p>
+<p>DER TOP-LEVEL-<code class="prettyprint">default</code> IST PFLICHT. <code class="prettyprint">WP_Ability::normalize_input()</code>
+setzt ihn ein, wenn die Eingabe genau <code class="prettyprint">null</code> ist — und nur dann. Ohne
+ihn scheitert ein Aufruf ohne Eingabe (REST-<code class="prettyprint">run</code> ohne <code class="prettyprint">input</code>,
+<code class="prettyprint">execute()</code> ohne Argument) an <code class="prettyprint">type: object</code> mit
+<code class="prettyprint">ability_invalid_input</code>, bevor der Callback laeuft; gemessen gegen den
+echten Kern 6.9.1 und 7.2. Ein <code class="prettyprint">stdClass</code>, weil er als <code class="prettyprint">}</code> kodiert:
+Der MCP Adapter reicht das Schema roh an seine Clients weiter, und <code class="prettyprint">[]</code>
+waere dort ein Array an einem Objekt.</p>
+</section>
+
+    
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;string, mixed&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_guarded">
+        guarded()
+        <a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_guarded" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1013</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Wraps an execute callback so that nothing it throws escapes.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">guarded</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$name</span></span><span class="phpdocumentor-signature__argument"><span>, </span><span class="phpdocumentor-signature__argument__type">callable&nbsp;</span><span class="phpdocumentor-signature__argument__name">$callback</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type"><abbr title="\Closure">Closure</abbr></span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>AUF WP 6.9 IST EINE AUSNAHME AUS DEM CALLBACK EIN FATAL. Ab 7.0
+faengt sie der Kern (<code class="prettyprint">WP_Ability::invoke_callback()</code>) und reicht
+dann ihre Meldung an den Aufrufer weiter. Hier wird sie zu einem
+<code class="prettyprint">WP_Error</code> mit Status 500; die Meldung nennt nur die Faehigkeit, die
+Einzelheiten (Klasse, Meldung, Ort) gehen ins eigene Log und nicht an
+einen anonymen REST- oder MCP-Client.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$name</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Full ability name.</p>
+</section>
+
+            </dd>
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$callback</span>
+                : <span class="phpdocumentor-argument-list__argument__type">callable</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>The execute callback.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type"><abbr title="\Closure">Closure</abbr></span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
+    <h4 class="phpdocumentor-element__name" id="method_log">
+        log()
+        <a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_log" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1047</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Writes one line to the plugin log, when the logger is loaded.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">private</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">log</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">string&nbsp;</span><span class="phpdocumentor-signature__argument__name">$message</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">void</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+    
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$message</span>
+                : <span class="phpdocumentor-argument-list__argument__type">string</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Message without a prefix.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+    
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -private
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_own_blocks">
         own_blocks()
         <a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_own_blocks" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1243,7 +1692,7 @@ rate dann.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">869</span>
+    <span class="phpdocumentor-element-found-in__line">888</span>
 
     </aside>
 
@@ -1282,7 +1731,7 @@ rate dann.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">711</span>
+    <span class="phpdocumentor-element-found-in__line">730</span>
 
     </aside>
 
@@ -1336,7 +1785,7 @@ nicht als Eingabe herein.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">840</span>
+    <span class="phpdocumentor-element-found-in__line">859</span>
 
     </aside>
 
@@ -1406,7 +1855,7 @@ laut harter Regel 2 Strings.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-abilities.php"><a href="files/includes-class-abilities.html"><abbr title="includes/class-abilities.php">class-abilities.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">516</span>
+    <span class="phpdocumentor-element-found-in__line">535</span>
 
     </aside>
 
@@ -1450,100 +1899,7 @@ laut harter Regel 2 Strings.</p>
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="files/includes/class-abilities.php.txt" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">
@@ -1563,7 +1919,10 @@ laut harter Regel 2 Strings.</p>
                             <li class="phpdocumentor-on-this-page-section__title">Constants</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CAP_DIAGNOSE">CAP_DIAGNOSE</a></li>
+                                                    <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CAP_READ">CAP_READ</a></li>
                                                     <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_CATEGORY">CATEGORY</a></li>
+                                                    <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#constant_MCP_PUBLIC_FILTER">MCP_PUBLIC_FILTER</a></li>
                                             </ul>
                 </li>
             
@@ -1582,6 +1941,7 @@ laut harter Regel 2 Strings.</p>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_may_read">may_read()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_register">register()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_register_category">register_category()</a></li>
+                                            <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_required_capabilities">required_capabilities()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_run_build_block_markup">run_build_block_markup()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_run_diagnose">run_diagnose()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_run_get_block_schema">run_get_block_schema()</a></li>
@@ -1591,7 +1951,11 @@ laut harter Regel 2 Strings.</p>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_ability">ability()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_block_findings">block_findings()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_block_name_label">block_name_label()</a></li>
+                                            <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_capability_for">capability_for()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_contract_errors">contract_errors()</a></li>
+                                            <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_empty_input_schema">empty_input_schema()</a></li>
+                                            <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_guarded">guarded()</a></li>
+                                            <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_log">log()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_own_blocks">own_blocks()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_registered_extras">registered_extras()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-Abilities.html#method_type_matches">type_matches()</a></li>

@@ -206,6 +206,31 @@ Search.appendIndex(
             "summary": "Whether\u0020the\u0020current\u0020user\u0020may\u0020run\u0020the\u0020diagnosis.",
             "url": "classes/Creationell-BootstrapBlocks-Abilities.html#method_may_diagnose"
         },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003Arequired_capabilities\u0028\u0029",
+            "name": "required_capabilities",
+            "summary": "The\u0020\u0060required_capabilities\u0060\u0020list\u0020for\u0020one\u0020capability,\u0020or\u0020nothing.",
+            "url": "classes/Creationell-BootstrapBlocks-Abilities.html#method_required_capabilities"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003Aempty_input_schema\u0028\u0029",
+            "name": "empty_input_schema",
+            "summary": "Input\u0020schema\u0020of\u0020an\u0020ability\u0020that\u0020takes\u0020no\u0020arguments.",
+            "url": "classes/Creationell-BootstrapBlocks-Abilities.html#method_empty_input_schema"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003Acapability_for\u0028\u0029",
+            "name": "capability_for",
+            "summary": "The\u0020capability\u0020a\u0020known\u0020permission\u0020callback\u0020checks.",
+            "url": "classes/Creationell-BootstrapBlocks-Abilities.html#method_capability_for"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003Aguarded\u0028\u0029",
+            "name": "guarded",
+            "summary": "Wraps\u0020an\u0020execute\u0020callback\u0020so\u0020that\u0020nothing\u0020it\u0020throws\u0020escapes.",
+            "url": "classes/Creationell-BootstrapBlocks-Abilities.html#method_guarded"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003Alog\u0028\u0029",
+            "name": "log",
+            "summary": "Writes\u0020one\u0020line\u0020to\u0020the\u0020plugin\u0020log,\u0020when\u0020the\u0020logger\u0020is\u0020loaded.",
+            "url": "classes/Creationell-BootstrapBlocks-Abilities.html#method_log"
+        },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003Aability\u0028\u0029",
             "name": "ability",
             "summary": "Registers\u0020one\u0020ability\u0020with\u0020the\u0020shared\u0020meta\u0020every\u0020ability\u0020of\u0020this\u0020plugin\u0020needs.",
@@ -215,6 +240,21 @@ Search.appendIndex(
             "name": "CATEGORY",
             "summary": "Category\u0020slug\u0020shared\u0020by\u0020all\u0020six\u0020abilities.",
             "url": "classes/Creationell-BootstrapBlocks-Abilities.html#constant_CATEGORY"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003ACAP_READ",
+            "name": "CAP_READ",
+            "summary": "Capability\u0020of\u0020the\u0020five\u0020reading\u0020abilities.",
+            "url": "classes/Creationell-BootstrapBlocks-Abilities.html#constant_CAP_READ"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003ACAP_DIAGNOSE",
+            "name": "CAP_DIAGNOSE",
+            "summary": "Capability\u0020of\u0020the\u0020diagnosis\u0020\u2014\u0020the\u0020same\u0020single\u0020source\u0020for\u0020\u0060may_diagnose\u0028\u0029\u0060.",
+            "url": "classes/Creationell-BootstrapBlocks-Abilities.html#constant_CAP_DIAGNOSE"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003AMCP_PUBLIC_FILTER",
+            "name": "MCP_PUBLIC_FILTER",
+            "summary": "Filter\u0020that\u0020decides\u0020\u0060meta.mcp.public\u0060\u0020per\u0020ability.",
+            "url": "classes/Creationell-BootstrapBlocks-Abilities.html#constant_MCP_PUBLIC_FILTER"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\Abilities\u003A\u003A\u0024initialized",
             "name": "initialized",
@@ -821,25 +861,80 @@ Search.appendIndex(
             "summary": "Constructor",
             "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method___construct"
         },                {
-            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aget_remote_manifest\u0028\u0029",
-            "name": "get_remote_manifest",
-            "summary": "Fetch\u0020and\u0020decode\u0020the\u0020remote\u0020manifest\u0020file.",
-            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_get_remote_manifest"
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aregister\u0028\u0029",
+            "name": "register",
+            "summary": "Add\u0020this\u0020copy\u0020to\u0020the\u0020shared\u0020registry.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_register"
         },                {
-            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Afailure_key\u0028\u0029",
-            "name": "failure_key",
-            "summary": "Transient\u0020key\u0020under\u0020which\u0020a\u0020failed\u0020manifest\u0020fetch\u0020is\u0020remembered.",
-            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_failure_key"
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aregistry\u0028\u0029",
+            "name": "registry",
+            "summary": "Valid\u0020registry\u0020entries,\u0020in\u0020registration\u0020order.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_registry"
         },                {
-            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aremember_fetch_failure\u0028\u0029",
-            "name": "remember_fetch_failure",
-            "summary": "Remembers\u0020a\u0020failed\u0020manifest\u0020fetch\u0020so\u0020the\u0020next\u0020call\u0020does\u0020not\u0020repeat\u0020it.",
-            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_remember_fetch_failure"
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Ais_leader\u0028\u0029",
+            "name": "is_leader",
+            "summary": "Whether\u0020this\u0020copy\u0020is\u0020the\u0020elected\u0020leader.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_is_leader"
         },                {
-            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Avalidate_manifest\u0028\u0029",
-            "name": "validate_manifest",
-            "summary": "Structural\u0020check\u0020of\u0020a\u0020decoded\u0020manifest.",
-            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_validate_manifest"
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aelect\u0028\u0029",
+            "name": "elect",
+            "summary": "Elect\u0020the\u0020leader\u0020among\u0020the\u0020registered\u0020copies.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_elect"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024discovered",
+            "name": "discovered",
+            "summary": "",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_discovered"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024members",
+            "name": "members",
+            "summary": "",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_members"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Ais_plugin_loaded\u0028\u0029",
+            "name": "is_plugin_loaded",
+            "summary": "Whether\u0020a\u0020plugin\u0027s\u0020main\u0020file\u0020was\u0020actually\u0020included\u0020in\u0020this\u0020request.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_is_plugin_loaded"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aold_updater_loaded\u0028\u0029",
+            "name": "old_updater_loaded",
+            "summary": "Whether\u0020an\u0020updater\u0020file\u0020from\u0020a\u0020plugin\u0027s\u0020own\u0020folder\u0020was\u0020included\u0020in\u0020this\nrequest.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_old_updater_loaded"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Anormalize_path\u0028\u0029",
+            "name": "normalize_path",
+            "summary": "A\u0020path\u0020with\u0020forward\u0020slashes,\u0020as\u0020WordPress\u0020compares\u0020paths.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_normalize_path"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Ais_vcs_checkout\u0028\u0029",
+            "name": "is_vcs_checkout",
+            "summary": "Whether\u0020a\u0020plugin\u0020directory\u0020is\u0020a\u0020version\u002Dcontrol\u0020checkout.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_is_vcs_checkout"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aforget_members\u0028\u0029",
+            "name": "forget_members",
+            "summary": "Drop\u0020the\u0020plugin\u0020scan\u0020and\u0020member\u0020cache\u0020after\u0020a\u0020plugin\u0020was\u0020deleted\u0020or\u0020updated.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_forget_members"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Amember_by_folder\u0028\u0029",
+            "name": "member_by_folder",
+            "summary": "Find\u0020a\u0020member\u0020by\u0020its\u0020folder\u0020name\u0020\u0028the\u0020slug\u0020WordPress\u0020uses\u0020for\u0020it\u0029.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_member_by_folder"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aknown_slugs\u0028\u0029",
+            "name": "known_slugs",
+            "summary": "Slugs\u0020whose\u0020release\u0020asset\u0020name\u0020an\u0020install\u0020may\u0020claim.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_known_slugs"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Atext\u0028\u0029",
+            "name": "text",
+            "summary": "A\u0020manifest\u0020value\u0020as\u0020plain\u0020text,\u0020or\u0020the\u0020fallback\u0020when\u0020it\u0020is\u0020not\u0020a\u0020scalar.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_text"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aurl\u0028\u0029",
+            "name": "url",
+            "summary": "A\u0020manifest\u0020value\u0020as\u0020a\u0020sanitised\u0020URL,\u0020or\u0020the\u0020fallback.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_url"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Amanifest_string\u0028\u0029",
             "name": "manifest_string",
@@ -848,13 +943,53 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Ais_https_url\u0028\u0029",
             "name": "is_https_url",
-            "summary": "Whether\u0020a\u0020URL\u0020is\u0020usable\u0020as\u0020a\u0020package\/download\u0020source\u003A\u0020valid\u0020per\nWordPress\u0027\u0020own\u0020rules\u0020\u002Aand\u002A\u0020https.",
+            "summary": "Whether\u0020a\u0020URL\u0020is\u0020usable\u0020as\u0020a\u0020package\u0020source\u003A\u0020valid\u0020per\u0020WordPress\u0027\u0020own\nrules\u0020\u002Aand\u002A\u0020https.",
             "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_is_https_url"
         },                {
-            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aplugin_info\u0028\u0029",
-            "name": "plugin_info",
-            "summary": "Provide\u0020detailed\u0020plugin\u0020info\u0020in\u0020the\u0020\u201CView\u0020Details\u201D\u0020modal.",
-            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_plugin_info"
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Acache_key_for\u0028\u0029",
+            "name": "cache_key_for",
+            "summary": "Manifest\u0020cache\u0020key\u0020of\u0020a\u0020plugin.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_cache_key_for"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Amay_fetch_on_read\u0028\u0029",
+            "name": "may_fetch_on_read",
+            "summary": "Whether\u0020rendering\u0020update\u0020data\u0020may\u0020fetch\u0020an\u0020uncached\u0020manifest.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_may_fetch_on_read"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Ais_background\u0028\u0029",
+            "name": "is_background",
+            "summary": "Whether\u0020this\u0020request\u0020is\u0020cron\u0020or\u0020WP\u002DCLI,\u0020where\u0020latency\u0020does\u0020not\u0020matter.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_is_background"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aget_remote_manifest\u0028\u0029",
+            "name": "get_remote_manifest",
+            "summary": "Fetch\u0020and\u0020decode\u0020a\u0020remote\u0020manifest\u0020file.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_get_remote_manifest"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Acached_manifest\u0028\u0029",
+            "name": "cached_manifest",
+            "summary": "The\u0020cached\u0020manifest\u0020of\u0020a\u0020plugin,\u0020or\u0020null.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_cached_manifest"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aremember_failure\u0028\u0029",
+            "name": "remember_failure",
+            "summary": "Back\u0020off\u0020after\u0020a\u0020failed\u0020manifest\u0020fetch.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_remember_failure"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Avalidate_manifest\u0028\u0029",
+            "name": "validate_manifest",
+            "summary": "Structural\u0020check\u0020of\u0020a\u0020decoded\u0020manifest.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_validate_manifest"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Apackage_url\u0028\u0029",
+            "name": "package_url",
+            "summary": "The\u0020manifest\u0027s\u0020download\u0020URL,\u0020if\u0020it\u0020is\u0020a\u0020release\u0020asset\u0020of\u0020this\u0020very\u0020plugin.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_package_url"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aicons\u0028\u0029",
+            "name": "icons",
+            "summary": "Icon\u0020URLs\u0020from\u0020the\u0020manifest\u0020as\u0020an\u0020array\u0020\u0028core\u0020indexes\u0020it\u0020with\u0020\u005B\u005D\u0029.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_icons"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Adefault_profile_url\u0028\u0029",
             "name": "default_profile_url",
@@ -868,23 +1003,158 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Amanifest_url_or_default\u0028\u0029",
             "name": "manifest_url_or_default",
-            "summary": "Returns\u0020a\u0020manifest\u002Dsupplied\u0020URL\u0020if\u0020WordPress\u0020considers\u0020it\u0020a\u0020valid\nhttp\u0028s\u0029\u0020URL,\u0020otherwise\u0020the\u0020given\u0020default.",
+            "summary": "A\u0020manifest\u002Dsupplied\u0020URL\u0020if\u0020WordPress\u0020considers\u0020it\u0020a\u0020valid\u0020http\u0028s\u0029\u0020URL,\notherwise\u0020the\u0020given\u0020default.\u0020These\u0020end\u0020up\u0020as\u0020href\/src\u0020in\u0020the\u0020admin\u0027s\nbrowser,\u0020so\u0020a\u0020\u0060javascript\u003A\u0060\u0020or\u0020loopback\u0020URL\u0020must\u0020not\u0020pass.",
             "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_manifest_url_or_default"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aplugin_info\u0028\u0029",
+            "name": "plugin_info",
+            "summary": "Provide\u0020detailed\u0020plugin\u0020info\u0020in\u0020the\u0020\u201CView\u0020Details\u201D\u0020modal.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_plugin_info"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Acheck_update\u0028\u0029",
             "name": "check_update",
-            "summary": "Check\u0020for\u0020available\u0020plugin\u0020updates.",
+            "summary": "Inject\u0020update\u0020information\u0020for\u0020every\u0020family\u0020member.",
             "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_check_update"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aentry\u0028\u0029",
+            "name": "entry",
+            "summary": "Build\u0020one\u0020update\u0020entry.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_entry"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Astrip_packages\u0028\u0029",
+            "name": "strip_packages",
+            "summary": "Remove\u0020Creationell\u0020package\u0020URLs\u0020before\u0020the\u0020update\u0020transient\u0020is\u0020stored.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_strip_packages"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aclear_cache\u0028\u0029",
             "name": "clear_cache",
-            "summary": "Clear\u0020cached\u0020manifest\u0020after\u0020a\u0020successful\u0020update.",
+            "summary": "Clear\u0020cached\u0020manifests\u0020\u0028and\u0020their\u0020failure\u0020markers\u0029\u0020after\u0020an\u0020update.",
             "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_clear_cache"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aclaimed_slug\u0028\u0029",
+            "name": "claimed_slug",
+            "summary": "The\u0020slug\u0020an\u0020install\u0020by\u0020URL\u0020belongs\u0020to,\u0020\u0027\u0027\u0020when\u0020it\u0020is\u0020not\u0020ours,\u0020null\u0020when\nthe\u0020URL\u0020could\u0020not\u0020be\u0020examined.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_claimed_slug"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Averify_download_checksum\u0028\u0029",
             "name": "verify_download_checksum",
-            "summary": "Verify\u0020the\u0020package\u0020checksum\u0020and\u0020hand\u0020the\u0020verified\u0020file\u0020to\u0020the\u0020installer.",
+            "summary": "Verify\u0020download\u0020checksum\u0020before\u0020installation.",
             "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_verify_download_checksum"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Aruns_old_copy\u0028\u0029",
+            "name": "runs_old_copy",
+            "summary": "Whether\u0020a\u0020Creationell\u0020plugin\u0027s\u0020own\u0020pre\u002D2.0\u0020updater\u0020copy\u0020runs\u0020in\u0020this\u0020request\u003A\nthe\u0020plugin\u0020is\u0020loaded,\u0020not\u0020registered,\u0020and\u0020an\u0020updater\u0020file\u0020from\u0020its\u0020folder\nis\u0020loaded.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_runs_old_copy"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Ais_registered_file\u0028\u0029",
+            "name": "is_registered_file",
+            "summary": "Whether\u0020a\u0020plugin\u0020file\u0020belongs\u0020to\u0020a\u0020registered\u0020\u00282.0\u002B\u0029\u0020copy.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_is_registered_file"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Ainsecure_package_error\u0028\u0029",
+            "name": "insecure_package_error",
+            "summary": "Refusal\u0020of\u0020a\u0020package\u0020that\u0020is\u0020not\u0020served\u0020over\u0020https.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_insecure_package_error"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Arelease_not_current_error\u0028\u0029",
+            "name": "release_not_current_error",
+            "summary": "Refusal\u0020of\u0020an\u0020install\u0020by\u0020URL\u0020whose\u0020release\u0020tag\u0020is\u0020not\u0020the\u0020manifest\u0027s.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_release_not_current_error"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Amanifest_unavailable_error\u0028\u0029",
+            "name": "manifest_unavailable_error",
+            "summary": "Refusal\u0020when\u0020no\u0020manifest\u0020is\u0020at\u0020hand\u0020to\u0020verify\u0020against.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_manifest_unavailable_error"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Achecksum_error\u0028\u0029",
+            "name": "checksum_error",
+            "summary": "Checksum\u0020mismatch\u0020error.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_checksum_error"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003Alog\u0028\u0029",
+            "name": "log",
+            "summary": "Write\u0020a\u0020log\u0020line\u0020in\u0020WP_DEBUG\u0020mode.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#method_log"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AUPDATER_VERSION",
+            "name": "UPDATER_VERSION",
+            "summary": "Version\u0020of\u0020this\u0020updater\u0020implementation.\u0020Decides\u0020the\u0020leader\u0020election,\u0020so\u0020it\nmust\u0020be\u0020raised\u0020with\u0020every\u0020change\u0020to\u0020the\u0020family\u0020logic.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_UPDATER_VERSION"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AREGISTRY",
+            "name": "REGISTRY",
+            "summary": "Global\u0020registry\u0020shared\u0020by\u0020all\u0020copies\u0020\u0028each\u0020copy\u0020lives\u0020in\u0020its\u0020own\u0020namespace,\nso\u0020class\u0020statics\u0020are\u0020not\u0020shared\u0029.\u0020Entries\u0020are\u0020plain\u0020arrays\u0020with\u0020the\u0020scalar\nkeys\u0020v,\u0020id,\u0020file,\u0020slug,\u0020manifest,\u0020version.\u0020Later\u0020versions\u0020may\u0020add\u0020keys\u0020but\nmust\u0020never\u0020rename\u0020or\u0020retype\u0020these.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_REGISTRY"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003APLUGIN_URI_PATTERN",
+            "name": "PLUGIN_URI_PATTERN",
+            "summary": "A\u0020Creationell\u0020plugin\u0020is\u0020recognised\u0020by\u0020its\u0020Plugin\u0020URI\u0020together\u0020with\u0020the\ncanonical\u0020file\u0020\u003Cslug\u003E\/\u003Cslug\u003E.php.\u0020The\u0020\u0060\u007E\u0060\u0020delimiter\u0020matters\u003A\u0020none\u0020of\u0020these\npatterns\u0020may\u0020contain\u0020it.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_PLUGIN_URI_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003APLUGIN_URI_NEEDLE",
+            "name": "PLUGIN_URI_NEEDLE",
+            "summary": "Cheap\u0020pre\u002Dfilter\u0020for\u0020discovery\u003A\u0020a\u0020main\u0020file\u0020whose\u0020first\u0020HEADER_BYTES\u0020do\u0020not\ncontain\u0020this\u0020string\u0020cannot\u0020carry\u0020a\u0020matching\u0020Plugin\u0020URI,\u0020so\u0020its\u0020headers\u0020are\nnever\u0020parsed.\u0020get_plugin_data\u0028\u0029\u0020reads\u0020the\u0020same\u00208\u0020KiB\u0020window.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_PLUGIN_URI_NEEDLE"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AHEADER_BYTES",
+            "name": "HEADER_BYTES",
+            "summary": "Bytes\u0020of\u0020a\u0020main\u0020file\u0020that\u0020hold\u0020its\u0020headers\u0020\u0028as\u0020in\u0020get_file_data\u0028\u0029\u0029.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_HEADER_BYTES"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003APACKAGE_PATTERN",
+            "name": "PACKAGE_PATTERN",
+            "summary": "Release\u0020assets\u0020are\u0020published\u0020as\u0020\u003Cslug\u003E.zip\u0020on\u0020the\u0020plugin\u0027s\u0020own\u0020repository.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_PACKAGE_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003ARELEASE_PATH_PATTERN",
+            "name": "RELEASE_PATH_PATTERN",
+            "summary": "Path\u0020of\u0020a\u0020release\u0020asset\u0020of\u0020the\u0020organisation\u0020on\u0020github.com,\u0020lower\u002Dcased\u0020and\nrawurldecoded,\u0020as\u0020the\u0020install\u0020gate\u0020claims\u0020it\u003A\u0020a\u0020tagged\u0020or\u0020a\u0020\u0022latest\u0022\u0020asset.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_RELEASE_PATH_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AVERSION_TAG_PATTERN",
+            "name": "VERSION_TAG_PATTERN",
+            "summary": "A\u0020release\u0020tag\u0020that\u0020names\u0020a\u0020version\u003A\u0020\u0060v1.3.0\u0060\u0020or\u0020\u00601.3.0\u0060,\u0020lower\u002Dcased.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_VERSION_TAG_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AUPDATER_FILE_NAME",
+            "name": "UPDATER_FILE_NAME",
+            "summary": "File\u0020name\u0020of\u0020every\u0020earlier\u0020updater\u0020copy\u0020inside\u0020a\u0020Creationell\u0020plugin.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_UPDATER_FILE_NAME"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AASSET_PATTERN",
+            "name": "ASSET_PATTERN",
+            "summary": "File\u0020name\u0020of\u0020a\u0020release\u0020asset,\u0020lower\u002Dcased,\u0020as\u0020the\u0020install\u0020gate\u0020claims\u0020it.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_ASSET_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003ASLUG_PATTERN",
+            "name": "SLUG_PATTERN",
+            "summary": "Slug\u0020of\u0020a\u0020plugin,\u0020as\u0020used\u0020for\u0020folder\u0020and\u0020main\u0020file.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_SLUG_PATTERN"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AKNOWN_SLUGS",
+            "name": "KNOWN_SLUGS",
+            "summary": "Slugs\u0020whose\u0020release\u0020asset\u0020name\u0020is\u0020claimed\u0020by\u0020an\u0020install\u0020even\u0020when\u0020the\nplugin\u0020is\u0020neither\u0020installed\u0020nor\u0020registered\u0020\u0028a\u0020fresh\u0020install\u0020by\u0020URL\u0029.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_KNOWN_SLUGS"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AMANIFEST_URL_FORMAT",
+            "name": "MANIFEST_URL_FORMAT",
+            "summary": "Manifest\u0020location\u0020of\u0020a\u0020plugin\u003B\u0020registry\u0020entries\u0020must\u0020use\u0020exactly\u0020this.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_MANIFEST_URL_FORMAT"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AHOST_FAIL_KEY",
+            "name": "HOST_FAIL_KEY",
+            "summary": "Host\u002Dwide\u0020breaker\u003A\u0020one\u0020dead\u0020or\u0020slow\u0020github.io\u0020must\u0020not\u0020cost\u0020a\u0020timeout\u0020per\u0020plugin.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_HOST_FAIL_KEY"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AREAD_FETCH_BUDGET",
+            "name": "READ_FETCH_BUDGET",
+            "summary": "Uncached\u0020manifest\u0020fetches\u0020allowed\u0020per\u0020request\u0020while\u0020rendering\u0020update\u0020data.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_READ_FETCH_BUDGET"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003ASLOW_FETCH_SECONDS",
+            "name": "SLOW_FETCH_SECONDS",
+            "summary": "A\u0020successful\u0020fetch\u0020slower\u0020than\u0020this\u0020\u0028seconds\u0029\u0020also\u0020trips\u0020the\u0020host\u0020breaker.",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_SLOW_FETCH_SECONDS"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AMAX_MANIFEST_BYTES",
             "name": "MAX_MANIFEST_BYTES",
@@ -893,13 +1163,8 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AMANIFEST_JSON_DEPTH",
             "name": "MANIFEST_JSON_DEPTH",
-            "summary": "",
+            "summary": "Maximum\u0020nesting\u0020depth\u0020accepted\u0020from\u0020the\u0020manifest\u0020JSON.",
             "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_MANIFEST_JSON_DEPTH"
-        },                {
-            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003AFETCH_FAILURE_TTL",
-            "name": "FETCH_FAILURE_TTL",
-            "summary": "",
-            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#constant_FETCH_FAILURE_TTL"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024plugin_slug",
             "name": "plugin_slug",
@@ -921,15 +1186,30 @@ Search.appendIndex(
             "summary": "",
             "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_manifest_url"
         },                {
-            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024cache_key",
-            "name": "cache_key",
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024members_signature",
+            "name": "members_signature",
             "summary": "",
-            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_cache_key"
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_members_signature"
         },                {
-            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024cache_enabled",
-            "name": "cache_enabled",
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024leader_for_size",
+            "name": "leader_for_size",
             "summary": "",
-            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_cache_enabled"
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_leader_for_size"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024leader_id",
+            "name": "leader_id",
+            "summary": "",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_leader_id"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024read_fetches",
+            "name": "read_fetches",
+            "summary": "",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_read_fetches"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\GitUpdate\\CreaBootstrapBlocksGitPluginUpdater\u003A\u003A\u0024validated_urls",
+            "name": "validated_urls",
+            "summary": "",
+            "url": "classes/Creationell-BootstrapBlocks-GitUpdate-CreaBootstrapBlocksGitPluginUpdater.html#property_validated_urls"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\Previews",
             "name": "Previews",
@@ -1443,7 +1723,7 @@ Search.appendIndex(
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Migrate_Command",
             "name": "Migrate_Command",
-            "summary": "\u0060wp\u0020creabb\u0020migrate\u0060",
+            "summary": "Migrates\u0020\u0060areoi\/\u002A\u0060\u0020blocks\u0020of\u0020the\u0020old\u0020plugin\u0020to\u0020\u0060creabb\/\u002A\u0060\u0020and\u0020checks\u0020the\u0020result.",
             "url": "classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Migrate_Command\u003A\u003Ascan\u0028\u0029",
@@ -1606,6 +1886,11 @@ Search.appendIndex(
             "summary": "Summarises\u0020the\u0020leftovers\u0020\u0060verify\u0060\u0020found.",
             "url": "classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_verify_summary"
         },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Migration_Support\u003A\u003Averify_rows\u0028\u0029",
+            "name": "verify_rows",
+            "summary": "The\u0020per\u002Dsource\u0020table\u0020of\u0020\u0060migrate\u0020verify\u0020\u002D\u002Dformat\u003D\u003Cformat\u003E\u0060.",
+            "url": "classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_verify_rows"
+        },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Migration_Support\u003A\u003Arollback_decision\u0028\u0029",
             "name": "rollback_decision",
             "summary": "Decides\u0020whether\u0020a\u0020dump\u0020can\u0020be\u0020restored.",
@@ -1616,9 +1901,14 @@ Search.appendIndex(
             "summary": "How\u0020many\u0020carriers\u0020are\u0020loaded\u0020from\u0020the\u0020database\u0020at\u0020once.",
             "url": "classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#constant_CARRIER_BATCH"
         },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Migration_Support\u003A\u003AVERIFY_FIELDS",
+            "name": "VERIFY_FIELDS",
+            "summary": "The\u0020columns\u0020of\u0020the\u0020per\u002Dsource\u0020table\u0020of\u0020\u0060migrate\u0020verify\u0020\u002D\u002Dformat\u003D\u003Cformat\u003E\u0060.",
+            "url": "classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#constant_VERIFY_FIELDS"
+        },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Snapshot_Command",
             "name": "Snapshot_Command",
-            "summary": "\u0060wp\u0020creabb\u0020snapshot\u0060",
+            "summary": "Captures\u0020rendered\u0020pages\u0020before\u0020and\u0020after\u0020the\u0020migration\u0020and\u0020compares\u0020them.",
             "url": "classes/Creationell-BootstrapBlocks-CLI-Snapshot-Command.html"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Snapshot_Command\u003A\u003Aurls\u0028\u0029",
@@ -1891,6 +2181,11 @@ Search.appendIndex(
             "summary": "Renders\u0020the\u0020closing\u0020balance\u0020over\u0020all\u0020compared\u0020URLs.",
             "url": "classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_summary_line"
         },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Snapshot_Diff\u003A\u003Aurl_count\u0028\u0029",
+            "name": "url_count",
+            "summary": "Counts\u0020the\u0020compared\u0020URLs\u0020\u2014\u0020the\u0020survey\u0020report\u0020is\u0020not\u0020one.",
+            "url": "classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#method_url_count"
+        },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Snapshot_Diff\u003A\u003Atotals\u0028\u0029",
             "name": "totals",
             "summary": "Sums\u0020the\u0020tally\u0020over\u0020all\u0020reports.",
@@ -1920,6 +2215,11 @@ Search.appendIndex(
             "name": "HANDLE_REBUILD",
             "summary": "Handle\u0020under\u0020which\u0020THIS\u0020plugin\u0020prints\u0020its\u0020generated\u0020stylesheet.",
             "url": "classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_HANDLE_REBUILD"
+        },                {
+            "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Snapshot_Diff\u003A\u003ASURVEY_REPORT",
+            "name": "SURVEY_REPORT",
+            "summary": "Pseudo\u0020URL\u0020of\u0020the\u0020report\u0020that\u0020carries\u0020the\u0020survey\u0020over\u0020the\u0020whole\u0020stock.",
+            "url": "classes/Creationell-BootstrapBlocks-CLI-Snapshot-Diff.html#constant_SURVEY_REPORT"
         },                {
             "fqsen": "\\Creationell\\BootstrapBlocks\\CLI\\Snapshot_Diff\u003A\u003AINLINE_CSS_PATTERN",
             "name": "INLINE_CSS_PATTERN",

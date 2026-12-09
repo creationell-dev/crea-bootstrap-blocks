@@ -5,7 +5,7 @@ https://github.com/creationell-dev/crea-bootstrap-blocks<br />
 <strong>Description:</strong> Rückwärtskompatibler Ersatz für das
 stillgelegte Plugin All Bootstrap Blocks — dieselben Blöcke, dieselben
 Attribute, dasselbe Markup, gebaut auf Blockstudio.<br />
-<strong>Version:</strong> 1.0.5<br />
+<strong>Version:</strong> 1.1.0<br />
 <strong>Author:</strong> creationell® – die Werbeagentur <a
 href="mailto:marketing@creationell.de"
 class="email">marketing@creationell.de</a><br />
@@ -13,10 +13,10 @@ class="email">marketing@creationell.de</a><br />
 <strong>Contributors:</strong> creationell-dev, JPKCom<br />
 <strong>Tags:</strong> bootstrap, blocks, gutenberg, layout, grid<br />
 <strong>Requires at least:</strong> 6.9<br />
-<strong>Tested up to:</strong> 7.1<br />
+<strong>Tested up to:</strong> 7.2<br />
 <strong>Requires PHP:</strong> 8.3<br />
 <strong>Requires Plugins:</strong> blockstudio<br />
-<strong>Stable tag:</strong> 1.0.5<br />
+<strong>Stable tag:</strong> 1.1.0<br />
 <strong>License:</strong> GPL-2.0-or-later<br />
 <strong>License URI:</strong>
 https://www.gnu.org/licenses/gpl-2.0.html<br />
@@ -91,8 +91,12 @@ GPL-2.0-or-later, alle Funktionen dauerhaft aktiv</li>
 <li><strong>Self-Hosted-Updater</strong> (seit 1.0.4) — Updates
 erscheinen wie bei jedem anderen Plugin unter Dashboard →
 Aktualisierungen; jedes Paket wird vor der Installation gegen die
-SHA-256-Prüfsumme im Update-Manifest geprüft. Installationen mit 1.0.3
-oder älter brauchen einmal ein Update von Hand</li>
+SHA-256-Prüfsumme im Update-Manifest geprüft und nur über HTTPS geladen.
+Ein Updater bedient alle installierten Creationell-Plugins, auch
+inaktive, solange eines mit diesem Updater aktiv ist. Installationen mit
+1.0.3 oder älter brauchen einmal ein Update von Hand, es sei denn, auf
+derselben Website ist ein Creationell-Plugin mit Updater 2.0 aktiv
+(CreaCaptcha ab 1.3.0) — dann bietet dieses das Update an</li>
 </ul>
 <hr />
 <h2 id="installation">Installation</h2>
@@ -104,18 +108,18 @@ viel Arbeit.</strong> Lesen Sie zuerst diese Tabelle:</p>
 <col style="width: 50%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Ihre Ausgangslage</th>
 <th>Was zu tun ist</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><strong>Neue Seite</strong>, auf der noch nie Blöcke aus All
 Bootstrap Blocks standen</td>
 <td>Nur <strong>Teil A</strong>. Danach sind Sie fertig.</td>
 </tr>
-<tr class="even">
+<tr>
 <td><strong>Bestehende Seite</strong> mit
 <code>areoi/*</code>-Inhalten</td>
 <td><strong>Teil A und Teil B.</strong> Teil A allein genügt nicht —
@@ -375,6 +379,82 @@ denselben Cache-Zustand haben.</p>
 <code>--skip-revisions</code> lässt sie stehen; dann braucht auch die
 Nachkontrolle das Flag:
 <code>wp creabb migrate verify --skip-revisions</code>.</p>
+<p><strong>Wie kommen Updates, und was prüft der Updater?</strong> Neue
+Versionen erscheinen unter Dashboard → Aktualisierungen wie bei jedem
+anderen Plugin. Der eingebaute Updater liest das Update-Manifest des
+öffentlichen Repos und installiert nur ein ZIP, dessen SHA-256-Prüfsumme
+zum Manifest passt. Fehlt die Prüfsumme, ist das Manifest nicht
+erreichbar oder kommt das Paket nicht über HTTPS, bricht das Update ab,
+statt ungeprüft zu installieren.</p>
+<ul>
+<li><strong>Ein Updater für alle Creationell-Plugins.</strong> Jedes
+Creationell-Plugin bringt dieselbe Updater-Kopie mit. Die neueste
+geladene Kopie übernimmt die Updates aller installierten
+Creationell-Plugins — auch inaktiver, deren eigener Code gar nicht
+läuft, und aktiver, die ohne eigenen Updater ausgeliefert wurden
+(CreaBootstrapBlocks 1.0.0 bis 1.0.3). Das setzt voraus, dass mindestens
+ein Creationell-Plugin mit diesem Updater aktiv ist; sind alle
+deaktiviert, läuft kein Updater, und es wird nichts angeboten. Erkannt
+wird ein Creationell-Plugin an seiner Plugin-URI
+<code>https://github.com/creationell-dev/&lt;slug&gt;</code> im Ordner
+<code>&lt;slug&gt;/&lt;slug&gt;.php</code>.</li>
+<li><strong>Auch ohne Blockstudio.</strong> Der Updater startet
+unabhängig von der Umgebungsprüfung; eine Installation, auf der
+Blockstudio fehlt oder zu alt ist, bekommt ein Update genauso
+angeboten.</li>
+<li><strong>Arbeitskopien bleiben unberührt.</strong> Ein Plugin in
+einem Git-, SVN-, Mercurial- oder Bazaar-Checkout (auch Git-Worktree)
+bekommt die neue Version angezeigt, aber kein Ein-Klick-Update — es
+würde den Arbeitsstand ersetzen. Es zählt nur der Plugin-Ordner selbst:
+Liegt <code>wp-content</code> oder die ganze Website in einem
+Git-Repository, werden die Plugins normal aktualisiert. Ein aktives
+Plugin in einem umbenannten Ordner (z. B.
+<code>crea-bootstrap-blocks-main</code>) bekommt ebenfalls die neue
+Version angezeigt, aber kein Ein-Klick-Update; ein inaktives in einem
+umbenannten Ordner wird nicht erkannt und zeigt kein Update.</li>
+<li><strong>Installation per URL.</strong>
+<code>wp plugin install &lt;url&gt;</code> wird ebenfalls gegen das
+Manifest geprüft, wenn die URL ein Release-Asset von
+<code>github.com/creationell-dev</code> ist oder die Datei
+<code>crea-bootstrap-blocks.zip</code> bzw.
+<code>creationell-captcha.zip</code> heißt — vorausgesetzt, ein
+Creationell-Plugin mit diesem Updater ist aktiv. Geprüft wird gegen ein
+frisch geladenes Manifest, und das nennt die Prüfsumme genau einer
+Version: Per URL lässt sich nur die aktuelle Version installieren. Eine
+Release-URL einer anderen Version (etwa für einen Rollback) wird mit
+einer eigenen Meldung abgelehnt, die die aktuelle Version nennt. Eine
+ältere Version wird als ZIP über <em>Plugins → Installieren → Plugin
+hochladen</em> oder als lokale Datei
+(<code>wp plugin install ./crea-bootstrap-blocks.zip --force</code>)
+eingespielt — ein hochgeladenes oder lokales ZIP wird
+<strong>nicht</strong> gegen das Manifest geprüft; die Prüfsumme vorher
+selbst mit der Datei <code>crea-bootstrap-blocks.zip.sha256</code> des
+Releases vergleichen.</li>
+<li><strong>Schonende Abrufe.</strong> Manifeste werden etwa einen Tag
+zwischengespeichert (auf Multisite einmal fürs ganze Netzwerk) und beim
+Anzeigen von Update-Daten nur für Benutzer mit dem Recht
+<code>update_plugins</code>, per Cron oder WP-CLI abgerufen — höchstens
+fünf ungecachte pro Seitenaufruf. Ist der Manifest-Host gestört oder
+langsam, pausieren diese Abrufe für alle Creationell-Plugins 15 Minuten.
+Ist der Abruf eines Plugins fehlgeschlagen, wird dessen Manifest beim
+Anzeigen eine Stunde lang nicht erneut geladen. Ein angeklicktes Update,
+eine Installation per URL und „Details ansehen” versuchen es in beiden
+Fällen trotzdem.</li>
+<li><strong>Multisite.</strong> Mindestens ein Creationell-Plugin mit
+diesem Updater muss netzwerkweit oder auf der Hauptseite aktiv sein; ein
+nur auf einer Unterseite aktives Plugin kann keine Updates anbieten
+(installiert wird dann auch nichts Ungeprüftes).</li>
+<li><strong>Deinstallation.</strong> Beim Löschen des Plugins entfernt
+<code>uninstall.php</code> Manifest-Cache, Fehlermarke und Sperre des
+Updaters. Die mit den anderen Creationell-Plugins geteilte Host-Sperre
+(höchstens 15 Minuten gültig) wird nur gelöscht, wenn kein anderes
+Creationell-Plugin mehr installiert ist. Wird ein anderes
+Creationell-Plugin gelöscht, entfernt der Updater dessen Manifest-Cache,
+Fehlermarke und Sperre ebenfalls — auch für ein Plugin, das keinen
+eigenen Updater dieser Fassung mitbringt und dessen Deinstallation diese
+Einträge deshalb nicht kennt (etwa CreaBootstrapBlocks bis 1.0.5); die
+Host-Sperre bleibt.</li>
+</ul>
 <p><strong>Was ist mit FSE-Templates im Theme?</strong>
 <code>templates/*.html</code> und <code>parts/*.html</code> liegen als
 Dateien im Theme, nicht in der Datenbank — die Migration fasst sie nicht
@@ -393,49 +473,272 @@ vorbelegen und haben dann Vorrang vor der Backend-Einstellung.</p>
 <col style="width: 33%" />
 </colgroup>
 <thead>
-<tr class="header">
+<tr>
 <th>Konstante</th>
 <th>Standardwert</th>
 <th>Zweck</th>
 </tr>
 </thead>
 <tbody>
-<tr class="odd">
+<tr>
 <td><code>CREA_BOOTSTRAP_BLOCKS_VERSION</code></td>
-<td><code>1.0.5</code></td>
+<td><code>1.1.0</code></td>
 <td>Aktuelle Plugin-Version</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>CREA_BOOTSTRAP_BLOCKS_LEGACY_CLASSES</code></td>
 <td><code>true</code></td>
 <td>Gibt zusätzlich zu <code>creabb-*</code> auch die alten
 <code>areoi-*</code>-Klassen aus. Darf dauerhaft <code>true</code>
 bleiben</td>
 </tr>
-<tr class="odd">
+<tr>
 <td><code>CREA_BOOTSTRAP_BLOCKS_LEGACY_BLOCKS</code></td>
 <td><code>true</code></td>
 <td>Registriert zu jedem Block ein ausgeblendetes
 <code>areoi/*</code>-Gegenstück</td>
 </tr>
-<tr class="even">
+<tr>
 <td><code>CREA_BOOTSTRAP_BLOCKS_DEBUG</code></td>
 <td><code>false</code></td>
 <td>Schaltet die Protokollierung des Plugins frei</td>
 </tr>
 </tbody>
 </table>
+<h3 id="wp-cli">WP-CLI</h3>
+<p>Getestet mit <strong>WP-CLI 3.0.1</strong>. Keines der Kommandos
+<code>wp creabb …</code> nutzt eine Schnittstelle, die WP-CLI 3 entfernt
+oder geändert hat. Drei Dinge sollten Sie trotzdem kennen:</p>
+<ul>
+<li><strong>WP-CLI 3 kürzt lange Werte in Tabellen.</strong> In
+<code>--format=table</code> und <code>--format=csv</code> wird jeder
+Wert, der länger als 2.048 Bytes ist, abgeschnitten und mit
+<code>...</code> beendet. <code>--format=json</code> (und
+<code>yaml</code>) zeigt ihn vollständig. Betroffen ist vor allem
+<code>wp creabb doctor</code>: Eine Meldung, die jeden betroffenen Block
+oder jede betroffene Datei aufzählt, kann so lang werden. Lesen Sie sie
+dann mit <code>wp creabb doctor --format=json</code>.</li>
+<li><strong><code>wp creabb migrate verify --format=&lt;format&gt;</code></strong>
+gibt zusätzlich eine Tabelle je Fundstelle aus (Spalten
+<code>source</code> und <code>areoi_left</code>, auch Fundstellen mit
+0). Erlaubt sind <code>table</code>, <code>csv</code>, <code>json</code>
+und <code>yaml</code>. Mit <code>table</code> kommt die Tabelle zu den
+gewohnten Zeilen hinzu; mit <code>csv</code>, <code>json</code> oder
+<code>yaml</code> steht auf stdout nur die Tabelle, ein Rest wird als
+Warnung auf stderr gemeldet. Das Urteil ist in jedem Format der
+Exit-Code: 0 sauber, 1 Rest. Ohne <code>--format</code> bleibt die
+Ausgabe wie bisher. Bis 1.0.5 wurde die Option angenommen und
+ignoriert.</li>
+<li><strong>Ohne Terminal endet eine Rückfrage still mit Exit
+0.</strong> <code>cleanup --legacy-options</code> und
+<code>migrate rollback</code> fragen vor dem Schreiben nach. Läuft das
+Kommando ohne Terminal — in einem Skript, per Cronjob, über SSH ohne
+Eingabe —, bekommt die Rückfrage keine Antwort; WP-CLI beendet den Lauf
+dann <strong>mit Exit 0, ohne etwas zu tun</strong>. Das gilt für 2.12
+wie für 3.x. In Skripten deshalb immer <code>--yes</code> angeben und
+das Ergebnis nachprüfen (<code>wp creabb migrate verify</code>), statt
+sich auf den Exit-Code zu verlassen.</li>
+</ul>
+<h3 id="abilities-api">Abilities API</h3>
+<p>Das Plugin meldet sechs <strong>ausschließlich lesende</strong>
+Fähigkeiten in der Kategorie <code>crea-bootstrap-blocks</code> an:
+<code>list-blocks</code>, <code>get-block-schema</code>,
+<code>build-block-markup</code>, <code>validate-block-markup</code>,
+<code>get-docs</code> und <code>diagnose</code> (jeweils mit dem Präfix
+<code>crea-bootstrap-blocks/</code>). Keine davon schreibt; Migration,
+Rollback und jeder Schreibzugriff bleiben bei der WP-CLI.</p>
+<ul>
+<li><strong>Berechtigung.</strong> <code>diagnose</code> verlangt
+<code>manage_options</code>, die übrigen fünf <code>edit_posts</code>.
+Ab WordPress 7.2 steht die Fähigkeit zusätzlich als
+<code>required_capabilities</code> an der Ability, sodass Clients sie
+vor dem Aufruf sehen; auf 6.9 bis 7.1 prüft allein der
+<code>permission_callback</code> — mit demselben Ergebnis.</li>
+<li><strong>REST.</strong> Alle sechs sind unter
+<code>wp-abilities/v1</code> erreichbar und werden per GET aufgerufen.
+<code>list-blocks</code> und <code>diagnose</code> brauchen keine
+Eingabe; ein Aufruf ohne Parameter ist gültig.</li>
+<li><strong>MCP.</strong> Alle sechs tragen
+<code>meta.mcp.public = true</code> und werden damit über den MCP
+Adapter an KI-Clients angeboten — Auffinden <strong>und</strong>
+Ausführen, jeweils mit der Berechtigung des angemeldeten Benutzers.</li>
+<li><strong>Fehler.</strong> Bricht eine Fähigkeit intern ab, antwortet
+sie mit dem Fehlercode <code>crea_bootstrap_blocks_ability_failed</code>
+(HTTP 500) und einer Meldung ohne Einzelheiten; Ursache und Fundstelle
+landen bei eingeschaltetem <code>CREA_BOOTSTRAP_BLOCKS_DEBUG</code> im
+Protokoll. Dort steht auch, wenn eine Ability oder die Kategorie nicht
+angemeldet werden konnte.</li>
+</ul>
+<p><strong>MCP abschalten.</strong> Der Filter
+<code>crea_bootstrap_blocks_ability_mcp_public</code> entscheidet je
+Fähigkeit. Er bekommt den Vorgabewert <code>true</code> und den
+vollständigen Namen; nur ein echtes <code>true</code> gibt frei, jeder
+andere Rückgabewert hält die Fähigkeit für MCP geschlossen. REST und PHP
+bleiben davon unberührt.</p>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode php"><code class="sourceCode php"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co">// Alle sechs Fähigkeiten für MCP sperren:</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>add_filter( <span class="st">&#39;crea_bootstrap_blocks_ability_mcp_public&#39;</span><span class="ot">,</span> <span class="st">&#39;__return_false&#39;</span> )<span class="ot">;</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="co">// Nur die Diagnose sperren:</span></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>add_filter(</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>    <span class="st">&#39;crea_bootstrap_blocks_ability_mcp_public&#39;</span><span class="ot">,</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>    <span class="kw">static</span> <span class="kw">fn</span> ( <span class="dt">bool</span> <span class="va">$public</span><span class="ot">,</span> <span class="dt">string</span> <span class="va">$name</span> )<span class="ot">:</span> <span class="dt">bool</span> =&gt; <span class="st">&#39;crea-bootstrap-blocks/diagnose&#39;</span> <span class="op">===</span> <span class="va">$name</span> <span class="ot">?</span> <span class="kw">false</span> <span class="ot">:</span> <span class="va">$public</span><span class="ot">,</span></span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>    <span class="dv">10</span><span class="ot">,</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>    <span class="dv">2</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>)<span class="ot">;</span></span></code></pre></div>
+<p>Der Filter muss vor <code>wp_abilities_api_init</code> hängen, also
+in einem Plugin oder Must-Use-Plugin, nicht erst in einem Template.</p>
 <h3 id="mitgelieferte-fremdbestandteile">Mitgelieferte
 Fremdbestandteile</h3>
-<p>Unter <code>assets/vendor/bootstrap/</code> liegen Bootstrap und
-Bootstrap Icons, beide unter der MIT-Lizenz und damit mit
+<p>Unter <code>assets/vendor/bootstrap/</code> liegen Bootstrap 5.3.8
+und Bootstrap Icons 1.13.1, beide unter der MIT-Lizenz und damit mit
 GPL-2.0-or-later verträglich. Die Lizenztexte, die Bezugsquellen
 (<code>UPSTREAM.txt</code>) und die Prüfsummen jeder ausgelieferten
 Datei (<code>CHECKSUMS.txt</code>) liegen daneben. CSS und JavaScript
 stammen zwingend aus derselben Bootstrap-Version.</p>
 <hr />
 <h2 id="changelog">Changelog</h2>
-<h3 id="section">1.0.5</h3>
+<h3 id="section">1.1.0</h3>
+<p><strong>Tested with WordPress 7.2.</strong> The self-hosted updater
+moves to version 2.0.0, the abilities get the WordPress 7.2 capability
+declaration and are offered to AI clients through the MCP Adapter, and
+the WP-CLI commands are checked against WP-CLI 3.</p>
+<p><strong>Updater 2.0.0 — one updater for every Creationell
+plugin</strong></p>
+<ul>
+<li>The updater is now shared with the other Creationell plugins
+(CreaCaptcha). The newest copy that is loaded serves updates for all
+installed Creationell plugins, <strong>including inactive ones</strong>
+in their <code>&lt;slug&gt;/</code> folder, as long as at least one
+Creationell plugin with updater 2.0 is active. It also serves an active
+Creationell plugin that was released without an updater
+(CreaBootstrapBlocks 1.0.0 to 1.0.3).</li>
+<li>Installations that are a version-control checkout or sit, active, in
+a renamed folder are frozen: WordPress still shows the new version, but
+no package is offered, so nothing is overwritten. An inactive copy in a
+renamed folder is not recognised.</li>
+<li>Every package must come over HTTPS and match the SHA-256 checksum in
+the manifest. This now also applies when a release package of a
+Creationell plugin is installed from its URL, for example with
+<code>wp plugin install &lt;url&gt;</code>, while a Creationell plugin
+with this updater is active. Such an install is checked against a
+freshly fetched manifest, which carries the checksum of the current
+release only: by URL, only the current release can be installed. A
+release URL of another version (a rollback, for example) is refused with
+its own message. A ZIP uploaded under Plugins → Add New → Upload Plugin
+or installed from a local file is not checked against the manifest.</li>
+<li>If the manifest host fails or is slow, display fetches pause for 15
+minutes for all Creationell plugins; after a failed fetch, that plugin’s
+manifest is not fetched again for display for an hour. A clicked update,
+an install by URL and “View details” try again in both cases.</li>
+<li>Six hooks instead of four. The cache uses new keys; the old
+<code>crea_bootstrap_blocks_git_update_*</code> entries are no longer
+read and expire within a day. Uninstalling the plugin removes both the
+old and the new entries, also when several plugins are uninstalled in
+one request.</li>
+<li>Closed a gap: <code>wp plugin uninstall --deactivate</code> in one
+call no longer writes the update cache back after it was deleted.</li>
+<li>Deleting another Creationell plugin also removes its update cache,
+failure marker and fetch lock, even when that plugin brings no updater
+2.0 of its own (for example CreaBootstrapBlocks up to 1.0.5). The shared
+host breaker stays.</li>
+</ul>
+<p><strong>Abilities API</strong></p>
+<ul>
+<li>On WordPress 7.2 every ability also declares its capability as
+<code>required_capabilities</code>: <code>manage_options</code> for
+<code>diagnose</code>, <code>edit_posts</code> for the other five. On
+6.9 to 7.1 nothing changes; the permission check gives the same result
+as before.</li>
+<li>All six abilities are offered to AI clients through the MCP Adapter
+(<code>meta.mcp.public</code>). The new filter
+<code>crea_bootstrap_blocks_ability_mcp_public</code> switches this off
+per ability or for all of them; only a strict <code>true</code> keeps an
+ability exposed. REST and PHP access are unchanged. The README section
+“Abilities API” has the recipe.</li>
+<li><code>list-blocks</code> and <code>diagnose</code> can be called
+without any input. Before, a call without input was rejected by the
+input validation.</li>
+<li>An error inside an ability no longer ends in a fatal error on
+WordPress 6.9. On 7.0 and later, WordPress already caught it, but
+answered with <code>ability_callback_exception</code> and passed the
+internal exception message to the caller. On every version the ability
+now answers with the error
+<code>crea_bootstrap_blocks_ability_failed</code> (HTTP 500) and a
+generic message; the details go to the log when
+<code>CREA_BOOTSTRAP_BLOCKS_DEBUG</code> is on.</li>
+<li>A failed registration of an ability or of the category is logged as
+well.</li>
+</ul>
+<p><strong>WP-CLI</strong></p>
+<ul>
+<li>Tested with WP-CLI 3.0.1.</li>
+<li><code>wp creabb migrate verify --format=&lt;format&gt;</code> now
+does what its help always said: it prints a table with one row per
+source (<code>source</code>, <code>areoi_left</code>) in
+<code>table</code>, <code>csv</code>, <code>json</code> or
+<code>yaml</code>. With <code>csv</code>, <code>json</code> and
+<code>yaml</code> only the data goes to stdout; the exit code stays the
+verdict. Without <code>--format</code> the output is unchanged. Other
+values are rejected by WP-CLI before the command runs.</li>
+<li><code>wp creabb migrate scan --format=json|csv|yaml</code> on a site
+without any <code>areoi/*</code> or <code>creabb/*</code> block now
+prints the empty data (<code>[]</code> in <code>json</code>) instead of
+a success line, so <code>--format=json &gt; file.json</code> always
+writes JSON. <code>table</code> keeps the success line.</li>
+<li><code>wp creabb snapshot urls --out</code> and
+<code>wp creabb snapshot create</code> say “1 URL” instead of “1 URLs”,
+in English and German.</li>
+<li><code>wp creabb snapshot diff</code> counted its stock-wide section
+<code>(Bestand)</code> as a URL: the summary line and the
+<code>urls</code> value of <code>--format=json</code> were one too high.
+Both now count compared URLs only, and a run that compared no URL ends
+with exit code 2 again. Its help explains the expected deviations and
+the exit codes itself.</li>
+<li>German translation: the <code>wp creabb doctor</code> warning about
+a backup directory served by the web server showed a garbled dash (“â”)
+instead of “—”.</li>
+<li>Every message that counts something picks the singular or plural
+form by its number, in English and German (“1 legacy option removed”, “1
+carrier rewritten”), instead of a fixed plural or “(s)”. This covers
+<code>cleanup</code>, <code>doctor</code>, <code>migrate</code> and
+<code>snapshot</code>, and the untranslated German findings of
+<code>snapshot diff</code>.</li>
+<li><code>wp help creabb …</code> shows no internal developer notes and
+no German paragraphs any more: the help of every <code>wp creabb</code>
+command is English, and <code>wp creabb migrate</code> and
+<code>wp creabb snapshot</code> have a real short description. Options
+and behaviour are unchanged.</li>
+<li>German texts use umlauts and ß instead of “ae”, “oe”, “ue” and “ss”
+(“Größe” instead of “Groesse”): both translations, the untranslated
+findings of <code>migrate</code> and <code>snapshot diff</code>, and the
+agent documentation under <code>llm/</code>.</li>
+<li>The help of <code>wp creabb doctor --format</code> explains that
+WP-CLI 3 cuts values longer than 2,048 bytes in <code>table</code> and
+<code>csv</code>; <code>json</code> and <code>yaml</code> print them
+complete.</li>
+<li>For development: the translation build runs under WP-CLI 3 (and
+refuses other major versions before writing anything), and the WP-CLI
+stubs for static analysis are at 3.0.</li>
+</ul>
+<p><strong>Release and maintenance</strong></p>
+<ul>
+<li>The workflow that builds the public release uses current, pinned
+action versions and phpDocumentor 3.10.0. Its fallback values for
+“Tested up to” and “Tags” now match this README.</li>
+<li>CI also runs on every push to <code>main</code>. Dependabot also
+watches the Composer dependencies; those updates are merged by hand
+after a local check.</li>
+<li>The release sync checks its access token before it starts, so an
+expired token stops the run at once instead of after the build.</li>
+<li>Code comments in the shipped files no longer name internal developer
+documents, by file name or by title; where a comment relied on one of
+their rules, it now states the rule. The README names the bundled
+Bootstrap and Bootstrap Icons versions.</li>
+<li>No change to blocks, attributes, class names, markup, generated CSS
+or settings. Updating from 1.0.5 changes nothing on existing pages.</li>
+</ul>
+<h3 id="section-1">1.0.5</h3>
 <ul>
 <li>The plugin banners are included. Up to 1.0.4 the update manifest
 pointed at two banner images that were never published, so the “View
@@ -443,7 +746,7 @@ details” dialog showed an empty header.</li>
 <li>No change to blocks, attributes, class names, markup, settings or
 the updater.</li>
 </ul>
-<h3 id="section-1">1.0.4</h3>
+<h3 id="section-2">1.0.4</h3>
 <p><strong>Updates are delivered automatically from now on.</strong>
 Versions 1.0.0 to 1.0.3 contain no updater: the update manifest was
 published with every release, but nothing in the plugin read it, so
@@ -470,7 +773,7 @@ offer a package from there under the same name.</li>
 <li>No change to blocks, attributes, class names, markup or
 settings.</li>
 </ul>
-<h3 id="section-2">1.0.3</h3>
+<h3 id="section-3">1.0.3</h3>
 <p>Right-to-left pages (Arabic, Persian, Hebrew) mirror two more
 things.</p>
 <ul>
@@ -511,7 +814,7 @@ heading, are left alone.</li>
 the two added <code>aria-label</code> attributes as an expected
 deviation (<code>aria-name-added</code>).</li>
 </ul>
-<h3 id="section-3">1.0.2</h3>
+<h3 id="section-4">1.0.2</h3>
 <p>Maintenance release. Fixes a failing stylesheet request in the block
 editor.</p>
 <ul>
@@ -529,7 +832,7 @@ suite.</li>
 <li>No change to blocks, attributes, class names, markup or generated
 CSS. Updating from 1.0.1 changes nothing on existing pages.</li>
 </ul>
-<h3 id="section-4">1.0.1</h3>
+<h3 id="section-5">1.0.1</h3>
 <p>Wartungsfassung. Der erste echte Migrationslauf auf einer
 Bestandsinstanz hat zwei Dinge gefunden — eines davon
 sicherheitsrelevant.</p>
@@ -566,7 +869,7 @@ und <code>--yes</code> bei <code>cleanup</code> und
 <li>Keine Änderung an Blöcken, Attributen, Markup oder erzeugtem CSS.
 Ein Update von 1.0.0 ändert an bestehenden Seiten nichts.</li>
 </ul>
-<h3 id="section-5">1.0.0</h3>
+<h3 id="section-6">1.0.0</h3>
 <p>Erste veröffentlichte Fassung. (Eine Version 0.1.0 ist nie
 ausgeliefert worden; ihr Changelog-Eintrag ist hier aufgegangen.)</p>
 <ul>

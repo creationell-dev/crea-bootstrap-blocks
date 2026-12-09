@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -134,7 +137,7 @@
 
     </aside>
 
-            <p class="phpdocumentor-summary">`wp creabb migrate`</p>
+            <p class="phpdocumentor-summary">Migrates `areoi/*` blocks of the old plugin to `creabb/*` and checks the result.</p>
 
 
 
@@ -275,7 +278,7 @@
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">643</span>
+    <span class="phpdocumentor-element-found-in__line">719</span>
 
     </aside>
 
@@ -288,9 +291,8 @@
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>DER NOTAUSGANG. Er spielt eine ganze Datenbank ein und wird deshalb
-ausdruecklich bestaetigt; <code class="prettyprint">--yes</code> ueberspringt die Rueckfrage nur, wenn
-jemand das ausdruecklich will.</p>
+        <section class="phpdocumentor-description"><p>This imports a whole database and overwrites the current one, so it
+asks for confirmation first. <code class="prettyprint">--yes</code> skips the question.</p>
 <h2>OPTIONS</h2>
 <p>--from=<path>
 : The dump to restore, gzipped or plain.</p>
@@ -324,22 +326,21 @@ jemand das ausdruecklich will.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_rollback_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html#method_rollback#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html#method_rollback_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">when</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
-                                                                                
-                                                 <section class="phpdocumentor-description"><p>after_wp_load</p>
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">when</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>after_wp_load</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -359,7 +360,7 @@ jemand das ausdruecklich will.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">159</span>
+    <span class="phpdocumentor-element-found-in__line">172</span>
 
     </aside>
 
@@ -412,22 +413,21 @@ wp creabb migrate run --backup=/var/backups/dump.sql.gz
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_run_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html#method_run#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html#method_run_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">when</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
-                                                                                
-                                                 <section class="phpdocumentor-description"><p>after_wp_load</p>
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">when</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>after_wp_load</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -447,7 +447,7 @@ wp creabb migrate run --backup=/var/backups/dump.sql.gz
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">66</span>
+    <span class="phpdocumentor-element-found-in__line">68</span>
 
     </aside>
 
@@ -464,13 +464,15 @@ wp creabb migrate run --backup=/var/backups/dump.sql.gz
 <p>[--skip-revisions]
 : Leave <code class="prettyprint">post_type = revision</code> out. Revisions are scanned by default.</p>
 <p>[--format=<format>]
-: Output format (table, json, yaml, csv). Default: table.</p>
+: Output format (table, json, yaml, csv). Default: table. <code class="prettyprint">json</code>,
+<code class="prettyprint">yaml</code> and <code class="prettyprint">csv</code> print nothing but the data on stdout, an empty list
+included when no block is found.</p>
 <p>[--by=<grouping>]
 : <code class="prettyprint">source</code> (default) prints one row per source, namespace and block type,
 <code class="prettyprint">carrier</code> prints one row per post, meta row or option.</p>
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creabb migrate scan
-wp creabb migrate scan --format=json &gt; vor-migration.json
+wp creabb migrate scan --format=json &gt; before-migration.json
 </code></pre>
 </section>
 
@@ -497,22 +499,21 @@ wp creabb migrate scan --format=json &gt; vor-migration.json
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_scan_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html#method_scan#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html#method_scan_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">when</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
-                                                                                
-                                                 <section class="phpdocumentor-description"><p>after_wp_load</p>
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">when</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>after_wp_load</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -532,7 +533,7 @@ wp creabb migrate scan --format=json &gt; vor-migration.json
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">560</span>
+    <span class="phpdocumentor-element-found-in__line">615</span>
 
     </aside>
 
@@ -545,19 +546,33 @@ wp creabb migrate scan --format=json &gt; vor-migration.json
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><h2>OPTIONS</h2>
+        <section class="phpdocumentor-description"><p>Opening and closing block delimiters both count: a stray
+<code class="prettyprint">&lt;!-- /wp:areoi/… --&gt;</code> is a leftover and fails the check, even when no
+opening delimiter is left.</p>
+<h2>OPTIONS</h2>
 <p>[--skip-revisions]
 : Leave <code class="prettyprint">post_type = revision</code> out of the check. Revisions are checked by
 default — a revision is a source like any other. Pass this only when the
 run was started with <code class="prettyprint">--skip-revisions</code> as well.</p>
-<p>[--format=<format>]
-: Output format for the per-source table.</p>
+<h2>[--format=<format>]
+: Format of the per-source table: table, csv, json or yaml.
+Without it, only the summary line is printed. The table has
+the columns <code class="prettyprint">source</code> and <code class="prettyprint">areoi_left</code>. <code class="prettyprint">table</code> adds it to the usual
+lines; <code class="prettyprint">csv</code>, <code class="prettyprint">json</code> and <code class="prettyprint">yaml</code> print nothing but the data on stdout,
+and the summary of a leftover goes to stderr as a warning. The exit
+code is the verdict in every format: 0 clean, 1 leftover.</h2>
+<p>options:</p>
+<ul>
+<li>table</li>
+<li>csv</li>
+<li>json</li>
+<li>yaml</li>
+</ul>
+<hr />
 <h2>EXAMPLES</h2>
 <pre class="prettyprint"><code class="prettyprint">wp creabb migrate verify
+wp creabb migrate verify --format=json &gt; after-migration.json
 </code></pre>
-<p>Gezaehlt werden OEFFNENDE UND SCHLIESSENDE Begrenzer (05-migration.md):
-Ein verwaister <code class="prettyprint">&lt;!-- /wp:areoi/… --&gt;</code> ist ein Treffer und sperrt die
-Abnahme, auch wenn kein einziger oeffnender Begrenzer mehr dasteht.</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -583,22 +598,21 @@ Abnahme, auch wenn kein einziger oeffnender Begrenzer mehr dasteht.</p>
             </dl>
 
     
-    <h5 class="phpdocumentor-tag-list__heading" id="tags">
+    <h5 class="phpdocumentor-tag-list__heading" id="method_verify_tags">
         Tags
-        <a href="classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html#method_verify#tags" class="headerlink"><i class="fas fa-link"></i></a>
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Migrate-Command.html#method_verify_tags" class="headerlink"><i class="fas fa-link"></i></a>
 
     </h5>
     <dl class="phpdocumentor-tag-list">
-                                    <dt class="phpdocumentor-tag-list__entry">
-                    <span class="phpdocumentor-tag__name">when</span>
-                </dt>
-                <dd class="phpdocumentor-tag-list__definition">
-                                                                                
-                                                 <section class="phpdocumentor-description"><p>after_wp_load</p>
+                    <dt class="phpdocumentor-tag-list__entry">
+                <span class="phpdocumentor-tag__name">when</span>
+            </dt>
+                            <dd class="phpdocumentor-tag-list__definition">
+                                                                                                            <section class="phpdocumentor-description"><p>after_wp_load</p>
 </section>
 
                                     </dd>
-                                            </dl>
+                        </dl>
 
         
     
@@ -618,7 +632,7 @@ Abnahme, auch wenn kein einziger oeffnender Begrenzer mehr dasteht.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1023</span>
+    <span class="phpdocumentor-element-found-in__line">1094</span>
 
     </aside>
 
@@ -673,7 +687,7 @@ einem Dump aus — beantwortet der Anfang.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">797</span>
+    <span class="phpdocumentor-element-found-in__line">868</span>
 
     </aside>
 
@@ -717,7 +731,7 @@ tut, waere schlimmer als gar keiner.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1049</span>
+    <span class="phpdocumentor-element-found-in__line">1120</span>
 
     </aside>
 
@@ -776,7 +790,7 @@ Backup faellt sonst erst auf, wenn es gebraucht wird.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1337</span>
+    <span class="phpdocumentor-element-found-in__line">1408</span>
 
     </aside>
 
@@ -832,7 +846,7 @@ Backup faellt sonst erst auf, wenn es gebraucht wird.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1279</span>
+    <span class="phpdocumentor-element-found-in__line">1350</span>
 
     </aside>
 
@@ -897,7 +911,7 @@ sich jeden alten Wert, um ihn im Fehlerfall von Hand zurueckzuschreiben.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1192</span>
+    <span class="phpdocumentor-element-found-in__line">1263</span>
 
     </aside>
 
@@ -911,7 +925,7 @@ sich jeden alten Wert, um ihn im Fehlerfall von Hand zurueckzuschreiben.</p>
         </div>
     
         <section class="phpdocumentor-description"><p>KEIN ROHES UPDATE AUF meta_value. Ein Metawert kann serialisiert sein —
-bei „Drittplugins, die Blockmarkup in Meta ablegen&quot; (05-migration.md) ist
+bei „Drittplugins, die Blockmarkup in Meta ablegen&quot; (Fundstelle <code class="prettyprint">postmeta</code>) ist
 er es, sobald ein Array im Spiel ist. Dann steht der Blockkommentar als
 Zeichenkette INNERHALB der Serialisierung, und der Attribut-Container
 veraendert seine Bytelaenge (S-4). Ein zurueckgeschriebener Rohstring
@@ -973,7 +987,7 @@ trifft genau die Zeile, die die Suche gefunden hat.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1084</span>
+    <span class="phpdocumentor-element-found-in__line">1155</span>
 
     </aside>
 
@@ -1037,7 +1051,7 @@ trifft genau die Zeile, die die Suche gefunden hat.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migrate-command.php"><a href="files/includes-cli-class-migrate-command.html"><abbr title="includes/cli/class-migrate-command.php">class-migrate-command.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">840</span>
+    <span class="phpdocumentor-element-found-in__line">913</span>
 
     </aside>
 
@@ -1072,100 +1086,7 @@ trifft genau die Zeile, die die Suche gefunden hat.</p>
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="files/includes/cli/class-migrate-command.php.txt" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">

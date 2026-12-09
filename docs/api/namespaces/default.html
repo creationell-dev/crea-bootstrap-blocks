@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -136,55 +139,55 @@
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_BASENAME">CREA_BOOTSTRAP_BLOCKS_BASENAME</a>
     <span>
-        &nbsp;= \plugin_basename(__FILE__)                            </span>
+        &nbsp;: mixed&nbsp;= \plugin_basename(__FILE__)                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_DEBUG">CREA_BOOTSTRAP_BLOCKS_DEBUG</a>
     <span>
-        &nbsp;= \defined(&#039;WP_DEBUG&#039;) &amp;&amp; \WP_DEBUG                            </span>
+        &nbsp;: mixed&nbsp;= \defined(&#039;WP_DEBUG&#039;) &amp;&amp; \WP_DEBUG                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_DIR">CREA_BOOTSTRAP_BLOCKS_DIR</a>
     <span>
-        &nbsp;= \plugin_dir_path(__FILE__)                            </span>
+        &nbsp;: mixed&nbsp;= \plugin_dir_path(__FILE__)                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_FILE">CREA_BOOTSTRAP_BLOCKS_FILE</a>
     <span>
-        &nbsp;= __FILE__                            </span>
+        &nbsp;: mixed&nbsp;= __FILE__                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_MIN_BLOCKSTUDIO">CREA_BOOTSTRAP_BLOCKS_MIN_BLOCKSTUDIO</a>
     <span>
-        &nbsp;= &#039;7.6&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;7.6&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_MIN_PHP">CREA_BOOTSTRAP_BLOCKS_MIN_PHP</a>
     <span>
-        &nbsp;= &#039;8.3&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;8.3&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_MIN_WP">CREA_BOOTSTRAP_BLOCKS_MIN_WP</a>
     <span>
-        &nbsp;= &#039;6.9&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;6.9&#039;                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_URL">CREA_BOOTSTRAP_BLOCKS_URL</a>
     <span>
-        &nbsp;= \plugin_dir_url(__FILE__)                            </span>
+        &nbsp;: mixed&nbsp;= \plugin_dir_url(__FILE__)                            </span>
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -constant -public">
     <a class="" href="namespaces/default.html#constant_CREA_BOOTSTRAP_BLOCKS_VERSION">CREA_BOOTSTRAP_BLOCKS_VERSION</a>
     <span>
-        &nbsp;= &#039;1.0.5&#039;                            </span>
+        &nbsp;: mixed&nbsp;= &#039;1.1.0&#039;                            </span>
 </dt>
 
     </dl>
@@ -943,7 +946,7 @@
     <span class="phpdocumentor-signature__visibility">public</span>
         <span class="phpdocumentor-signature__type">mixed</span>
     <span class="phpdocumentor-signature__name">CREA_BOOTSTRAP_BLOCKS_VERSION</span>
-    = <span class="phpdocumentor-signature__default-value">&#039;1.0.5&#039;</span>
+    = <span class="phpdocumentor-signature__default-value">&#039;1.1.0&#039;</span>
 </code>
 
 
@@ -1836,7 +1839,7 @@ auch nichts frei.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-settings.php"><a href="files/includes-class-settings.html"><abbr title="includes/class-settings.php">class-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">150</span>
+    <span class="phpdocumentor-element-found-in__line">151</span>
 
     </aside>
 
@@ -1859,8 +1862,9 @@ false&quot;. Gerendert werden nur die Sections des aktiven Tabs, gesendet also
 auch nur dessen Felder. Wer im Tab „Assets&quot; speichert, sendet nur die
 <code class="prettyprint">bootstrap_*</code>-Felder; <code class="prettyprint">legacy_classes</code> und <code class="prettyprint">legacy_blocks</code> (Default <code class="prettyprint">true</code>)
 fielen sonst still auf <code class="prettyprint">false</code>, und auf einer Bestandsseite verschwaenden
-damit die <code class="prettyprint">areoi-*</code>-Klassen und der <code class="prettyprint">areoi/*</code>-Alias. Das ist der
-Layoutbruch, den Regel 3 des Kompatibilitaetsvertrags ausschliesst.</li>
+damit die <code class="prettyprint">areoi-*</code>-Klassen und der <code class="prettyprint">areoi/*</code>-Alias. Das ist genau der
+Layoutbruch, der nie passieren darf: Bestandsthemes stylen gegen die
+<code class="prettyprint">areoi-*</code>-Klassen, also muss jeder Block sie weiter ausgeben.</li>
 <li>Innerhalb des aktiven Tabs wird ein fehlender Schluessel sehr wohl <code class="prettyprint">false</code>.
 Ein nicht angehaktes Kaestchen sendet der Browser gar nicht erst mit;
 wuerde es dort uebergangen, liesse sich ein einmal gesetzter Schalter nie
@@ -1908,7 +1912,7 @@ gesetzt.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-settings.php"><a href="files/includes-class-settings.html"><abbr title="includes/class-settings.php">class-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">216</span>
+    <span class="phpdocumentor-element-found-in__line">217</span>
 
     </aside>
 
@@ -1942,7 +1946,7 @@ nichts.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-settings.php"><a href="files/includes-class-settings.html"><abbr title="includes/class-settings.php">class-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">264</span>
+    <span class="phpdocumentor-element-found-in__line">265</span>
 
     </aside>
 
@@ -1968,7 +1972,7 @@ nichts.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-settings.php"><a href="files/includes-class-settings.html"><abbr title="includes/class-settings.php">class-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">274</span>
+    <span class="phpdocumentor-element-found-in__line">275</span>
 
     </aside>
 
@@ -1994,7 +1998,7 @@ nichts.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/class-settings.php"><a href="files/includes-class-settings.html"><abbr title="includes/class-settings.php">class-settings.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">290</span>
+    <span class="phpdocumentor-element-found-in__line">291</span>
 
     </aside>
 
@@ -4251,100 +4255,7 @@ inhaltlich verändert, wäre Datenverlust, und die Migration zurück auf
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">

@@ -6,7 +6,10 @@
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <base href="../">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png"/>
     <link rel="icon" href="images/favicon.ico"/>
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png"/>
     <link rel="stylesheet" href="css/normalize.css">
     <link rel="stylesheet" href="css/base.css">
             <link rel="preconnect" href="https://fonts.gstatic.com">
@@ -160,10 +163,17 @@
 
 </h4>
 <dl class="phpdocumentor-table-of-contents">
+            <dt class="phpdocumentor-table-of-contents__entry -constant -public">
+    <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#constant_VERIFY_FIELDS">VERIFY_FIELDS</a>
+    <span>
+        &nbsp;: array&lt;int, string&gt;&nbsp;= [&#039;source&#039;, &#039;areoi_left&#039;]                            </span>
+</dt>
+<dd>The columns of the per-source table of `migrate verify --format=&lt;format&gt;`.</dd>
+
             <dt class="phpdocumentor-table-of-contents__entry -constant -private">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#constant_CARRIER_BATCH">CARRIER_BATCH</a>
     <span>
-        &nbsp;= 200                            </span>
+        &nbsp;: mixed&nbsp;= 200                            </span>
 </dt>
 <dd>How many carriers are loaded from the database at once.</dd>
 
@@ -276,6 +286,13 @@
 <dd>The label of one source, as it appears in every report of this plan.</dd>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_verify_rows">verify_rows()</a>
+    <span>
+                                &nbsp;: array&lt;int, array{source: string, areoi_left: int}&gt;    </span>
+</dt>
+<dd>The per-source table of `migrate verify --format=&lt;format&gt;`.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_verify_summary">verify_summary()</a>
     <span>
                                 &nbsp;: array{status: string, message: string}    </span>
@@ -328,6 +345,37 @@
             <a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#constants" class="headerlink"><i class="fas fa-link"></i></a>
 
         </h3>
+                    <article class="phpdocumentor-element -constant -public ">
+    <h4 class="phpdocumentor-element__name" id="constant_VERIFY_FIELDS">
+        VERIFY_FIELDS
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#constant_VERIFY_FIELDS" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migration-support.php"><a href="files/includes-cli-class-migration-support.html"><abbr title="includes/cli/class-migration-support.php">class-migration-support.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1274</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The columns of the per-source table of `migrate verify --format=&lt;format&gt;`.</p>
+
+    
+    <code class="phpdocumentor-signature phpdocumentor-code ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+        <span class="phpdocumentor-signature__type">array&lt;int, string&gt;</span>
+    <span class="phpdocumentor-signature__name">VERIFY_FIELDS</span>
+    = <span class="phpdocumentor-signature__default-value">[&#039;source&#039;, &#039;areoi_left&#039;]</span>
+</code>
+
+
+    
+    
+    
+
+        
+    </article>
                     <article class="phpdocumentor-element -constant -private ">
     <h4 class="phpdocumentor-element__name" id="constant_CARRIER_BATCH">
         CARRIER_BATCH
@@ -831,8 +879,8 @@ Unterbefehl wird daraus nicht — diese Klasse wird nirgends per
     
         <section class="phpdocumentor-description"><p>DREI PRUEFUNGEN, und jede faengt einen anderen Fehler:</p>
 <ol>
-<li>JE FUNDSTELLE, nicht in Summe. <code class="prettyprint">05-migration.md</code>, Schritt 6, und
-<code class="prettyprint">06-verifikation.md</code>, Bein 1, verlangen woertlich „pro Typ und pro
+<li>JE FUNDSTELLE, nicht in Summe. Der Zaehlabgleich nach der Migration
+und Bein 1 der Abnahme verlangen woertlich „pro Typ und pro
 Fundstelle&quot;. Ein Block, der aus <code class="prettyprint">posts:page</code> verschwindet und in
 <code class="prettyprint">posts:wp_block</code> auftaucht, hebt sich in der Gesamtsumme auf.</li>
 <li>GETRENNTE ZWEIGE. Verglichen wird der areoi-Zweig VORHER gegen den
@@ -848,7 +896,7 @@ faellt deshalb auch dann nicht aus, wenn die Zaehlung selbst irrt.</li>
 Attributkarte, nicht je <code class="prettyprint">block_id</code>. Der Schluessel lautet
 <code class="prettyprint">&lt;Fundstelle&gt; #&lt;Traeger&gt; @&lt;Nummer&gt;:&lt;block_id&gt;</code>, weil <code class="prettyprint">block_id</code> nicht
 eindeutig ist (Herleitung in Aufgabe 9). Damit deckt der Vergleich ab,
-was <code class="prettyprint">05-migration.md</code>, Schritt 6, „je <code class="prettyprint">block_id</code>&quot; nennt, und zusaetzlich
+was der Zaehlabgleich „je <code class="prettyprint">block_id</code>&quot; verlangt, und zusaetzlich
 die Faelle, in denen dieselbe ID mehrfach vorkommt.</p>
 </section>
 
@@ -915,7 +963,7 @@ die Faelle, in denen dieselbe ID mehrfach vorkommt.</p>
     <div class="phpdocumentor-label-line">
         </div>
     
-        <section class="phpdocumentor-description"><p>REGEL M4 GILT AUCH FUER wp_postmeta. <code class="prettyprint">05-migration.md</code> fuehrt diese
+        <section class="phpdocumentor-description"><p>REGEL M4 GILT AUCH FUER wp_postmeta. Die Migration fuehrt diese
 Fundstelle als die der „Drittplugins, die Blockmarkup in Meta ablegen&quot; —
 und ein Drittplugin, das ein Array ablegt, legt einen SERIALISIERTEN Wert
 ab. Der Blockkommentar steht dann als Zeichenkette INNERHALB der
@@ -1038,7 +1086,7 @@ einer bereits committeten Tabelle daneben.</p>
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migration-support.php"><a href="files/includes-cli-class-migration-support.html"><abbr title="includes/cli/class-migration-support.php">class-migration-support.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">1277</span>
+    <span class="phpdocumentor-element-found-in__line">1310</span>
 
     </aside>
 
@@ -1270,6 +1318,62 @@ registriert wird. Genau dafuer existiert sie (Regel C1).</p>
             -public
                                     -static                    "
 >
+    <h4 class="phpdocumentor-element__name" id="method_verify_rows">
+        verify_rows()
+        <a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_verify_rows" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="includes/cli/class-migration-support.php"><a href="files/includes-cli-class-migration-support.html"><abbr title="includes/cli/class-migration-support.php">class-migration-support.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">1287</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">The per-source table of `migrate verify --format=&lt;format&gt;`.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+            <span class="phpdocumentor-signature__static">static</span>        <span class="phpdocumentor-signature__name">verify_rows</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string, int&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$hits</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">array&lt;int, array{source: string, areoi_left: int}&gt;</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><p>EINE ZEILE JE FUNDSTELLE, AUCH MIT NULL. Die Tabelle zeigt, was <code class="prettyprint">verify</code>
+angesehen hat, nicht nur, wo etwas uebrig ist — eine Fundstelle, die
+fehlt, waere von einer sauberen nicht zu unterscheiden. Sortiert nach
+der Beschriftung, damit zwei Laeufe zeilenweise vergleichbar sind.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$hits</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string, int&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                    <section class="phpdocumentor-description"><p>Remaining <code class="prettyprint">areoi/*</code> occurrences, by source.</p>
+</section>
+
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">array&lt;int, array{source: string, areoi_left: int}&gt;</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                    -static                    "
+>
     <h4 class="phpdocumentor-element__name" id="method_verify_summary">
         verify_summary()
         <a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_verify_summary" class="headerlink"><i class="fas fa-link"></i></a>
@@ -1294,7 +1398,7 @@ registriert wird. Genau dafuer existiert sie (Regel C1).</p>
         <section class="phpdocumentor-description"><p>NULL TREFFER IST DER EINZIGE GRUENE ZUSTAND. Erst wenn dieser Befehl
 sauber ist, duerfen auf der betreffenden Seite
 CREA_BOOTSTRAP_BLOCKS_LEGACY_BLOCKS und spaeter …_LEGACY_CLASSES fallen
-(05-migration.md).</p>
+(README, Teil B, B6 und B8).</p>
 </section>
 
         <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
@@ -1696,100 +1800,7 @@ Zahl null und liesse die Abnahme gruen melden.</p>
 </article>
             </section>
 
-        <div class="phpdocumentor-modal" id="source-view">
-    <div class="phpdocumentor-modal-bg" data-exit-button></div>
-    <div class="phpdocumentor-modal-container">
-        <div class="phpdocumentor-modal-content">
-            <pre style="max-height: 500px; overflow-y: scroll" data-src="files/includes/cli/class-migration-support.php.txt" class="language-php line-numbers linkable-line-numbers"></pre>
-        </div>
-        <button data-exit-button class="phpdocumentor-modal__close">&times;</button>
-    </div>
-</div>
-
-    <script type="text/javascript">
-        (function () {
-            function loadExternalCodeSnippet(el, url, line) {
-                Array.prototype.slice.call(el.querySelectorAll('pre[data-src]')).forEach((pre) => {
-                    const src = url || pre.getAttribute('data-src').replace(/\\/g, '/');
-                    const language = 'php';
-
-                    const code = document.createElement('code');
-                    code.className = 'language-' + language;
-                    pre.textContent = '';
-                    pre.setAttribute('data-line', line)
-                    code.textContent = 'Loading…';
-                    pre.appendChild(code);
-
-                    var xhr = new XMLHttpRequest();
-
-                    xhr.open('GET', src, true);
-
-                    xhr.onreadystatechange = function () {
-                        if (xhr.readyState !== 4) {
-                            return;
-                        }
-
-                        if (xhr.status < 400 && xhr.responseText) {
-                            code.textContent = xhr.responseText;
-                            Prism.highlightElement(code);
-                            d=document.getElementsByClassName("line-numbers");
-                            d[0].scrollTop = d[0].children[1].offsetTop;
-                            return;
-                        }
-
-                        if (xhr.status === 404) {
-                            code.textContent = '✖ Error: File could not be found';
-                            return;
-                        }
-
-                        if (xhr.status >= 400) {
-                            code.textContent = '✖ Error ' + xhr.status + ' while fetching file: ' + xhr.statusText;
-                            return;
-                        }
-
-                        code.textContent = '✖ Error: An unknown error occurred';
-                    };
-
-                    xhr.send(null);
-                });
-            }
-
-            const modalButtons = document.querySelectorAll("[data-modal]");
-            const openedAsLocalFile = window.location.protocol === 'file:';
-            if (modalButtons.length > 0 && openedAsLocalFile) {
-                console.warn(
-                    'Viewing the source code is unavailable because you are opening this page from the file:// scheme; ' +
-                    'browsers block XHR requests when a page is opened this way'
-                );
-            }
-
-            modalButtons.forEach(function (trigger) {
-                if (openedAsLocalFile) {
-                    trigger.setAttribute("hidden", "hidden");
-                }
-
-                trigger.addEventListener("click", function (event) {
-                    event.preventDefault();
-                    const modal = document.getElementById(trigger.dataset.modal);
-                    if (!modal) {
-                        console.error(`Modal with id "${trigger.dataset.modal}" could not be found`);
-                        return;
-                    }
-                    modal.classList.add("phpdocumentor-modal__open");
-
-                    loadExternalCodeSnippet(modal, trigger.dataset.src || null, trigger.dataset.line)
-                    const exits = modal.querySelectorAll("[data-exit-button]");
-                    exits.forEach(function (exit) {
-                        exit.addEventListener("click", function (event) {
-                            event.preventDefault();
-                            modal.classList.remove("phpdocumentor-modal__open");
-                        });
-                    });
-                });
-            });
-        })();
-    </script>
-
+        
     </article>
                                 </section>
                 <section class="phpdocumentor-on-this-page__sidebar">
@@ -1808,6 +1819,7 @@ Zahl null und liesse die Abnahme gruen melden.</p>
                             <li class="phpdocumentor-on-this-page-section__title">Constants</li>
                 <li>
                     <ul class="phpdocumentor-list -clean">
+                                                    <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#constant_VERIFY_FIELDS">VERIFY_FIELDS</a></li>
                                                     <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#constant_CARRIER_BATCH">CARRIER_BATCH</a></li>
                                             </ul>
                 </li>
@@ -1830,6 +1842,7 @@ Zahl null und liesse die Abnahme gruen melden.</p>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_simulate">simulate()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_snapshot">snapshot()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_source_label">source_label()</a></li>
+                                            <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_verify_rows">verify_rows()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_verify_summary">verify_summary()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_carriers">carriers()</a></li>
                                             <li class=""><a href="classes/Creationell-BootstrapBlocks-CLI-Migration-Support.html#method_flatten_strings">flatten_strings()</a></li>
